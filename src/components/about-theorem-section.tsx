@@ -1,7 +1,8 @@
-import { ArrowRight, ImageIcon, Quote } from "lucide-react";
+import { ArrowRight, Quote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { companyOrigin } from "./about-theorem-data";
+import founderPortrait from "@/assets/remilekun-editorial-halftone.png.asset.json";
 
 export function AboutTheoremSection() {
   return (
@@ -27,10 +28,8 @@ export function AboutTheoremSection() {
             </Dialog>
           </div>
           <div className="about-theorem-founder">
-            <div className="founder-photo-placeholder" role="img" aria-label="Placeholder for a photograph of Remilekun Adeagbo">
-              <ImageIcon aria-hidden="true" strokeWidth={1} />
-              <span>FOUNDER PHOTO</span>
-              <small>Remilekun Adeagbo · Photograph coming soon</small>
+            <div className="founder-photo">
+              <img src={founderPortrait.url} alt="Remilekun Adeagbo, founder of Theorem Team, in a black-and-cream editorial halftone portrait" width={1254} height={1254} loading="lazy" decoding="async" />
             </div>
             <figure className="founder-quote">
               <Quote aria-hidden="true" />

@@ -51,4 +51,4 @@
 ## About Theorem homepage preview
 - [x] Add the supplied origin story, founding year, founder quote, and compact About CTA.
 - [x] Verify desktop/tablet/mobile layout and CTA behavior.
-- [ ] Replace the marked founder photo space when the owner supplies a suitable photograph.
+- [x] Replace the founder photo space with the supplied Remilekun photograph in the requested black-and-cream editorial halftone treatment.
