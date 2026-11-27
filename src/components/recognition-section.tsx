@@ -1,41 +1,25 @@
-import { ImagePlus } from "lucide-react";
-
-export type RecognitionAward = {
-  id: string;
-  name: string;
-  imageUrl?: string;
-  caption?: string;
-};
-
-const awardPlaceholders: RecognitionAward[] = [
-  { id: "award-placeholder-1", name: "Award badge image placeholder" },
-  { id: "award-placeholder-2", name: "Award badge image placeholder" },
-  { id: "award-placeholder-3", name: "Award badge image placeholder" },
-  { id: "award-placeholder-4", name: "Award badge image placeholder" },
-];
+import { awardBadges, type RecognitionAward } from "./award-badges";
 
 function Award({ award }: { award: RecognitionAward }) {
-  if (!award.imageUrl) {
-    return (
-      <div className="recognition-award recognition-award-placeholder">
-        <ImagePlus aria-hidden="true" />
-        <span>AWARD BADGE</span>
-        <small>IMAGE PLACEHOLDER</small>
-      </div>
-    );
-  }
-
   return (
     <figure className="recognition-award">
-      <img src={award.imageUrl} alt={award.name} loading="lazy" decoding="async" />
-      {award.caption ? <figcaption>{award.caption}</figcaption> : null}
+      <img
+        src={award.imageUrl}
+        alt={award.name}
+        width={award.width}
+        height={award.height}
+        loading="eager"
+        decoding="async"
+      />
     </figure>
   );
 }
 
-export function RecognitionSection({ awards = [] }: { awards?: RecognitionAward[] }) {
-  const items = awards.length > 0 ? awards : awardPlaceholders;
-
+export function RecognitionSection({
+  awards = awardBadges,
+}: {
+  awards?: readonly RecognitionAward[];
+}) {
   return (
     <section className="recognition-section" aria-labelledby="recognition-heading">
       <div className="recognition-grid">
@@ -53,7 +37,7 @@ export function RecognitionSection({ awards = [] }: { awards?: RecognitionAward[
             <div className="recognition-awards-track">
               {[0, 1].map((copy) => (
                 <div className="recognition-awards-sequence" key={copy} aria-hidden={copy === 1 ? true : undefined}>
-                  {items.map((award) => <Award award={award} key={`${copy}-${award.id}`} />)}
+                  {awards.map((award) => <Award award={award} key={`${copy}-${award.id}`} />)}
                 </div>
               ))}
             </div>

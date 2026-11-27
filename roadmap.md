@@ -31,5 +31,5 @@
 
 ## Recognized for the work
 - [x] Add the editorial recognition panel and seamless award gallery without inventing awards.
-- [ ] Replace the labeled placeholders when the owner supplies real award badge artwork.
+- [x] Replace the labeled placeholders with the nine owner-supplied award badges (6 TechBehemoths, 2 Clutch, African Excellence).
 - [x] Verify desktop, tablet, mobile, hover pause, and reduced-motion behavior.
