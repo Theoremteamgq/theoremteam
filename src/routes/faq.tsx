@@ -1,9 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { Button } from "@/components/ui/button";
+import { FinalCtaSection } from "@/components/final-cta-section";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { faqCategories } from "@/components/faq-page-data";
@@ -58,12 +58,7 @@ function FaqPage() {
               ))}
             </Accordion>
           </div>
-          <section className="faq-page-cta" aria-labelledby="faq-cta-heading">
-            <p className="faq-page-eyebrow">STILL HAVE QUESTIONS?</p>
-            <h2 id="faq-cta-heading">Tell us what you're building.</h2>
-            <p>Whether you need a new Shopify experience, a better-converting storefront, a focused landing page, or help figuring out what's holding your ecommerce business back, let's talk.</p>
-            <Button asChild variant="project"><Link to="/contact">BUILD WITH US <ArrowRight aria-hidden="true" /></Link></Button>
-          </section>
+          <FinalCtaSection />
         </main>
         <SiteFooter />
       </div>
