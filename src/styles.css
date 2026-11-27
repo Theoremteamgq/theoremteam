@@ -207,7 +207,7 @@
 /* Two identical segments make both directions loop without a visible seam. */
 .platform-section { margin: 0 54px 64px; }
 .platform-section-inner { max-width: 1600px; margin: 0 auto; border: 1px solid var(--border); padding: 34px 0 38px; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 88px 88px; }
-.platform-section h2 { margin: 0 32px 30px; color: var(--cta-ink); font-family: var(--font-sans); font-size: 13px; font-weight: 700; line-height: 1.5; text-align: left; }
+.platform-section h2 { margin: 0 32px 30px; color: var(--cta-ink); font-family: var(--font-sans); font-size: 13px; font-weight: 700; line-height: 1.5; text-align: center; }
 .platform-rows { display: flex; flex-direction: column; gap: 28px; }
 .platform-row { overflow: hidden; mask-image: linear-gradient(to right, transparent, var(--foreground) 7%, var(--foreground) 93%, transparent); }
 .platform-track { display: flex; width: max-content; animation: platform-scroll 100s linear infinite; will-change: transform; }
