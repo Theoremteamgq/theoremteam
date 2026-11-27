@@ -8,7 +8,7 @@ import logo from "@/assets/theorem-team-logo.png.asset.json";
 import lovablePartner from "@/assets/lovable-partner-mono.svg.asset.json";
 import klaviyoPartner from "@/assets/klaviyo-partner-mono.png.asset.json";
 
-type FooterItem = { label: string; anchor?: string; page?: "/case-studies"; enquiry?: boolean };
+type FooterItem = { label: string; anchor?: string; page?: "/case-studies" | "/about"; enquiry?: boolean };
 const groups: { heading: string; items: FooterItem[] }[] = [
   { heading: "SERVICES", items: [
     { label: "Shopify Build", anchor: "services-heading" },
@@ -19,7 +19,7 @@ const groups: { heading: string; items: FooterItem[] }[] = [
     { label: "Pre-Built Store" },
   ] },
   { heading: "COMPANY", items: [
-    { label: "About", anchor: "about-theorem" },
+    { label: "About", page: "/about" },
     { label: "Awards", anchor: "recognition-heading" },
     { label: "Contact", enquiry: true },
     { label: "FAQ", anchor: "faq" },
@@ -38,7 +38,7 @@ export function SiteFooter() {
   const [unavailable, setUnavailable] = useState<string | null>(null);
   function footerLink(item: FooterItem) {
     if (item.page) return <Link className="footer-link" to={item.page}>{item.label}</Link>;
-    if (item.anchor) return <a className="footer-link" href={`#${item.anchor}`}>{item.label}</a>;
+    if (item.anchor) return <a className="footer-link" href={`/#${item.anchor}`}>{item.label}</a>;
     if (item.enquiry) return <DialogTrigger asChild><Button className="footer-link" variant="link">{item.label}</Button></DialogTrigger>;
     return <Button className="footer-link" variant="link" onClick={() => setUnavailable(item.label)}>{item.label}</Button>;
   }
