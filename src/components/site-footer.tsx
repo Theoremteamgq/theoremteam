@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { awardBadges } from "@/components/award-badges";
 import { ShopifyPartnerBadge } from "@/components/shopify-partner-badge";
 import logo from "@/assets/theorem-team-logo.png.asset.json";
 
@@ -71,14 +70,12 @@ export function SiteFooter() {
             <div className="footer-recognition">
               <h3>RECOGNITION &amp; PARTNERS</h3>
               <ShopifyPartnerBadge />
-              <div className="footer-awards">{awardBadges.map(award => <img key={award.id} src={award.imageUrl} alt={award.name} title={award.name} width={award.width} height={award.height} loading="lazy" />)}</div>
             </div>
           </div>
           <div className="footer-company"><img src={logo.url} alt="Theorem Team" width={379} height={128} /><p>THEOREM TEAM LTD</p></div>
         </div>
         <div className="footer-legal-bar">
           <p>© 2026 Theorem Team. All rights reserved.</p>
-          <nav aria-label="Footer legal links">{footerLink({ label: "Privacy" })}<span aria-hidden="true">·</span>{footerLink({ label: "Terms" })}<span aria-hidden="true">·</span>{footerLink({ label: "Refund Policy" })}</nav>
         </div>
       </footer>
       <Dialog open={unavailable !== null} onOpenChange={open => { if (!open) setUnavailable(null); }}>
