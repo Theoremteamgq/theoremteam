@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ShopifyPartnerBadge } from "@/components/shopify-partner-badge";
 import logo from "@/assets/theorem-team-logo.png.asset.json";
+import lovablePartner from "@/assets/lovable-partner-mono.svg.asset.json";
+import klaviyoPartner from "@/assets/klaviyo-partner-mono.png.asset.json";
 
 type FooterItem = { label: string; anchor?: string; page?: "/case-studies"; enquiry?: boolean };
 const groups: { heading: string; items: FooterItem[] }[] = [
@@ -70,6 +72,10 @@ export function SiteFooter() {
             <div className="footer-recognition">
               <h3>OFFICIAL PARTNER</h3>
               <ShopifyPartnerBadge />
+              <div className="footer-partner-logos">
+                <img src={lovablePartner.url} alt="Lovable Certified Partner 2026" width={522} height={176} />
+                <img src={klaviyoPartner.url} alt="Klaviyo Partner" width={894} height={376} />
+              </div>
             </div>
           </div>
           <div className="footer-company"><img src={logo.url} alt="Theorem Team" width={379} height={128} /><p>THEOREM TEAM LTD</p></div>

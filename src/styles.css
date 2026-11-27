@@ -738,6 +738,10 @@
 .footer-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
 .footer-recognition { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
 .footer-recognition .shopify-partner-badge { margin-bottom: 1.25rem; transform-origin: left center; }
+/* Supplied partner artwork, recoloured to a single near-black ink. */
+.footer-partner-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+.footer-partner-logos img { display: block; width: auto; height: 36px; }
+.footer-partner-logos img:first-child { height: 42px; }
 .footer-awards { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 .footer-awards img { width: 54px; height: 64px; object-fit: contain; }
 .footer-company { grid-column: 1; grid-row: 2; border-right: 1px solid var(--foreground); padding: 2rem; align-self: stretch; display: flex; flex-direction: column; justify-content: end; gap: .75rem; }

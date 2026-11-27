@@ -77,3 +77,4 @@
 - [x] Keep newsletter signup inactive, as confirmed by the owner.
 - [x] Show social logos only, without profile links for now, as requested.
 - [x] Rename the footer recognition heading to "OFFICIAL PARTNER", as requested.
+- [x] Add Lovable Certified Partner 2026 and Klaviyo Partner marks to OFFICIAL PARTNER in black monochrome.
