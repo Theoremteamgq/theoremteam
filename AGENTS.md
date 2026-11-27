@@ -42,3 +42,4 @@ use the editor.
 - Keep the trust strip in its own presentation component (src/components/trust-strip.tsx) with official logo assets and no invented ratings, counts or certifications; review stars are decorative labels only.
 - Keep Selected Work in a separate editorial list component with owner-supplied project data and matching asset pointers; send preview links to the temporary Case Studies index, so full stories are not invented.
 - Keep the About homepage preview in its own story-and-founder component using an asset pointer derived from the supplied founder photograph and a separate coming-soon About dialog; this avoids invented people and confusing company navigation with project enquiries.
+- Keep client reviews in their own marquee component fed by owner-supplied testimonials (src/components/client-reviews-data.ts) with verbatim wording and initials avatars unless real reviewer photos are supplied; no platform logos there.

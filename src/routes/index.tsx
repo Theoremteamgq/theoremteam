@@ -13,6 +13,7 @@ import { RecognitionSection } from "@/components/recognition-section";
 import { TrustStrip } from "@/components/trust-strip";
 import { SelectedWorkSection } from "@/components/selected-work-section";
 import { AboutTheoremSection } from "@/components/about-theorem-section";
+import { ClientReviewsSection } from "@/components/client-reviews-section";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -59,6 +60,7 @@ function Index() {
           <RecognitionSection />
           <TrustStrip />
           <SelectedWorkSection />
+          <ClientReviewsSection />
           <AboutTheoremSection />
         </main>
       </div>
