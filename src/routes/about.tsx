@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { SiteNav } from "@/components/site-nav";
 import { AboutHero } from "@/components/about-hero";
 import { OurStorySection } from "@/components/our-story-section";
+import { HowWeWorkSection } from "@/components/how-we-work-section";
 import { SiteFooter } from "@/components/site-footer";
 
 export const Route = createFileRoute("/about")({
@@ -24,7 +25,7 @@ function AboutPage() {
     <Dialog>
       <div className="theorem-page">
         <SiteNav />
-        <main><AboutHero /><OurStorySection /></main>
+        <main><AboutHero /><OurStorySection /><HowWeWorkSection /></main>
         <SiteFooter />
       </div>
       <DialogContent className="enquiry-dialog">

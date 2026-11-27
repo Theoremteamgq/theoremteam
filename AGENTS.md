@@ -52,3 +52,4 @@ use the editor.
 - Keep the About page at /about with its hero in src/components/about-hero.tsx and owner-supplied figures in about-hero-data.ts (tested); shared nav/footer hash links use /#anchor so they work from any page.
 - Keep the About page Our Story section in src/components/our-story-section.tsx, reusing the founder portrait asset and companyOrigin data; reveal motion is CSS scroll-timeline only, skipped under reduced motion.
 - The whole site, About page included, uses only the existing Bricolage Grotesque system (Instrument Serif italic as rare accent); never add a monospace or other font family.
+- Keep the About page How We Work timeline in src/components/how-we-work-section.tsx after Our Story; CSS scroll-timeline motion only, skipped under reduced motion.
