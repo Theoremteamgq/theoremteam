@@ -26,3 +26,5 @@
 ## Why Theorem comparison
 - [x] Add the six-row comparison table with the supplied copy and highlighted Theorem Team column.
 - [x] Verify desktop/tablet/mobile layout, horizontal scrolling, and sticky criteria column.
+- [x] Refine the section to warm off-white and white with a subtle lime Theorem Team column and revised copy.
+- [x] Recheck the light presentation and responsive scrolling.
