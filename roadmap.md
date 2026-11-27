@@ -82,3 +82,7 @@
 ## Video testimonials + brand wall
 - [x] Prepare the side-by-side layout with divider and 3x3 logo grid (2 columns on phone).
 - [ ] Add genuine client logos when the owner supplies them.
+
+## Dedicated FAQ page
+- [x] Add all 30 supplied answers in seven categories and the supplied closing CTA.
+- [x] Connect the footer FAQ link to /faq and verify desktop and phone navigation.

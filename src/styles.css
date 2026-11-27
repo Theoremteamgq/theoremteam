@@ -971,3 +971,35 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .contact-shared a:hover svg, .contact-shared a:focus-visible svg { transform: translateX(4px); }
 .contact-shared a:focus-visible { outline: 2px solid #111016; outline-offset: 4px; border-radius: 4px; }
 @media (prefers-reduced-motion: reduce) { .contact-shared a, .contact-shared a svg { transition: none; } .contact-shared a:hover svg { transform: none; } }
+
+.faq-page { background: var(--background); color: var(--foreground); letter-spacing: 0; }
+.faq-page-hero { padding: 160px 24px 72px; text-align: center; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 52px 52px; border-bottom: 1px solid var(--border); }
+.faq-page-eyebrow { font-size: 12px; font-weight: 700; margin: 0 0 24px; }
+.faq-page-hero h1 { font-size: 72px; line-height: 1.03; font-weight: 800; margin: 0 auto 28px; max-width: 1000px; }
+.faq-page-hero > p:not(.faq-page-eyebrow) { max-width: 660px; margin: 14px auto 0; font-size: 18px; line-height: 1.65; color: var(--muted-foreground); }
+.faq-page-layout { max-width: 1180px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 64px; align-items: start; }
+.faq-category-nav { position: sticky; top: 120px; display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+.faq-category-nav a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 700; line-height: 1.5; color: var(--muted-foreground); }
+.faq-category-nav a:hover { color: var(--foreground); }
+.faq-category-nav a svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--primary); }
+.faq-category-nav a:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+.faq-page-category { scroll-margin-top: 120px; margin-bottom: 56px; }
+.faq-page-category:last-child { margin-bottom: 0; }
+.faq-page-category h2 { font-size: 14px; font-weight: 800; padding-bottom: 20px; margin: 0; border-bottom: 2px solid var(--foreground); }
+.faq-page-question { justify-content: start; gap: 16px; font-size: 18px; font-weight: 600; padding: 24px 0; line-height: 1.45; }
+.faq-page-question:hover { text-decoration: none; }
+.faq-page-question > svg { margin-left: auto; }
+.faq-page-question:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+.faq-page-number { flex-shrink: 0; font-size: 14px; color: var(--muted-foreground); width: 28px; }
+.faq-page-item[data-state="open"] .faq-page-number { color: var(--foreground); }
+.faq-page-item[data-state="open"] .faq-page-question > svg { color: var(--primary); }
+.faq-page-answer { padding: 0 24px 24px 44px; font-size: 16px; line-height: 1.75; color: var(--muted-foreground); }
+.faq-page-answer p { margin: 0 0 16px; }
+.faq-page-answer p:last-child { margin-bottom: 0; }
+.faq-page-answer strong { color: var(--foreground); font-weight: 700; }
+.faq-page-cta { text-align: center; border-top: 1px solid var(--border); padding: 80px 24px; }
+.faq-page-cta h2 { font-size: 48px; font-weight: 800; line-height: 1.1; margin: 0 0 24px; }
+.faq-page-cta > p:not(.faq-page-eyebrow) { max-width: 680px; font-size: 18px; line-height: 1.65; color: var(--muted-foreground); margin: 0 auto 32px; }
+@media (max-width: 900px) { .faq-page-hero h1 { font-size: 52px; } .faq-page-layout { grid-template-columns: 1fr; gap: 48px; } .faq-category-nav { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; } }
+@media (max-width: 600px) { .faq-page-hero { padding: 128px 20px 48px; } .faq-page-hero h1 { font-size: 36px; } .faq-page-hero > p:not(.faq-page-eyebrow), .faq-page-cta > p:not(.faq-page-eyebrow) { font-size: 16px; } .faq-page-layout { padding: 40px 20px; } .faq-category-nav { grid-template-columns: 1fr; } .faq-page-question { font-size: 16px; gap: 8px; } .faq-page-answer { padding-left: 36px; padding-right: 0; } .faq-page-cta { padding: 56px 20px; } .faq-page-cta h2 { font-size: 32px; } }
+@media (prefers-reduced-motion: reduce) { .faq-page-item * { animation: none; transition: none; } }
