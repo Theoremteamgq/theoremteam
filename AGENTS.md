@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application conventions
+- Keep the single-page agency hero on the index route, with presentation styles in the global semantic design system; this keeps the requested experience focused and reusable.
+- Use the shared project button variants for enquiry actions; their destination must be supplied by the owner rather than guessed.
