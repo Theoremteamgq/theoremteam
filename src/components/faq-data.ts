@@ -1,0 +1,8 @@
+export const faqItems = [
+  { q: "Do I need a minimum amount of traffic to work with you?", a: "No. We work with brands at different stages. The right approach depends on your store, goals, traffic, and current bottlenecks. If your store is not getting enough traffic yet, we’ll tell you that rather than recommend work you don’t need." },
+  { q: "Do you use AI?", a: "Yes, where it creates a real advantage. We use AI across research, workflows, development, analysis, and ecommerce operations — but strategy, creative direction, and important decisions remain human-led." },
+  { q: "How quickly will I see results?", a: "It depends on the work. Some improvements can be implemented quickly, while larger Shopify builds and optimization programs take longer. We focus on identifying the highest-impact opportunities first rather than promising arbitrary timelines or results." },
+  { q: "Do you only work with Shopify brands?", a: "Shopify is our core platform and where we have the deepest expertise. We work across Shopify storefronts, landing pages, CRO, retention systems, ecommerce AI, and related commerce experiences." },
+  { q: "What types of work do you actually deliver?", a: "Shopify builds, landing pages, ecommerce AI systems, retention systems, and conversion optimization. We can work on a new experience from the ground up or improve an existing store that is not performing as well as it should." },
+  { q: "Why do I need an agency when I can use AI tools myself?", a: "AI can make execution faster. It does not automatically tell you what to build, why it matters, or what will move your business forward. We combine strategy, Shopify expertise, design, development, and conversion thinking to turn tools into outcomes." },
+];

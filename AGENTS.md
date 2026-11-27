@@ -43,3 +43,4 @@ use the editor.
 - Keep Selected Work in a separate editorial list component with owner-supplied project data and matching asset pointers; send preview links to the temporary Case Studies index, so full stories are not invented.
 - Keep the About homepage preview in its own story-and-founder component using an asset pointer derived from the supplied founder photograph and a separate coming-soon About dialog; this avoids invented people and confusing company navigation with project enquiries.
 - Keep client reviews in their own marquee component fed by owner-supplied testimonials (src/components/client-reviews-data.ts) with verbatim wording and initials avatars unless real reviewer photos are supplied; no platform logos there.
+- Keep the FAQ (src/components/faq-section.tsx, data in faq-data.ts) and Final CTA as the last two homepage sections; owner-supplied FAQ copy verbatim, one item open at a time, CTA opens the shared enquiry dialog and shows no invented stats.

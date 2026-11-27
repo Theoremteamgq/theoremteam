@@ -14,6 +14,8 @@ import { TrustStrip } from "@/components/trust-strip";
 import { SelectedWorkSection } from "@/components/selected-work-section";
 import { AboutTheoremSection } from "@/components/about-theorem-section";
 import { ClientReviewsSection } from "@/components/client-reviews-section";
+import { FaqSection } from "@/components/faq-section";
+import { FinalCtaSection } from "@/components/final-cta-section";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -62,6 +64,8 @@ function Index() {
           <SelectedWorkSection />
           <ClientReviewsSection />
           <AboutTheoremSection />
+          <FaqSection />
+          <FinalCtaSection />
         </main>
       </div>
       <DialogContent className="enquiry-dialog">
