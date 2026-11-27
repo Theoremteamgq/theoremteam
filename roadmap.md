@@ -52,3 +52,8 @@
 - [x] Add the supplied origin story, founding year, founder quote, and compact About CTA.
 - [x] Verify desktop/tablet/mobile layout and CTA behavior.
 - [x] Replace the founder photo space with the supplied Remilekun photograph in the requested black-and-cream editorial halftone treatment.
+
+## Client reviews marquee
+- [x] Add the continuous nine-review strip with owner-supplied wording, decorative stars, and initials avatars.
+- [x] Verify desktop presentation, edge fades, hover pause, and no sideways page scrolling.
+- [x] Show Vivian Rodvik's supplied headshot in her card while the other eight keep initials avatars.

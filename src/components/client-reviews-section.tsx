@@ -6,7 +6,11 @@ function ReviewCard({ review }: { review: (typeof clientReviews)[number] }) {
       <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
       <blockquote className="review-quote">“{review.quote}”</blockquote>
       <figcaption className="review-person">
-        <span className="review-avatar" aria-hidden="true">{initials(review.name)}</span>
+        {review.photo ? (
+          <img className="review-avatar review-avatar-photo" src={review.photo} alt="" aria-hidden="true" loading="eager" />
+        ) : (
+          <span className="review-avatar" aria-hidden="true">{initials(review.name)}</span>
+        )}
         <span className="review-meta">
           <span className="review-name">{review.name}</span>
           {review.role && <span className="review-role">{review.role}</span>}

@@ -1,8 +1,10 @@
-export type ClientReview = { quote: string; name: string; role?: string };
+import vivianPhoto from "@/assets/review-vivian-rodvik.png.asset.json";
+
+export type ClientReview = { quote: string; name: string; role?: string; photo?: string };
 
 // Owner-supplied testimonials: keep wording exactly as given.
 export const clientReviews: ClientReview[] = [
-  { quote: "Great job! Your work was exceptional and exceeded my expectations. I appreciate your attention to detail and your timely delivery of the project.", name: "Vivian Rodvik", role: "Shopify Store Owner" },
+  { quote: "Great job! Your work was exceptional and exceeded my expectations. I appreciate your attention to detail and your timely delivery of the project.", name: "Vivian Rodvik", role: "Shopify Store Owner", photo: vivianPhoto.url },
   { quote: "Excellent professional, we are starting a journey of collaboration aimed at making my eshop profitable for now everything ok", name: "Fabio Gaich", role: "Shopify Store Owner" },
   { quote: "Theorem Team boosted our ecommerce sales by 30% in just months! Responsive, knowledgeable, and goal-driven. Highly recommend!", name: "Barry Joyce", role: "Author" },
   { quote: "Great work very very knowledgeable and very responsive in fulfilling All the needs that I needed. I really really appreciate it. Thank you.", name: "James Rodgers", role: "JJR Enteprise" },
