@@ -1,0 +1,133 @@
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Bot, ChevronDown, LayoutTemplate, Menu, MousePointerClick, RefreshCcw, ShoppingBag, X } from "lucide-react";
+import { DialogTrigger } from "@/components/ui/dialog";
+import logoAsset from "@/assets/theorem-team-logo.png.asset.json";
+import { projectScreenshots } from "@/components/project-screenshots";
+
+const services = [
+  { title: "SHOPIFY BUILD", icon: ShoppingBag, text: "Design and development of high-performing Shopify stores." },
+  { title: "LANDING PAGES", icon: LayoutTemplate, text: "Conversion-focused pages built around your offer and traffic." },
+  { title: "AI ECOM", icon: Bot, text: "AI-powered systems and automation for ecommerce teams." },
+  { title: "RETENTION", icon: RefreshCcw, text: "Systems designed to increase repeat purchases and customer value." },
+  { title: "CRO", icon: MousePointerClick, text: "Find friction, fix conversion leaks, and improve revenue from existing traffic." },
+];
+const resources = [
+  { title: "CASE STUDIES", text: "Real project breakdowns and results." },
+  { title: "BLOG", text: "Shopify, ecommerce, CRO and growth insights." },
+  { title: "ROI CALCULATOR", text: "Estimate the potential impact of conversion improvements." },
+];
+// Replace with real case-study entries when they exist.
+const featured = projectScreenshots.slice(0, 2);
+
+type MenuId = "services" | "resources" | "store" | null;
+
+export function SiteNav() {
+  const [open, setOpen] = useState<MenuId>(null);
+  const [mobile, setMobile] = useState(false);
+  const [mobileSection, setMobileSection] = useState<MenuId>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  const hoverAt = useRef(0);
+  const closeTimer = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(null); setMobile(false); } };
+    const onDown = (e: PointerEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(null); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
+  }, []);
+
+  useEffect(() => { document.body.style.overflow = mobile ? "hidden" : ""; }, [mobile]);
+
+  const hover = (id: MenuId) => ({
+    onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType !== "mouse") return; window.clearTimeout(closeTimer.current); setOpen((cur) => { if (cur !== id) hoverAt.current = Date.now(); return id; }); },
+    onPointerLeave: (e: React.PointerEvent) => { if (e.pointerType !== "mouse") return; closeTimer.current = window.setTimeout(() => setOpen(null), 140); },
+  });
+  const toggle = (id: MenuId) => { if (Date.now() - hoverAt.current < 500) return; setOpen((cur) => (cur === id ? null : id)); };
+  const close = () => { setOpen(null); setMobile(false); };
+
+  return (
+    <header ref={ref} className={`site-nav${scrolled ? " is-scrolled" : ""}`}>
+      <nav className="nav-bar glass" aria-label="Main">
+        <a className="brand" href="/" aria-label="Theorem Team home"><img className="brand-logo" src={logoAsset.url} alt="Theorem Team" width={379} height={128} /></a>
+        <ul className="nav-links">
+          <li {...hover("services")}>
+            <button type="button" className="nav-item" aria-expanded={open === "services"} aria-controls="menu-services" onClick={() => toggle("services")}>Services <ChevronDown aria-hidden="true" /></button>
+            <div id="menu-services" className="nav-panel glass mega" data-open={open === "services"} hidden={open !== "services"}>
+              <div className="mega-list">
+                <p className="nav-panel-label">SERVICES</p>
+                <ul>
+                  {services.map(({ title, icon: Icon, text }) => (
+                    <li key={title}><a className="mega-item" href="#services-heading" onClick={close}><Icon aria-hidden="true" strokeWidth={1.6} /><span><strong>{title}</strong><small>{text}</small></span><ArrowRight className="nav-arrow" aria-hidden="true" /></a></li>
+                  ))}
+                </ul>
+                <a className="mega-all" href="#services-heading" onClick={close}>EXPLORE ALL SERVICES <ArrowRight aria-hidden="true" /></a>
+              </div>
+              <div className="mega-featured">
+                <p className="nav-panel-label">FEATURED WORK</p>
+                <div className="featured-grid">
+                  {featured.map((p) => (
+                    <a className="featured-card" href="#hero-heading" onClick={close} key={p.id}>
+                      <img src={p.src} alt={p.alt} loading="lazy" />
+                      <span className="featured-meta"><em>SHOPIFY BUILD</em><span>View case study <ArrowRight aria-hidden="true" /></span></span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </li>
+          <li {...hover("store")}>
+            <button type="button" className="nav-item" aria-expanded={open === "store"} aria-controls="menu-store" onClick={() => toggle("store")}>Pre-Built Store <span className="nav-new">NEW</span></button>
+            <div id="menu-store" className="nav-panel glass compact" data-open={open === "store"} hidden={open !== "store"}>
+              <p className="nav-panel-label">PRE-BUILT STORE</p>
+              <p className="nav-panel-text">Launch-ready Shopify stores, built on Theorem Team foundations. Details coming soon.</p>
+            </div>
+          </li>
+          <li><a className="nav-item" href="#hero-heading">Case Studies</a></li>
+          <li {...hover("resources")}>
+            <button type="button" className="nav-item" aria-expanded={open === "resources"} aria-controls="menu-resources" onClick={() => toggle("resources")}>Resources <ChevronDown aria-hidden="true" /></button>
+            <div id="menu-resources" className="nav-panel glass compact" data-open={open === "resources"} hidden={open !== "resources"}>
+              <p className="nav-panel-label">RESOURCES</p>
+              <ul>
+                {resources.map((r) => (
+                  <li key={r.title}><a className="mega-item plain" href="#hero-heading" onClick={close}><span><strong>{r.title}</strong><small>{r.text}</small></span><ArrowRight className="nav-arrow" aria-hidden="true" /></a></li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <DialogTrigger asChild><button type="button" className="nav-cta">BUILD WITH US <ArrowRight aria-hidden="true" /></button></DialogTrigger>
+        <button type="button" className="nav-menu-btn" aria-expanded={mobile} aria-controls="mobile-menu" aria-label={mobile ? "Close menu" : "Open menu"} onClick={() => setMobile((m) => !m)}>{mobile ? <X /> : <Menu />}</button>
+      </nav>
+
+      {mobile && (
+        <div id="mobile-menu" className="mobile-panel glass">
+          <ul>
+            <li>
+              <button type="button" className="mobile-item" aria-expanded={mobileSection === "services"} onClick={() => setMobileSection((s) => (s === "services" ? null : "services"))}>Services <ChevronDown aria-hidden="true" /></button>
+              {mobileSection === "services" && (
+                <ul className="mobile-sub">
+                  {services.map(({ title, icon: Icon }) => (<li key={title}><a href="#services-heading" onClick={close}><Icon aria-hidden="true" strokeWidth={1.6} />{title}</a></li>))}
+                  <li><a className="mobile-all" href="#services-heading" onClick={close}>EXPLORE ALL SERVICES <ArrowRight aria-hidden="true" /></a></li>
+                </ul>
+              )}
+            </li>
+            <li><a className="mobile-item" href="#hero-heading" onClick={close}>Pre-Built Store <span className="nav-new">NEW</span></a></li>
+            <li><a className="mobile-item" href="#hero-heading" onClick={close}>Case Studies</a></li>
+            <li>
+              <button type="button" className="mobile-item" aria-expanded={mobileSection === "resources"} onClick={() => setMobileSection((s) => (s === "resources" ? null : "resources"))}>Resources <ChevronDown aria-hidden="true" /></button>
+              {mobileSection === "resources" && (
+                <ul className="mobile-sub">{resources.map((r) => (<li key={r.title}><a href="#hero-heading" onClick={close}>{r.title}</a></li>))}</ul>
+              )}
+            </li>
+          </ul>
+          <DialogTrigger asChild><button type="button" className="nav-cta mobile-cta" onClick={() => setMobile(false)}>BUILD WITH US <ArrowRight aria-hidden="true" /></button></DialogTrigger>
+        </div>
+      )}
+    </header>
+  );
+}

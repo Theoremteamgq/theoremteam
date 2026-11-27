@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import shopifyAsset from "@/assets/shopify.svg.asset.json";
-import logoAsset from "@/assets/theorem-team-logo.png.asset.json";
+import { SiteNav } from "@/components/site-nav";
 import { ShopifyPartnerBadge } from "@/components/shopify-partner-badge";
 import { CommerceVisual } from "@/components/commerce-visual";
 import { PlatformMarquee } from "@/components/platform-marquee";
@@ -27,11 +27,7 @@ function Index() {
   return (
     <Dialog>
       <div className="theorem-page">
-        <header className="site-header">
-          <a className="brand" href="/" aria-label="Theorem Team home">
-            <img className="brand-logo" src={logoAsset.url} alt="Theorem Team" width={379} height={128} />
-          </a>
-        </header>
+        <SiteNav />
         <main>
           <section className="commerce-hero" aria-labelledby="hero-heading">
             <div className="hero-composition">
