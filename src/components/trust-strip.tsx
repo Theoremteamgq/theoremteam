@@ -12,7 +12,7 @@ const items: TrustItem[] = [
   { id: "trustpilot", name: "Trustpilot", logo: trustpilotAsset.url, label: "Reviews", stars: true },
   { id: "clutch", name: "Clutch", logo: clutchAsset.url, label: "Reviews", stars: true },
   { id: "shopify", name: "Shopify", logo: shopifyAsset.url, label: "Certified Partners" },
-  { id: "techbehemoths", name: "TechBehemoths", logo: techBehemothsAsset.url, label: "Award Winner 2024 & 2025" },
+  { id: "techbehemoths", name: "TechBehemoths", logo: techBehemothsAsset.url, label: "Selected Work", stars: true },
 ];
 
 export function TrustStrip() {

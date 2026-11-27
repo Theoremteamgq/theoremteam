@@ -39,3 +39,4 @@
 - [x] Swap the TechBehemoths award tile for the owner-supplied "Trusted on TechBehemoths" lockup, trimmed of empty edges and its faint ghost background.
 - [x] Verify desktop and mobile rendering, logo completeness, and page containment.
 - [ ] Replace the screenshot-cropped Clutch logo with the official Clutch logo file when the owner supplies it.
+- [x] Change the TechBehemoths wording to "Selected Work" with the same five decorative stars as the other review items.
