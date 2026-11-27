@@ -1,7 +1,7 @@
-import john from "@/assets/team-john.jpg.asset.json";
-import david from "@/assets/team-david.jpg.asset.json";
-import joshua from "@/assets/team-joshua.jpg.asset.json";
-import sam from "@/assets/team-sam.jpg.asset.json";
+import john from "@/assets/team-john-halftone.jpg.asset.json";
+import david from "@/assets/team-david-halftone.jpg.asset.json";
+import joshua from "@/assets/team-joshua-halftone.jpg.asset.json";
+import sam from "@/assets/team-sam-halftone.jpg.asset.json";
 
 export type TeamMember = { name: string; role: string; photo?: string };
 export const teamMembers: TeamMember[] = [
