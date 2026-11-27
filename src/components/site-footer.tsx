@@ -68,7 +68,7 @@ export function SiteFooter() {
               {groups.map(group => <div className="footer-group" key={group.heading}><h3>{group.heading}</h3><ul>{group.items.map(item => <li key={item.label}>{footerLink(item)}</li>)}</ul></div>)}
             </nav>
             <div className="footer-recognition">
-              <h3>RECOGNITION &amp; PARTNERS</h3>
+              <h3>OFFICIAL PARTNER</h3>
               <ShopifyPartnerBadge />
             </div>
           </div>

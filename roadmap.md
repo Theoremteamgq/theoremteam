@@ -76,3 +76,4 @@
 - [x] Verify desktop and phone layout, existing destinations, and coming-soon dialogs.
 - [x] Keep newsletter signup inactive, as confirmed by the owner.
 - [x] Show social logos only, without profile links for now, as requested.
+- [x] Rename the footer recognition heading to "OFFICIAL PARTNER", as requested.
