@@ -8,7 +8,7 @@ export type VideoTestimonial = {
 
 /** Owner-supplied only. The section stays hidden until entries are added. */
 export const videoTestimonials: VideoTestimonial[] = [
-  { youtubeId: "Z3skSkrFOEs", name: "Mary", country: "UK" },
+  { youtubeId: "Z3skSkrFOEs", name: "ZARA BROOKE", country: "UK" },
   { youtubeId: "gga7ZDBQcCE", name: "Arto Kuvaja", country: "Finland" },
 ];
 
