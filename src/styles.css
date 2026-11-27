@@ -469,11 +469,11 @@
 .trust-logo { display: block; height: 28px; width: auto; max-width: 100%; object-fit: contain; filter: brightness(0); }
 .trust-logo-trustpilot { height: 26px; }
 .trust-logo-shopify { height: 30px; }
-.trust-logo-badge { height: 44px; filter: none; border-radius: 10px; }
+.trust-logo-techbehemoths { height: 46px; }
 .trust-label { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 0; color: var(--foreground); font-family: var(--font-sans); font-size: 14px; font-weight: 600; }
 .trust-stars { display: inline-flex; gap: 2px; color: var(--foreground); }
 .trust-stars svg { width: 13px; height: 13px; fill: currentColor; stroke: none; }
-@media (max-width: 1023px) { .trust-strip { padding: 4px 30px 52px; } .trust-label { font-size: 12px; } .trust-logo { height: 22px; } .trust-logo-badge { height: 38px; } }
+@media (max-width: 1023px) { .trust-strip { padding: 4px 30px 52px; } .trust-label { font-size: 12px; } .trust-logo { height: 22px; } .trust-logo-badge { height: 38px; } .trust-logo-techbehemoths { height: 34px; } }
 @media (max-width: 767px) {
   .trust-strip { padding: 0 22px 44px; }
   .trust-strip-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px 0; }

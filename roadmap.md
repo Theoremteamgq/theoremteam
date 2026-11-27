@@ -33,3 +33,9 @@
 - [x] Add the editorial recognition panel and seamless award gallery without inventing awards.
 - [x] Replace the labeled placeholders with the nine owner-supplied award badges (6 TechBehemoths, 2 Clutch, African Excellence).
 - [x] Verify desktop, tablet, mobile, hover pause, and reduced-motion behavior.
+
+## Trust and credibility strip
+- [x] Add the five-item strip below recognition with official logos and no invented ratings, counts or certifications.
+- [x] Swap the TechBehemoths award tile for the owner-supplied "Trusted on TechBehemoths" lockup, trimmed of empty edges and its faint ghost background.
+- [x] Verify desktop and mobile rendering, logo completeness, and page containment.
+- [ ] Replace the screenshot-cropped Clutch logo with the official Clutch logo file when the owner supplies it.
