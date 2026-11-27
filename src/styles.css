@@ -584,16 +584,16 @@
 .about-theorem-header > p { margin: 0 0 20px; font-size: 11px; font-weight: 700; letter-spacing: 0; }
 .about-theorem-header h2 { margin: 0; font-size: 42px; font-weight: 800; line-height: 1.1; letter-spacing: 0; }
 .about-theorem-panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch; gap: 56px; padding: 44px; border: 1px solid var(--about-border); border-radius: 26px; background: var(--about-surface); }
-.about-theorem-story { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
-.about-theorem-story > p { margin: 0 0 20px; color: var(--about-muted); font-size: 16px; line-height: 1.7; font-weight: 400; }
+.about-theorem-story { min-width: 0; }
+.about-theorem-story > p { margin: 0 0 20px; color: var(--about-muted); font-size: 15px; line-height: 1.65; font-weight: 400; }
 .about-theorem-story > p:first-child { color: var(--about-ink); font-weight: 500; }
 .about-theorem-cta { margin-top: 8px; padding: 0 18px; height: 42px; gap: 18px; border: 1px solid var(--about-ink); border-radius: 6px; box-shadow: none; background: var(--about-surface); color: var(--about-ink); font-size: 11px; font-weight: 700; }
 .about-theorem-cta:hover { background: var(--primary); color: var(--about-ink); }
 .about-theorem-cta svg { transition: transform 200ms ease; }
 .about-theorem-cta:hover svg { transform: translateX(3px); }
-.about-theorem-founder { min-width: 0; }
-.founder-photo { width: 100%; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--about-border); border-radius: 18px; background: var(--about-photo-surface); }
-.founder-photo img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform 220ms ease; }
+.about-theorem-founder { min-width: 0; display: grid; grid-template-rows: minmax(240px, 1fr) auto; }
+.founder-photo { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--about-border); border-radius: 18px; background: var(--about-photo-surface); }
+.founder-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; transition: transform 220ms ease; }
 .founder-photo:hover img { transform: scale(1.015); }
 .founder-quote { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; margin: 12px 0 0; padding: 22px; border: 1px solid var(--about-border); border-radius: 12px; background: var(--about-surface); transition: border-color 200ms ease; }
 .founder-quote:hover { border-color: var(--primary); }
@@ -616,6 +616,8 @@
   .about-theorem-header h2 { font-size: 29px; line-height: 1.15; }
   .about-theorem-header > p { margin-bottom: 16px; font-size: 10px; }
   .about-theorem-panel { grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 24px 20px; border-radius: 22px; }
+  .about-theorem-founder { grid-template-rows: auto auto; }
+  .founder-photo { aspect-ratio: 1; }
   .founder-quote { padding: 18px 16px; gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .about-theorem-cta svg, .founder-quote, .founder-photo img { transition: none; } .about-theorem-cta:hover svg, .founder-photo:hover img { transform: none; } }
