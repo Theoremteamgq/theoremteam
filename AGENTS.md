@@ -32,3 +32,4 @@ use the editor.
 ## Application conventions
 - Keep the single-page agency hero on the index route, with presentation styles in the global semantic design system; this keeps the requested experience focused and reusable.
 - Use the shared project button variants for enquiry actions; their destination must be supplied by the owner rather than guessed.
+- Isolate the partner credential in a reusable presentation component using the uploaded asset pointer; this preserves original artwork independently of the headline icon.

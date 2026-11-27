@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import shopifyAsset from "@/assets/shopify.svg.asset.json";
 import logoAsset from "@/assets/theorem-team-logo.png.asset.json";
+import { ShopifyPartnerBadge } from "@/components/shopify-partner-badge";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,6 +32,7 @@ function Index() {
         <main>
           <section className="commerce-hero" aria-labelledby="hero-heading">
             <div className="hero-main">
+              <ShopifyPartnerBadge />
               <div className="eyebrow"><span className="status-dot" /> MULTI-AWARD-WINNING SHOPIFY AGENCY</div>
               <h1 className="hero-heading" id="hero-heading">
                 <span className="headline-line">BUILDING AWARD-WINNING</span>
