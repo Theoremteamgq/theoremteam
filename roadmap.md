@@ -59,3 +59,4 @@
 - [x] Show Vivian Rodvik's supplied headshot in her card while the other eight keep initials avatars.
 - [x] Add Fabio, Barry and James's supplied photos to their review cards, cropped to the face.
 - [x] Add Mark Carroll's and Angela's supplied photos to their review cards.
+- [x] Add Oloyede Abdullah's and Adesewa's supplied photos to their review cards, cropped from the side-by-side portrait.

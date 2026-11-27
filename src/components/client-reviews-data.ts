@@ -5,6 +5,8 @@ import jamesPhoto from "@/assets/review-james-rodgers.png.asset.json";
 import markPhoto from "@/assets/review-mark-carroll.png.asset.json";
 import angelaPhoto from "@/assets/review-angela.png.asset.json";
 import janePhoto from "@/assets/review-jane-oneill.png.asset.json";
+import oloyedePhoto from "@/assets/review-oloyede-abdullah.png.asset.json";
+import adesewaPhoto from "@/assets/review-adesewa.png.asset.json";
 
 export type ClientReview = { quote: string; name: string; role?: string; photo?: string };
 
@@ -17,8 +19,8 @@ export const clientReviews: ClientReview[] = [
   { quote: "Theorem Team saved the day! Innovative strategies, significant traffic & conversion growth. Truly experts in ecommerce marketing!", name: "Mark Carroll", role: "Shopify Store Owner", photo: markPhoto.url },
   { quote: "Absolutely thrilled with the app. An app on Apple & Google that links to my store. Quality and more. I recommend this company 100%", name: "Jane O’Neill", photo: janePhoto.url },
   { quote: "I was struggling with setting up automation emails for my company. I received a message from the Theorem Team offering help. They have been so good, they set out the scope of work and carried it out in a clear way and timely manner. They communicated with me through the whole process. I found the person I worked with to be quick and diligent in his work. I would highly recommend this team for any website work you need.", name: "Angela", photo: angelaPhoto.url },
-  { quote: "I was finding a conversion rate optimization for me and my partner brand and fortunately for me, I find Theorem Team, they handle everything from Page development to A/B testing and It was a great experience with Remilekun and his team", name: "Oloyede Abdullah" },
-  { quote: "Top Shopify service provider I ever since my starting in e-commerce space, I met them Replo agency service directory listing page and they deliver expectational work. Thanks, I will work again", name: "Adesewa" },
+  { quote: "I was finding a conversion rate optimization for me and my partner brand and fortunately for me, I find Theorem Team, they handle everything from Page development to A/B testing and It was a great experience with Remilekun and his team", name: "Oloyede Abdullah", photo: oloyedePhoto.url },
+  { quote: "Top Shopify service provider I ever since my starting in e-commerce space, I met them Replo agency service directory listing page and they deliver expectational work. Thanks, I will work again", name: "Adesewa", photo: adesewaPhoto.url },
 ];
 
 export function initials(name: string) {
