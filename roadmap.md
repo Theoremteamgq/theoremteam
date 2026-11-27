@@ -22,3 +22,7 @@
 - [x] Source recognizable logo artwork for the ten requested platforms.
 - [x] Add the contained two-row marquee below the hero with opposing horizontal movement and edge fades.
 - [x] Verify desktop/tablet/mobile rendering and readable reduced-motion presentation.
+
+## Why Theorem comparison
+- [x] Add the six-row comparison table with the supplied copy and highlighted Theorem Team column.
+- [x] Verify desktop/tablet/mobile layout, horizontal scrolling, and sticky criteria column.

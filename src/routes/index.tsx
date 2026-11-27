@@ -8,6 +8,7 @@ import { ShopifyPartnerBadge } from "@/components/shopify-partner-badge";
 import { CommerceVisual } from "@/components/commerce-visual";
 import { PlatformMarquee } from "@/components/platform-marquee";
 import { ServicesSection } from "@/components/services-section";
+import { WhyTheoremSection } from "@/components/why-theorem-section";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -50,6 +51,7 @@ function Index() {
           </section>
           <PlatformMarquee />
           <ServicesSection />
+          <WhyTheoremSection />
         </main>
       </div>
       <DialogContent className="enquiry-dialog">
