@@ -65,7 +65,6 @@ export function SiteNav() {
                     <li key={title}><a className="mega-item" href="#services-heading" onClick={close}><Icon aria-hidden="true" strokeWidth={1.6} /><span><strong>{title}</strong><small>{text}</small></span><ArrowRight className="nav-arrow" aria-hidden="true" /></a></li>
                   ))}
                 </ul>
-                <a className="mega-all" href="#services-heading" onClick={close}>EXPLORE ALL SERVICES <ArrowRight aria-hidden="true" /></a>
               </div>
               <div className="mega-featured">
                 <p className="nav-panel-label">FEATURED WORK</p>
@@ -112,7 +111,6 @@ export function SiteNav() {
               {mobileSection === "services" && (
                 <ul className="mobile-sub">
                   {services.map(({ title, icon: Icon }) => (<li key={title}><a href="#services-heading" onClick={close}><Icon aria-hidden="true" strokeWidth={1.6} />{title}</a></li>))}
-                  <li><a className="mobile-all" href="#services-heading" onClick={close}>EXPLORE ALL SERVICES <ArrowRight aria-hidden="true" /></a></li>
                 </ul>
               )}
             </li>
