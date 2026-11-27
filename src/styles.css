@@ -75,6 +75,7 @@
 }
 
 :root {
+  --cta-ink: oklch(0.177109117 0.01233615 292.736873);
   --radius: 0.5rem;
   --background: oklch(0.985 0.002 100);
   --foreground: oklch(0.16 0 0);
@@ -175,8 +176,12 @@
 .site-header { height: 108px; margin: 0 54px; display: flex; align-items: center; border-bottom: 1px solid var(--border); }
 .brand { display: inline-flex; color: var(--foreground); text-decoration: none; }
 .brand-logo { display: block; width: 190px; max-width: 100%; height: auto; object-fit: contain; }
-.button-project { height: 55px; border: 1px solid var(--foreground); border-radius: 6px; background: var(--primary); color: var(--primary-foreground); font-size: 12px; font-weight: 700; padding: 0 25px; gap: 32px; box-shadow: 3px 3px 0 var(--foreground); transition: transform 180ms, box-shadow 180ms, background 180ms; }
-.button-project:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--foreground); background: var(--soft-lime); }
+.button-project { height: 55px; border: 1px solid var(--cta-ink); border-radius: 6px; background: var(--primary); color: var(--cta-ink); font-family: var(--font-sans); font-size: 12px; font-weight: 700; padding: 0 25px; gap: 32px; box-shadow: 3px 3px 0 var(--cta-ink); transition: transform 180ms, box-shadow 180ms, background 180ms; }
+.button-project:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--cta-ink); background: var(--soft-lime); }
+.button-audit { background: var(--background); box-shadow: none; }
+.button-audit:hover { background: var(--soft-lime); box-shadow: none; }
+.hero-actions { display: flex; align-items: flex-start; justify-content: flex-start; gap: 18px; }
+@media (max-width: 767px) { .hero-actions { flex-direction: column; gap: 16px; } .hero-actions .button-project { width: 206px; } }
 .button-header { height: 40px; background: transparent; box-shadow: none; padding: 0 17px; gap: 24px; }
 .button-header:hover { box-shadow: none; background: var(--primary); transform: none; }
 .commerce-hero { position: relative; padding: 48px 54px 64px; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 88px 88px; }

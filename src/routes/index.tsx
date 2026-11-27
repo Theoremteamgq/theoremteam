@@ -42,7 +42,10 @@ function Index() {
               </h1>
               <p className="hero-disciplines">DESIGN. SPEED. CONVERSION. RETENTION.</p>
               <p className="hero-copy">We design, build, and optimize Shopify experiences engineered for growth.</p>
-              <DialogTrigger asChild><Button variant="project" className="hero-cta">START A PROJECT <ArrowRight /></Button></DialogTrigger>
+              <div className="hero-actions">
+                <DialogTrigger asChild><Button variant="project" className="hero-cta" aria-label="BUILD WITH US →">BUILD WITH US <ArrowRight aria-hidden="true" /></Button></DialogTrigger>
+                <DialogTrigger asChild><Button variant="audit" className="hero-cta">FREE AUDIT</Button></DialogTrigger>
+              </div>
             </div>
             <CommerceVisual />
             </div>
