@@ -78,3 +78,7 @@
 - [x] Show social logos only, without profile links for now, as requested.
 - [x] Rename the footer recognition heading to "OFFICIAL PARTNER", as requested.
 - [x] Add Lovable Certified Partner 2026 and Klaviyo Partner marks to OFFICIAL PARTNER in black monochrome.
+
+## Video testimonials + brand wall
+- [x] Prepare the side-by-side layout with divider and 3x3 logo grid (2 columns on phone).
+- [ ] Add genuine client logos when the owner supplies them.
