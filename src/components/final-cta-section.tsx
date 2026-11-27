@@ -10,7 +10,7 @@ export function FinalCtaSection() {
         <h2 className="final-cta-heading" id="final-cta-heading">Ready To Build A Shopify Store That Actually Performs?</h2>
         <p className="final-cta-copy">We’ll look at your store, identify the biggest opportunities, and show you what we’d fix first.</p>
         <DialogTrigger asChild><Button variant="project" className="hero-cta final-cta-button">BUILD WITH US <ArrowRight aria-hidden="true" /></Button></DialogTrigger>
-        <p className="final-cta-proof">Shopify-first · Strategy-led · Built for growth</p>
+        <p className="final-cta-proof"><span className="final-cta-stat">50+</span> brands</p>
       </div>
     </section>
   );

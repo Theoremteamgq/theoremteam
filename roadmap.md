@@ -65,3 +65,7 @@
 - [x] Add the two owner-supplied YouTube testimonials with the supplied links.
 - [x] Show Mary (UK) and Arto Kuvaja (Finland) as the supplied client attributions.
 - [x] Confirm the section heading clears the navigation bar on phone; the earlier collision was a scroll-position artifact, not a layout fault.
+
+## Get Started proof line
+- [x] Replace the "Shopify-first · Strategy-led · Built for growth" line with the owner-supplied 50+ brands figure.
+- [x] Verify desktop and phone presentation of the new line.
