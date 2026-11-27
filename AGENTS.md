@@ -54,3 +54,4 @@ use the editor.
 - The whole site, About page included, uses only the existing Bricolage Grotesque system (Instrument Serif italic as rare accent); never add a monospace or other font family.
 - Keep the About page How We Work timeline in src/components/how-we-work-section.tsx after Our Story; CSS scroll-timeline motion only, skipped under reduced motion.
 - Keep the About Team section in src/components/team-section.tsx with owner-supplied members in team-data.ts; initials placeholders until real photos are supplied, never generated faces.
+- Legal pages render owner-supplied markdown from src/content/legal/*.md through src/components/legal-page.tsx; old legal URLs 301-redirect via beforeLoad routes, so wording stays verbatim and editable in one place.

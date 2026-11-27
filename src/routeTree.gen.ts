@@ -12,6 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CaseStudiesRouteImport } from './routes/case-studies'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as PrivacyPolicyDataAgreementForSuperiorSolutionsRouteImport } from './routes/privacy-policy-data-agreement-for-superior-solutions'
+import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
+import { Route as RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRouteImport } from './routes/refund-policy-non-refundable-services-and-conditions-theorem-team'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
+import { Route as TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRouteImport } from './routes/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +35,134 @@ const CaseStudiesRoute = CaseStudiesRouteImport.update({
   path: '/case-studies',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyDataAgreementForSuperiorSolutionsRoute =
+  PrivacyPolicyDataAgreementForSuperiorSolutionsRouteImport.update({
+    id: '/privacy-policy-data-agreement-for-superior-solutions',
+    path: '/privacy-policy-data-agreement-for-superior-solutions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const RefundPolicyRoute = RefundPolicyRouteImport.update({
+  id: '/refund-policy',
+  path: '/refund-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute =
+  RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRouteImport.update({
+    id: '/refund-policy-non-refundable-services-and-conditions-theorem-team',
+    path: '/refund-policy-non-refundable-services-and-conditions-theorem-team',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
+  id: '/terms-and-conditions',
+  path: '/terms-and-conditions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute =
+  TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRouteImport.update(
+    {
+      id: '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team',
+      path: '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/case-studies': typeof CaseStudiesRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/privacy-policy-data-agreement-for-superior-solutions': typeof PrivacyPolicyDataAgreementForSuperiorSolutionsRoute
+  '/refund-policy': typeof RefundPolicyRoute
+  '/refund-policy-non-refundable-services-and-conditions-theorem-team': typeof RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/case-studies': typeof CaseStudiesRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/privacy-policy-data-agreement-for-superior-solutions': typeof PrivacyPolicyDataAgreementForSuperiorSolutionsRoute
+  '/refund-policy': typeof RefundPolicyRoute
+  '/refund-policy-non-refundable-services-and-conditions-theorem-team': typeof RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/case-studies': typeof CaseStudiesRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/privacy-policy-data-agreement-for-superior-solutions': typeof PrivacyPolicyDataAgreementForSuperiorSolutionsRoute
+  '/refund-policy': typeof RefundPolicyRoute
+  '/refund-policy-non-refundable-services-and-conditions-theorem-team': typeof RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/case-studies'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/case-studies'
+    | '/privacy-policy'
+    | '/privacy-policy-data-agreement-for-superior-solutions'
+    | '/refund-policy'
+    | '/refund-policy-non-refundable-services-and-conditions-theorem-team'
+    | '/sitemap.xml'
+    | '/terms-and-conditions'
+    | '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/case-studies'
-  id: '__root__' | '/' | '/about' | '/case-studies'
+  to:
+    | '/'
+    | '/about'
+    | '/case-studies'
+    | '/privacy-policy'
+    | '/privacy-policy-data-agreement-for-superior-solutions'
+    | '/refund-policy'
+    | '/refund-policy-non-refundable-services-and-conditions-theorem-team'
+    | '/sitemap.xml'
+    | '/terms-and-conditions'
+    | '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/case-studies'
+    | '/privacy-policy'
+    | '/privacy-policy-data-agreement-for-superior-solutions'
+    | '/refund-policy'
+    | '/refund-policy-non-refundable-services-and-conditions-theorem-team'
+    | '/sitemap.xml'
+    | '/terms-and-conditions'
+    | '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   CaseStudiesRoute: typeof CaseStudiesRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  PrivacyPolicyDataAgreementForSuperiorSolutionsRoute: typeof PrivacyPolicyDataAgreementForSuperiorSolutionsRoute
+  RefundPolicyRoute: typeof RefundPolicyRoute
+  RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute: typeof RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TermsAndConditionsRoute: typeof TermsAndConditionsRoute
+  TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute: typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +188,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CaseStudiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy-data-agreement-for-superior-solutions': {
+      id: '/privacy-policy-data-agreement-for-superior-solutions'
+      path: '/privacy-policy-data-agreement-for-superior-solutions'
+      fullPath: '/privacy-policy-data-agreement-for-superior-solutions'
+      preLoaderRoute: typeof PrivacyPolicyDataAgreementForSuperiorSolutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund-policy': {
+      id: '/refund-policy'
+      path: '/refund-policy'
+      fullPath: '/refund-policy'
+      preLoaderRoute: typeof RefundPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund-policy-non-refundable-services-and-conditions-theorem-team': {
+      id: '/refund-policy-non-refundable-services-and-conditions-theorem-team'
+      path: '/refund-policy-non-refundable-services-and-conditions-theorem-team'
+      fullPath: '/refund-policy-non-refundable-services-and-conditions-theorem-team'
+      preLoaderRoute: typeof RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms-and-conditions': {
+      id: '/terms-and-conditions'
+      path: '/terms-and-conditions'
+      fullPath: '/terms-and-conditions'
+      preLoaderRoute: typeof TermsAndConditionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': {
+      id: '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
+      path: '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
+      fullPath: '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
+      preLoaderRoute: typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +244,16 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   CaseStudiesRoute: CaseStudiesRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  PrivacyPolicyDataAgreementForSuperiorSolutionsRoute:
+    PrivacyPolicyDataAgreementForSuperiorSolutionsRoute,
+  RefundPolicyRoute: RefundPolicyRoute,
+  RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute:
+    RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TermsAndConditionsRoute: TermsAndConditionsRoute,
+  TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute:
+    TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
