@@ -70,3 +70,9 @@
 - [x] Replace the "Shopify-first · Strategy-led · Built for growth" line with the owner-supplied 50+ brands figure.
 - [x] Verify desktop and phone presentation of the new line.
 - [x] Update the line to the confirmed rating, audited-pages count, and brand count, with numeric regression tests.
+
+## Editorial homepage footer
+- [x] Add the newsletter layout, navigation columns, supplied awards and Shopify Partner artwork, company name, and legal bar.
+- [x] Verify desktop and phone layout, existing destinations, and coming-soon dialogs.
+- [x] Keep newsletter signup inactive, as confirmed by the owner.
+- [x] Show social logos only, without profile links for now, as requested.

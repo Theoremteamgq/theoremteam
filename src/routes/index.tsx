@@ -17,6 +17,7 @@ import { ClientReviewsSection } from "@/components/client-reviews-section";
 import { VideoTestimonialsSection } from "@/components/video-testimonials-section";
 import { FaqSection } from "@/components/faq-section";
 import { FinalCtaSection } from "@/components/final-cta-section";
+import { SiteFooter } from "@/components/site-footer";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -69,6 +70,7 @@ function Index() {
           <FaqSection />
           <FinalCtaSection />
         </main>
+        <SiteFooter />
       </div>
       <DialogContent className="enquiry-dialog">
         <DialogTitle>Let’s build something great.</DialogTitle>

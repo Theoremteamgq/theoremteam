@@ -46,3 +46,4 @@ use the editor.
 - Keep the FAQ (src/components/faq-section.tsx, data in faq-data.ts) and Final CTA as the last two homepage sections; owner-supplied FAQ copy verbatim, one item open at a time, CTA opens the shared enquiry dialog and shows no invented stats.
 - Keep Final CTA credibility figures in a browser-safe data module with numeric regression tests; this prevents reference-image statistics from replacing owner-supplied figures.
 - Keep video testimonials in their own component fed by owner-supplied entries (video-testimonials-data.ts); hidden while empty, YouTube thumbnail until clicked, then a modal player — never invented clients.
+- Keep the homepage footer in its own component using existing section anchors, real route links, and explicit coming-soon dialogs for unpublished pages; keep newsletter signup and social destinations inactive until owner-supplied delivery and URLs are available, so no subscription or navigation success is fabricated.
