@@ -50,3 +50,4 @@ use the editor.
 - Keep the footer OFFICIAL PARTNER block to owner-supplied partner artwork only (Shopify, Lovable, Klaviyo) rendered as single-ink monochrome pointers; never add a partner mark or programme name the owner has not supplied.
 - Keep the homepage client logo wall fed by owner-supplied genuine client logos (src/components/client-logos-data.ts), hidden while empty; reference-image brands are never used, since a logo implies a client relationship.
 - Keep the About page at /about with its hero in src/components/about-hero.tsx and owner-supplied figures in about-hero-data.ts (tested); shared nav/footer hash links use /#anchor so they work from any page.
+- Keep the About page Our Story section in src/components/our-story-section.tsx, reusing the founder portrait asset and companyOrigin data; reveal motion is CSS scroll-timeline only, skipped under reduced motion.

@@ -804,3 +804,25 @@
   .about-stat:nth-child(n+3) { border-top: 1px solid rgb(17 16 22 / 0.18); }
   .about-hero-meta { line-height: 2; letter-spacing: 0.14em; }
 }
+
+/* About page: Our Story, continuing the hero grid */
+.our-story { background-color: #F7F7F5; background-image: linear-gradient(rgb(17 16 22 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(17 16 22 / 0.045) 1px, transparent 1px); background-size: 52px 52px; color: #111016; text-align: center; padding: clamp(40px, 6vw, 80px) 24px clamp(80px, 10vw, 130px); }
+.our-story-eyebrow { margin-bottom: 24px; }
+.our-story-heading { font-family: var(--font-sans); font-weight: 800; font-size: clamp(38px, 5.4vw, 76px); line-height: 0.98; letter-spacing: -0.03em; margin: 0 auto clamp(40px, 5vw, 60px); }
+.our-story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 1120px; margin: 0 auto; align-items: stretch; text-align: left; }
+.our-story-panel { border: 1px solid #111016; border-radius: 24px; background: #F7F7F5; padding: clamp(28px, 3.4vw, 44px); font-family: var(--font-mono); font-size: 15px; line-height: 1.75; display: flex; flex-direction: column; }
+.our-story-panel p { margin: 0 0 20px; }
+.our-story-sign { margin-top: auto !important; margin-bottom: 0 !important; padding-top: 8px; }
+.our-story-photo { border: 1px solid #111016; border-radius: 24px; background: #F7F7F5; padding: 12px; display: flex; }
+.our-story-photo img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; object-position: center 30%; border-radius: 16px; border: 1px solid rgb(17 16 22 / 0.2); filter: grayscale(1); display: block; }
+.our-story-closing { font-family: var(--font-sans); font-weight: 800; font-size: clamp(30px, 3.8vw, 54px); line-height: 1.02; letter-spacing: -0.025em; margin: clamp(56px, 7vw, 88px) auto 0; }
+@keyframes story-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .story-reveal { animation: story-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+  }
+}
+@media (max-width: 760px) {
+  .our-story-grid { grid-template-columns: 1fr; }
+  .our-story-photo img { aspect-ratio: 1; min-height: 0; height: auto; }
+}

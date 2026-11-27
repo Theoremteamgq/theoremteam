@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { SiteNav } from "@/components/site-nav";
 import { AboutHero } from "@/components/about-hero";
+import { OurStorySection } from "@/components/our-story-section";
 import { SiteFooter } from "@/components/site-footer";
 
 export const Route = createFileRoute("/about")({
@@ -23,7 +24,7 @@ function AboutPage() {
     <Dialog>
       <div className="theorem-page">
         <SiteNav />
-        <main><AboutHero /></main>
+        <main><AboutHero /><OurStorySection /></main>
         <SiteFooter />
       </div>
       <DialogContent className="enquiry-dialog">
