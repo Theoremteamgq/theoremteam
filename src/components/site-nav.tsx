@@ -86,7 +86,7 @@ export function SiteNav() {
               <p className="nav-panel-text">Launch-ready Shopify stores, built on Theorem Team foundations. Details coming soon.</p>
             </div>
           </li>
-          <li><a className="nav-item" href="#hero-heading">Case Studies</a></li>
+          <li><a className="nav-item" href="#hero-heading">About</a></li>
           <li {...hover("resources")}>
             <button type="button" className="nav-item" aria-expanded={open === "resources"} aria-controls="menu-resources" onClick={() => toggle("resources")}>Resources <ChevronDown aria-hidden="true" /></button>
             <div id="menu-resources" className="nav-panel glass compact" data-open={open === "resources"} hidden={open !== "resources"}>
@@ -115,7 +115,7 @@ export function SiteNav() {
               )}
             </li>
             <li><a className="mobile-item" href="#hero-heading" onClick={close}>Pre-Built Store <span className="nav-new">NEW</span></a></li>
-            <li><a className="mobile-item" href="#hero-heading" onClick={close}>Case Studies</a></li>
+            <li><a className="mobile-item" href="#hero-heading" onClick={close}>About</a></li>
             <li>
               <button type="button" className="mobile-item" aria-expanded={mobileSection === "resources"} onClick={() => setMobileSection((s) => (s === "resources" ? null : "resources"))}>Resources <ChevronDown aria-hidden="true" /></button>
               {mobileSection === "resources" && (
