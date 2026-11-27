@@ -6,6 +6,7 @@ import shopifyAsset from "@/assets/shopify.svg.asset.json";
 import logoAsset from "@/assets/theorem-team-logo.png.asset.json";
 import { ShopifyPartnerBadge } from "@/components/shopify-partner-badge";
 import { CommerceVisual } from "@/components/commerce-visual";
+import { PlatformMarquee } from "@/components/platform-marquee";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -50,6 +51,7 @@ function Index() {
             <CommerceVisual />
             </div>
           </section>
+          <PlatformMarquee />
         </main>
       </div>
       <DialogContent className="enquiry-dialog">

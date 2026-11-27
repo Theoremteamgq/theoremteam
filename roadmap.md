@@ -17,3 +17,8 @@
 ## Two-way project showcase
 - [x] Prepare opposing infinite columns, screenshot proportions, thin borders, edge fades, and reduced-motion support without changing the left hero.
 - [x] Replace the existing illustration with all ten owner-supplied screenshots and verify opposing scrolling, original proportions, CTA behavior, and desktop/tablet/mobile containment.
+
+## Commerce and design tools
+- [x] Source recognizable logo artwork for the ten requested platforms.
+- [x] Add the contained two-row marquee below the hero with opposing horizontal movement and edge fades.
+- [x] Verify desktop/tablet/mobile rendering and readable reduced-motion presentation.
