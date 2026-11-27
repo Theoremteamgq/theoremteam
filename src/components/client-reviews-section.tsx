@@ -13,7 +13,6 @@ function ReviewCard({ review }: { review: (typeof clientReviews)[number] }) {
         )}
         <span className="review-meta">
           <span className="review-name">{review.name}</span>
-          {review.role && <span className="review-role">{review.role}</span>}
         </span>
       </figcaption>
     </figure>
