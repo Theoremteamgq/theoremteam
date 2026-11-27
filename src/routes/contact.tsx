@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
 import { SiteNav } from "@/components/site-nav";
 import { FinalCtaSection } from "@/components/final-cta-section";
 import { SiteFooter } from "@/components/site-footer";
@@ -46,12 +45,6 @@ function ContactPage() {
             <p>Have a question or ready to start?</p>
             <a href={`mailto:${contactEmail}`}>{contactEmail} <ArrowRight aria-hidden="true" /></a>
           </div>
-          <section className="contact-cta" aria-labelledby="contact-cta-heading">
-            <p className="about-hero-eyebrow">NOT SURE WHERE TO START?</p>
-            <h2 id="contact-cta-heading">TELL US WHAT'S NOT WORKING.</h2>
-            <p className="contact-hero-copy">You don't need to have the perfect brief. Tell us what's happening with your store, and we'll help you figure out the next step.</p>
-            <Button asChild variant="project" className="hero-cta"><a href={`mailto:${contactEmail}?subject=New%20project%20enquiry`}>BUILD WITH US <ArrowRight aria-hidden="true" /></a></Button>
-          </section>
         </main>
         <FinalCtaSection />
         <SiteFooter />
