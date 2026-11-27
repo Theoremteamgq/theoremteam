@@ -20,7 +20,7 @@ export function AboutTheoremSection() {
             <p>That's why we combine strategy, design, development, and performance thinking in the work we do — building experiences that don't just look better, but are designed to perform better.</p>
             <p>Today, Theorem Team works with ambitious ecommerce brands to build, improve, and scale the digital experiences behind their businesses.</p>
             <Dialog>
-              <DialogTrigger asChild><Button variant="outline" className="about-theorem-cta">ABOUT THEOREM <ArrowRight aria-hidden="true" /></Button></DialogTrigger>
+              <DialogTrigger asChild><Button variant="outline" className="about-theorem-cta">ABOUT THEOREM TEAM <ArrowRight aria-hidden="true" /></Button></DialogTrigger>
               <DialogContent>
                 <DialogTitle>More about Theorem Team</DialogTitle>
                 <DialogDescription>Our full company story is coming soon.</DialogDescription>
