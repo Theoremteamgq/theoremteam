@@ -460,3 +460,26 @@
 @media (max-width: 1023px) { .recognition-section { padding: 0 30px 56px; } .recognition-grid { grid-template-columns: minmax(0, .46fr) minmax(0, .54fr); } .recognition-editorial, .recognition-gallery { min-height: 330px; } .recognition-editorial { padding: 28px; } .recognition-editorial h2 { font-size: 29px; } .recognition-copy { margin-top: 22px; font-size: 13px; } }
 @media (max-width: 767px) { .recognition-section { padding: 0 22px 48px; } .recognition-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; } .recognition-editorial, .recognition-gallery { min-height: 320px; border-radius: 22px; } .recognition-editorial { padding: 30px 25px; } .recognition-eyebrow { margin-bottom: 24px; font-size: 9px; } .recognition-editorial h2 { font-size: clamp(27px, 7.7vw, 36px); } .recognition-copy { font-size: 14px; } .recognition-gallery { min-height: 260px; } .recognition-awards-sequence { gap: 30px; padding-right: 30px; } .recognition-award { flex-basis: 156px; width: 156px; min-height: 150px; } .recognition-award img { max-height: 126px; } }
 @media (prefers-reduced-motion: reduce) { .recognition-awards-viewport { overflow-x: auto; mask-image: none; scrollbar-width: thin; scrollbar-color: var(--primary) var(--comparison-border); } .recognition-awards-track { animation: none; will-change: auto; } .recognition-awards-sequence[aria-hidden="true"] { display: none; } }
+
+/* Trust / credibility strip */
+.trust-strip { padding: 8px 54px 64px; background: var(--comparison-section); }
+.trust-strip-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; max-width: 1600px; margin: 0 auto; padding: 26px 0; list-style: none; border-top: 1px solid var(--comparison-border); border-bottom: 1px solid var(--comparison-border); }
+.trust-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 0; padding: 6px 12px; text-align: center; }
+.trust-item + .trust-item { border-left: 1px solid var(--comparison-border); }
+.trust-logo { display: block; height: 28px; width: auto; max-width: 100%; object-fit: contain; filter: brightness(0); }
+.trust-logo-trustpilot { height: 26px; }
+.trust-logo-shopify { height: 30px; }
+.trust-logo-badge { height: 44px; filter: none; border-radius: 10px; }
+.trust-label { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 0; color: var(--foreground); font-family: var(--font-sans); font-size: 14px; font-weight: 600; }
+.trust-stars { display: inline-flex; gap: 2px; color: var(--foreground); }
+.trust-stars svg { width: 13px; height: 13px; fill: currentColor; stroke: none; }
+@media (max-width: 1023px) { .trust-strip { padding: 4px 30px 52px; } .trust-label { font-size: 12px; } .trust-logo { height: 22px; } .trust-logo-badge { height: 38px; } }
+@media (max-width: 767px) {
+  .trust-strip { padding: 0 22px 44px; }
+  .trust-strip-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px 0; }
+  .trust-item { padding: 16px 8px; }
+  .trust-item + .trust-item { border-left: 0; }
+  .trust-item:nth-child(even) { border-left: 1px solid var(--comparison-border); }
+  .trust-item:nth-child(n+3) { border-top: 1px solid var(--comparison-border); }
+  .trust-item:last-child { grid-column: 1 / -1; border-left: 0; }
+}

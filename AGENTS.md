@@ -39,3 +39,4 @@ use the editor.
 - Keep the services section in its own presentation component with a static five-service list on a 6-column grid (2 wide + 3 narrow); card CTAs open the shared enquiry dialog until the owner supplies destinations.
 - Keep the site navigation in its own client component (src/components/site-nav.tsx) with CSS-only glass styling; links point to on-page anchors and the CTA opens the shared enquiry dialog until real pages and destinations exist.
 - Keep the recognition section in its own presentation component fed by a curated owner-supplied badge list (src/components/award-badges.ts) with duplicated marquee sequences; never render placeholder tiles or invented awards, since the badge artwork is the claim itself.
+- Keep the trust strip in its own presentation component (src/components/trust-strip.tsx) with official logo assets and no invented ratings, counts or certifications; review stars are decorative labels only.
