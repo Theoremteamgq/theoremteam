@@ -41,3 +41,4 @@ use the editor.
 - Keep the recognition section in its own presentation component fed by a curated owner-supplied badge list (src/components/award-badges.ts) with duplicated marquee sequences; never render placeholder tiles or invented awards, since the badge artwork is the claim itself.
 - Keep the trust strip in its own presentation component (src/components/trust-strip.tsx) with official logo assets and no invented ratings, counts or certifications; review stars are decorative labels only.
 - Keep Selected Work in a separate editorial list component with owner-supplied project data and matching asset pointers; send preview links to the temporary Case Studies index, so full stories are not invented.
+- Keep the About homepage preview in its own story-and-founder component, with a marked photo space until an authentic portrait is supplied and a separate coming-soon About dialog; this avoids invented people and confusing company navigation with project enquiries.

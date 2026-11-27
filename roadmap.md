@@ -47,3 +47,8 @@
 - [x] Add temporary Case Studies navigation without full case-study pages.
 - [x] Verify desktop/tablet/mobile presentation, navigation, and result tests.
 - [x] Replace initial thumbnails with the four supplied project images, matched by their artwork.
+
+## About Theorem homepage preview
+- [x] Add the supplied origin story, founding year, founder quote, and compact About CTA.
+- [x] Verify desktop/tablet/mobile layout and CTA behavior.
+- [ ] Replace the marked founder photo space when the owner supplies a suitable photograph.
