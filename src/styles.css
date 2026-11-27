@@ -881,3 +881,28 @@
 @media (max-width: 860px) { .team-layout { grid-template-columns: minmax(0, 1fr); } .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .team-founder-photo { width: min(100%, 220px); } }
 @media (max-width: 520px) { .team-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 360px) { .team-card { padding: 18px 12px 22px; } .team-card h3 { font-size: 16px; } }
+
+/* About — Theorem Team ecosystem */
+.ecosystem-section { background-color: var(--background); background-image: linear-gradient(color-mix(in oklab, var(--foreground) 4.5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--foreground) 4.5%, transparent) 1px, transparent 1px); background-size: 52px 52px; color: var(--foreground); text-align: center; padding: clamp(64px, 8vw, 110px) 20px clamp(80px, 10vw, 130px); }
+.ecosystem-section .about-hero-eyebrow { margin-bottom: 20px; }
+.ecosystem-heading { font-family: var(--font-sans); font-weight: 800; font-size: clamp(38px, 5.4vw, 76px); line-height: .98; letter-spacing: -.03em; margin: 0 auto 24px; }
+.ecosystem-copy { max-width: 700px; margin: 0 auto clamp(40px, 5vw, 64px); color: var(--muted-foreground); font-size: 17px; line-height: 1.6; }
+.ecosystem-grid { list-style: none; max-width: 1120px; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; text-align: left; }
+.ecosystem-card { min-width: 0; display: flex; flex-direction: column; padding: clamp(24px, 2.7vw, 34px); border: 1px solid var(--foreground); border-radius: 20px; background: var(--background); }
+.ecosystem-logo-slot { height: 58px; display: flex; align-items: flex-start; justify-content: flex-start; margin-bottom: 24px; }
+.ecosystem-logo-slot img { display: block; width: auto; max-width: 100%; height: 52px; object-fit: contain; object-position: left center; }
+.ecosystem-card-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+.ecosystem-card h3 { margin: 0; font-size: clamp(21px, 2vw, 25px); font-weight: 750; line-height: 1.15; letter-spacing: -.02em; }
+.ecosystem-status { display: inline-flex; align-items: center; min-height: 24px; padding: 4px 8px; border: 1px solid var(--foreground); border-radius: 999px; background: var(--primary); color: var(--primary-foreground); font-size: 9px; font-weight: 750; line-height: 1.2; letter-spacing: .06em; white-space: nowrap; }
+.ecosystem-description { margin: 0 0 32px; color: var(--muted-foreground); font-size: 15px; line-height: 1.65; }
+.ecosystem-action { display: block; margin-top: auto; padding-top: 18px; border-top: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent); color: var(--foreground); font-size: 11px; font-weight: 700; line-height: 1.5; letter-spacing: .04em; }
+.ecosystem-card:first-child .ecosystem-action { color: color-mix(in oklab, var(--foreground) 72%, var(--primary)); }
+@media (max-width: 960px) and (min-width: 641px) {
+  .ecosystem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+  .ecosystem-card:last-child { grid-column: 1 / -1; width: calc(50% - 8px); justify-self: center; }
+}
+@media (max-width: 640px) {
+  .ecosystem-grid { grid-template-columns: minmax(0, 1fr); max-width: 480px; }
+  .ecosystem-card { padding: 26px 24px; }
+  .ecosystem-logo-slot { margin-bottom: 20px; }
+}
