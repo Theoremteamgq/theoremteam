@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Bot, ChevronDown, LayoutTemplate, Menu, MousePointerClick, RefreshCcw, ShoppingBag, X } from "lucide-react";
-import { DialogTrigger } from "@/components/ui/dialog";
 import logoAsset from "@/assets/theorem-team-logo.png.asset.json";
 import { projectScreenshots } from "@/components/project-screenshots";
 
@@ -100,7 +99,7 @@ export function SiteNav() {
             </div>
           </li>
         </ul>
-        <DialogTrigger asChild><button type="button" className="nav-cta">BUILD WITH US <ArrowRight aria-hidden="true" /></button></DialogTrigger>
+        <Link to="/contact" className="nav-cta">BUILD WITH US <ArrowRight aria-hidden="true" /></Link>
         <button type="button" className="nav-menu-btn" aria-expanded={mobile} aria-controls="mobile-menu" aria-label={mobile ? "Close menu" : "Open menu"} onClick={() => setMobile((m) => !m)}>{mobile ? <X /> : <Menu />}</button>
       </nav>
 
@@ -124,7 +123,7 @@ export function SiteNav() {
               )}
             </li>
           </ul>
-          <DialogTrigger asChild><button type="button" className="nav-cta mobile-cta" onClick={() => setMobile(false)}>BUILD WITH US <ArrowRight aria-hidden="true" /></button></DialogTrigger>
+          <Link to="/contact" className="nav-cta mobile-cta" onClick={() => setMobile(false)}>BUILD WITH US <ArrowRight aria-hidden="true" /></Link>
         </div>
       )}
     </header>
