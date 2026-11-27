@@ -8,9 +8,7 @@ export function VideoTestimonialsSection() {
   if (videoTestimonials.length === 0) return null;
   const label = (v: VideoTestimonial) => (v.name ? `Play video testimonial from ${v.name}` : "Play video testimonial");
   return (
-    <section className="video-testimonials" id="video-testimonials" aria-labelledby="video-testimonials-heading">
-      <p className="section-eyebrow video-eyebrow">VIDEO TESTIMONIALS</p>
-      <h2 className="video-heading" id="video-testimonials-heading">HEAR IT FROM THE BRANDS WE'VE BUILT WITH.</h2>
+    <section className="video-testimonials" id="video-testimonials" aria-label="Video testimonials">
       <div className="video-grid">
         {videoTestimonials.map((v) => (
           <button
