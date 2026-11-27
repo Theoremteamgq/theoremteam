@@ -674,8 +674,8 @@
 .final-cta-copy { margin: 1.5rem 0 2rem; color: #6F6F6B; max-width: 48ch; line-height: 1.6; }
 .final-cta-button { transition: transform .2s ease; }
 .final-cta-button:hover { transform: translateY(-2px); }
-.final-cta-proof { margin: 1.5rem 0 0; font-size: .85rem; color: #6F6F6B; letter-spacing: .02em; }
-.final-cta-stat { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.4rem; color: #111016; letter-spacing: -.02em; margin-right: .4rem; }
+.final-cta-proof { margin: 1.5rem 0 0; font-size: .85rem; color: var(--foreground); letter-spacing: 0; line-height: 1.8; text-wrap: balance; }
+.final-cta-proof > span { white-space: nowrap; }
 
 @media (max-width: 760px) {
   .faq-section { grid-template-columns: 1fr; }

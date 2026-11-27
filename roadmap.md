@@ -69,3 +69,4 @@
 ## Get Started proof line
 - [x] Replace the "Shopify-first · Strategy-led · Built for growth" line with the owner-supplied 50+ brands figure.
 - [x] Verify desktop and phone presentation of the new line.
+- [x] Update the line to the confirmed rating, audited-pages count, and brand count, with numeric regression tests.
