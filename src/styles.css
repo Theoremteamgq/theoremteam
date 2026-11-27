@@ -208,7 +208,7 @@
 .project-wall { --project-wall-gap: 16px; position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--project-wall-gap); width: 100%; min-width: 0; height: 480px; overflow: hidden; padding: 0 8px; mask-image: linear-gradient(to bottom, transparent, var(--foreground) 12%, var(--foreground) 88%, transparent); }
 .project-wall-column { min-width: 0; height: 100%; }
 .project-wall-column-down { padding-top: 38px; transform: translateX(4px); }
-.project-wall-track { display: flex; flex-direction: column; will-change: transform; animation: project-wall-scroll 72s linear infinite; }
+.project-wall-track { display: flex; flex-direction: column; will-change: transform; animation: project-wall-scroll 240s linear infinite; }
 .project-wall-column-down .project-wall-track { animation-direction: reverse; }
 .project-wall-group { display: flex; flex-direction: column; gap: var(--project-wall-gap); padding-bottom: var(--project-wall-gap); }
 .project-wall-card { flex-shrink: 0; margin: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 6px; background: var(--card); box-shadow: 0 2px 6px var(--visual-line); }

@@ -16,4 +16,4 @@
 
 ## Two-way project showcase
 - [x] Prepare opposing infinite columns, screenshot proportions, thin borders, edge fades, and reduced-motion support without changing the left hero.
-- [ ] Replace the existing illustration with real project screenshots and verify the populated wall — blocked on owner-supplied project images.
+- [x] Replace the existing illustration with all ten owner-supplied screenshots and verify opposing scrolling, original proportions, CTA behavior, and desktop/tablet/mobile containment.
