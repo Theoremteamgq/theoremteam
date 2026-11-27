@@ -420,3 +420,41 @@
 @media (max-width: 1023px) { .why-theorem-section { padding: 56px 30px; } .why-theorem-header { grid-template-columns: 1fr; gap: 16px; } .why-theorem-intro { max-width: 560px; } .comparison-table { min-width: 900px; } .comparison-table th, .comparison-table td { padding: 18px 16px; } .comparison-scroll-hint { display: flex; } }
 @media (max-width: 767px) { .why-theorem-section { padding: 48px 22px; } .why-theorem-header { margin-bottom: 24px; } .why-theorem-header h2 { font-size: 31px; line-height: 1.06; } .why-theorem-intro { font-size: 14px; } .comparison-container { border-radius: 20px; } .comparison-table { width: 900px; min-width: 900px; } .comparison-col-criteria { width: 168px; } .comparison-col-theorem { width: 190px; } .comparison-table .comparison-criteria { position: sticky; left: 0; z-index: 2; background: var(--comparison-surface); box-shadow: 1px 0 0 var(--comparison-border); } .comparison-table tbody tr:hover > .comparison-criteria { background: var(--comparison-surface); } .comparison-table thead th { height: 88px; } .comparison-table tbody th { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .comparison-table th, .comparison-table td { transition: none; } }
+
+/* Recognized for the work */
+:root {
+  --recognition-panel: var(--cta-ink);
+  --recognition-panel-foreground: oklch(0.985 0.002 100);
+  --recognition-panel-muted: oklch(0.79 0.005 100);
+  --recognition-surface: oklch(1 0 0);
+  --recognition-placeholder: oklch(0.56 0.003 95);
+}
+.recognition-section { padding: 0 54px 72px; background: var(--comparison-section); }
+.recognition-grid { display: grid; grid-template-columns: minmax(0, .43fr) minmax(0, .57fr); gap: 28px; max-width: 1600px; margin: 0 auto; }
+.recognition-editorial, .recognition-gallery { min-width: 0; min-height: 360px; border-radius: 24px; }
+.recognition-editorial { display: flex; flex-direction: column; justify-content: center; padding: 42px; border: 1px solid color-mix(in oklab, var(--recognition-panel-foreground) 12%, transparent); background: var(--recognition-panel); color: var(--recognition-panel-foreground); }
+.recognition-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 28px; color: var(--recognition-panel-muted); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+.recognition-editorial h2 { margin: 0; font-family: var(--font-sans); font-size: clamp(28px, 2.6vw, 44px); font-weight: 800; line-height: 1.04; letter-spacing: -.035em; }
+.recognition-editorial h2 > span { display: block; }
+.recognition-editorial h2 > span + span { margin-top: 7px; }
+.recognition-highlight { color: var(--primary); }
+.recognition-copy { max-width: 390px; margin: 28px 0 0; color: var(--recognition-panel-muted); font-size: 14px; font-weight: 500; line-height: 1.65; }
+.recognition-gallery { display: flex; align-items: center; overflow: hidden; border: 1px solid var(--comparison-border); background: var(--recognition-surface); }
+.recognition-awards-viewport { width: 100%; overflow: hidden; mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent); }
+.recognition-awards-viewport:focus-visible { outline: 2px solid var(--primary); outline-offset: -4px; }
+.recognition-awards-track { display: flex; width: max-content; animation: recognition-marquee 34s linear infinite; will-change: transform; }
+.recognition-awards-viewport:hover .recognition-awards-track, .recognition-awards-viewport:focus-within .recognition-awards-track { animation-play-state: paused; }
+.recognition-awards-sequence { display: flex; flex-shrink: 0; gap: 72px; padding-right: 72px; }
+.recognition-award { flex: 0 0 190px; width: 190px; min-height: 170px; margin: 0; text-align: center; }
+.recognition-award:not(.recognition-award-placeholder) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.recognition-award img { display: block; width: auto; max-width: 190px; height: auto; max-height: 130px; object-fit: contain; }
+.recognition-award figcaption { max-width: 190px; color: var(--comparison-secondary); font-size: 11px; line-height: 1.45; }
+.recognition-award-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: center; gap: 8px; border: 1px dashed var(--comparison-border); border-radius: 14px; color: var(--recognition-placeholder); }
+.recognition-award-placeholder svg { width: 25px; height: 25px; margin-bottom: 5px; stroke-width: 1.4; }
+.recognition-award-placeholder span { color: var(--comparison-secondary); font-size: 10px; font-weight: 700; letter-spacing: .1em; }
+.recognition-award-placeholder small { font-size: 8px; font-weight: 600; letter-spacing: .09em; }
+@keyframes recognition-marquee { to { transform: translateX(-50%); } }
+@media (max-width: 1279px) { .recognition-grid { gap: 20px; } .recognition-editorial { padding: 32px; } .recognition-awards-sequence { gap: 44px; padding-right: 44px; } .recognition-award { flex-basis: 160px; width: 160px; } }
+@media (max-width: 1023px) { .recognition-section { padding: 0 30px 56px; } .recognition-grid { grid-template-columns: minmax(0, .46fr) minmax(0, .54fr); } .recognition-editorial, .recognition-gallery { min-height: 330px; } .recognition-editorial { padding: 28px; } .recognition-editorial h2 { font-size: 29px; } .recognition-copy { margin-top: 22px; font-size: 13px; } }
+@media (max-width: 767px) { .recognition-section { padding: 0 22px 48px; } .recognition-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; } .recognition-editorial, .recognition-gallery { min-height: 320px; border-radius: 22px; } .recognition-editorial { padding: 30px 25px; } .recognition-eyebrow { margin-bottom: 24px; font-size: 9px; } .recognition-editorial h2 { font-size: clamp(27px, 7.7vw, 36px); } .recognition-copy { font-size: 14px; } .recognition-gallery { min-height: 260px; } .recognition-awards-sequence { gap: 30px; padding-right: 30px; } .recognition-award { flex-basis: 156px; width: 156px; min-height: 150px; } .recognition-award img { max-width: 156px; max-height: 112px; } }
+@media (prefers-reduced-motion: reduce) { .recognition-awards-viewport { overflow-x: auto; mask-image: none; scrollbar-width: thin; scrollbar-color: var(--primary) var(--comparison-border); } .recognition-awards-track { animation: none; will-change: auto; } .recognition-awards-sequence[aria-hidden="true"] { display: none; } }

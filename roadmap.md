@@ -28,3 +28,8 @@
 - [x] Verify desktop/tablet/mobile layout, horizontal scrolling, and sticky criteria column.
 - [x] Refine the section to warm off-white and white with a subtle lime Theorem Team column and revised copy.
 - [x] Recheck the light presentation and responsive scrolling.
+
+## Recognized for the work
+- [x] Add the editorial recognition panel and seamless award gallery without inventing awards.
+- [ ] Replace the labeled placeholders when the owner supplies real award badge artwork.
+- [x] Verify desktop, tablet, mobile, hover pause, and reduced-motion behavior.

@@ -9,6 +9,7 @@ import { CommerceVisual } from "@/components/commerce-visual";
 import { PlatformMarquee } from "@/components/platform-marquee";
 import { ServicesSection } from "@/components/services-section";
 import { WhyTheoremSection } from "@/components/why-theorem-section";
+import { RecognitionSection } from "@/components/recognition-section";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -52,6 +53,7 @@ function Index() {
           <PlatformMarquee />
           <ServicesSection />
           <WhyTheoremSection />
+          <RecognitionSection />
         </main>
       </div>
       <DialogContent className="enquiry-dialog">
