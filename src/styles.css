@@ -836,7 +836,10 @@
 .how-step + .how-step { margin-top: clamp(36px, 5vw, 56px); }
 .how-step:not(:last-child)::after { content: ""; position: absolute; left: calc(14px + 25.5px); top: 70px; width: 1px; height: calc(100% - 56px + clamp(36px, 5vw, 56px)); background: rgb(17 16 22 / 0.25); transform-origin: top; }
 .how-num { width: 52px; height: 52px; border-radius: 999px; border: 1px solid #111016; background: #F7F7F5; display: grid; place-items: center; font-family: var(--font-sans); font-weight: 700; font-size: 15px; position: relative; z-index: 1; transition: background-color .3s ease; }
-.how-step:first-child .how-num, .how-step:hover .how-num { background: #8DC63F; }
+.how-step.is-active .how-num, .how-step:hover .how-num { background: #8DC63F; }
+.how-step.is-active .how-num { transform: scale(1.08); }
+.how-num { transition: background-color .35s ease, transform .35s ease; }
+.how-step.is-done::after { background: #8DC63F; width: 2px; }
 .how-step:hover { background: rgb(17 16 22 / 0.035); }
 .how-text h3 { font-family: var(--font-sans); font-weight: 700; font-size: clamp(20px, 2.2vw, 26px); letter-spacing: -0.015em; margin: 10px 0 8px; }
 .how-text p { font-family: var(--font-sans); font-size: 16px; line-height: 1.6; color: var(--muted-foreground); margin: 0; max-width: 520px; }
