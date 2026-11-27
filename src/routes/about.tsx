@@ -6,6 +6,7 @@ import { OurStorySection } from "@/components/our-story-section";
 import { HowWeWorkSection } from "@/components/how-we-work-section";
 import { TeamSection } from "@/components/team-section";
 import { EcosystemSection } from "@/components/ecosystem-section";
+import { FinalCtaSection } from "@/components/final-cta-section";
 import { SiteFooter } from "@/components/site-footer";
 
 export const Route = createFileRoute("/about")({
@@ -27,7 +28,7 @@ function AboutPage() {
     <Dialog>
       <div className="theorem-page">
         <SiteNav />
-        <main><AboutHero /><OurStorySection /><HowWeWorkSection /><TeamSection /><EcosystemSection /></main>
+        <main><AboutHero /><OurStorySection /><HowWeWorkSection /><TeamSection /><EcosystemSection /><FinalCtaSection /></main>
         <SiteFooter />
       </div>
       <DialogContent className="enquiry-dialog">
