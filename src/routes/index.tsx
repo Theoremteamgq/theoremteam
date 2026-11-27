@@ -5,6 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } 
 import shopifyAsset from "@/assets/shopify.svg.asset.json";
 import logoAsset from "@/assets/theorem-team-logo.png.asset.json";
 import { ShopifyPartnerBadge } from "@/components/shopify-partner-badge";
+import { CommerceVisual } from "@/components/commerce-visual";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,6 +32,7 @@ function Index() {
         </header>
         <main>
           <section className="commerce-hero" aria-labelledby="hero-heading">
+            <div className="hero-composition">
             <div className="hero-main">
               <ShopifyPartnerBadge />
               <div className="eyebrow"><span className="status-dot" /> MULTI-AWARD-WINNING SHOPIFY AGENCY</div>
@@ -41,6 +43,8 @@ function Index() {
               <p className="hero-disciplines">DESIGN. SPEED. CONVERSION. RETENTION.</p>
               <p className="hero-copy">We design, build, and optimize Shopify experiences engineered for growth.</p>
               <DialogTrigger asChild><Button variant="project" className="hero-cta">START A PROJECT <ArrowRight /></Button></DialogTrigger>
+            </div>
+            <CommerceVisual />
             </div>
           </section>
         </main>
