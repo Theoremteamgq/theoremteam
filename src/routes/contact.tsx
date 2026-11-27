@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { SiteNav } from "@/components/site-nav";
+import { FinalCtaSection } from "@/components/final-cta-section";
 import { SiteFooter } from "@/components/site-footer";
 import { contactCards, contactEmail } from "@/components/contact-data";
 
@@ -49,6 +50,7 @@ function ContactPage() {
             <Button asChild variant="project" className="hero-cta"><a href={`mailto:${contactEmail}?subject=New%20project%20enquiry`}>BUILD WITH US <ArrowRight aria-hidden="true" /></a></Button>
           </section>
         </main>
+        <FinalCtaSection />
         <SiteFooter />
       </div>
       <DialogContent className="enquiry-dialog">
