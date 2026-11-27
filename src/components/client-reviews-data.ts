@@ -21,6 +21,8 @@ export const clientReviews: ClientReview[] = [
   { quote: "I was struggling with setting up automation emails for my company. I received a message from the Theorem Team offering help. They have been so good, they set out the scope of work and carried it out in a clear way and timely manner. They communicated with me through the whole process. I found the person I worked with to be quick and diligent in his work. I would highly recommend this team for any website work you need.", name: "Angela", photo: angelaPhoto.url },
   { quote: "I was finding a conversion rate optimization for me and my partner brand and fortunately for me, I find Theorem Team, they handle everything from Page development to A/B testing and It was a great experience with Remilekun and his team", name: "Oloyede Abdullah", photo: oloyedePhoto.url },
   { quote: "Top Shopify service provider I ever since my starting in e-commerce space, I met them Replo agency service directory listing page and they deliver expectational work. Thanks, I will work again", name: "Adesewa", photo: adesewaPhoto.url },
+  { quote: "Remilekun was engaging and very helpful. Waiting to see results hopefully.", name: "Olivia" },
+  { quote: "I had the privilege of working with Theorem Team recently, and I am beyond impressed with their outstanding service. I highly recommend Theorem Team for anyone seeking top-quality work and a truly remarkable experience.", name: "Basmaayyas" },
 ];
 
 export function initials(name: string) {
