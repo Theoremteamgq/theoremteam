@@ -170,9 +170,7 @@
 .theorem-page { min-height: 100svh; overflow: hidden; }
 .site-header { height: 108px; margin: 0 54px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
 .brand { display: inline-flex; align-items: center; gap: 7px; color: var(--foreground); text-decoration: none; }
-.brand-name { font-size: 31px; font-weight: 800; line-height: 0.9; }
-.brand-team { display: block; font-size: 9px; font-weight: 600; margin-top: 6px; letter-spacing: 0; }
-.brand-symbol { width: 35px; height: 35px; color: var(--primary); stroke-width: 3; }
+.brand-logo { display: block; width: 190px; max-width: 100%; height: auto; object-fit: contain; }
 .header-right { display: flex; align-items: center; gap: 36px; }
 .header-note { color: var(--muted-foreground); font-size: 12px; }
 .button-project { height: 55px; border: 1px solid var(--foreground); border-radius: 6px; background: var(--primary); color: var(--primary-foreground); font-size: 12px; font-weight: 700; padding: 0 25px; gap: 32px; box-shadow: 3px 3px 0 var(--foreground); transition: transform 180ms, box-shadow 180ms, background 180ms; }

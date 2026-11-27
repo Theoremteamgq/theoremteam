@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Asterisk, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import shopifyAsset from "@/assets/shopify.svg.asset.json";
+import logoAsset from "@/assets/theorem-team-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,8 +25,7 @@ function Index() {
       <div className="theorem-page">
         <header className="site-header">
           <a className="brand" href="/" aria-label="Theorem Team home">
-            <span className="brand-name">theorem<span className="brand-team">TEAM</span></span>
-            <Asterisk className="brand-symbol" aria-hidden="true" />
+            <img className="brand-logo" src={logoAsset.url} alt="Theorem Team" width={379} height={128} />
           </a>
         </header>
         <main>
