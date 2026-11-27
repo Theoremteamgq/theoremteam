@@ -583,9 +583,9 @@
 .about-theorem-header { margin-bottom: 38px; text-align: center; }
 .about-theorem-header > p { margin: 0 0 20px; font-size: 11px; font-weight: 700; letter-spacing: 0; }
 .about-theorem-header h2 { margin: 0; font-size: 42px; font-weight: 800; line-height: 1.1; letter-spacing: 0; }
-.about-theorem-panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 56px; padding: 44px; border: 1px solid var(--about-border); border-radius: 26px; background: var(--about-surface); }
-.about-theorem-story { min-width: 0; }
-.about-theorem-story > p { margin: 0 0 20px; color: var(--about-muted); font-size: 15px; line-height: 1.65; font-weight: 400; }
+.about-theorem-panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch; gap: 56px; padding: 44px; border: 1px solid var(--about-border); border-radius: 26px; background: var(--about-surface); }
+.about-theorem-story { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.about-theorem-story > p { margin: 0 0 20px; color: var(--about-muted); font-size: 16px; line-height: 1.7; font-weight: 400; }
 .about-theorem-story > p:first-child { color: var(--about-ink); font-weight: 500; }
 .about-theorem-cta { margin-top: 8px; padding: 0 18px; height: 42px; gap: 18px; border: 1px solid var(--about-ink); border-radius: 6px; box-shadow: none; background: var(--about-surface); color: var(--about-ink); font-size: 11px; font-weight: 700; }
 .about-theorem-cta:hover { background: var(--primary); color: var(--about-ink); }
