@@ -41,3 +41,9 @@
 - [ ] Replace the screenshot-cropped Clutch logo with the official Clutch logo file when the owner supplies it.
 - [x] Change the TechBehemoths wording to "Review" with the same five decorative stars as the other review items.
 - [x] Swap the Shopify wordmark for the owner-supplied bag + wordmark lockup, trimmed of its baked-in "Certified Partners" row and pale background.
+
+## Selected Work homepage preview
+- [x] Add the compact editorial four-project list with supplied services and results.
+- [x] Add temporary Case Studies navigation without full case-study pages.
+- [x] Verify desktop/tablet/mobile presentation, navigation, and result tests.
+- [x] Replace initial thumbnails with the four supplied project images, matched by their artwork.

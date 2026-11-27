@@ -11,6 +11,7 @@ import { ServicesSection } from "@/components/services-section";
 import { WhyTheoremSection } from "@/components/why-theorem-section";
 import { RecognitionSection } from "@/components/recognition-section";
 import { TrustStrip } from "@/components/trust-strip";
+import { SelectedWorkSection } from "@/components/selected-work-section";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -56,6 +57,7 @@ function Index() {
           <WhyTheoremSection />
           <RecognitionSection />
           <TrustStrip />
+          <SelectedWorkSection />
         </main>
       </div>
       <DialogContent className="enquiry-dialog">

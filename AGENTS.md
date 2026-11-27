@@ -40,3 +40,4 @@ use the editor.
 - Keep the site navigation in its own client component (src/components/site-nav.tsx) with CSS-only glass styling; links point to on-page anchors and the CTA opens the shared enquiry dialog until real pages and destinations exist.
 - Keep the recognition section in its own presentation component fed by a curated owner-supplied badge list (src/components/award-badges.ts) with duplicated marquee sequences; never render placeholder tiles or invented awards, since the badge artwork is the claim itself.
 - Keep the trust strip in its own presentation component (src/components/trust-strip.tsx) with official logo assets and no invented ratings, counts or certifications; review stars are decorative labels only.
+- Keep Selected Work in a separate editorial list component with owner-supplied project data and matching asset pointers; send preview links to the temporary Case Studies index, so full stories are not invented.
