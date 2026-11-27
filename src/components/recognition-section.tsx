@@ -1,3 +1,4 @@
+import markAsset from "@/assets/award-laurel-mark-white.png.asset.json";
 import { awardBadges, type RecognitionAward } from "./award-badges";
 
 function Award({ award }: { award: RecognitionAward }) {
@@ -24,6 +25,12 @@ export function RecognitionSection({
     <section className="recognition-section" aria-labelledby="recognition-heading">
       <div className="recognition-grid">
         <div className="recognition-editorial">
+          <div className="recognition-marks" aria-hidden="true">
+            <img className="recognition-mark recognition-mark--tl" src={markAsset.url} alt="" width={800} height={800} loading="eager" decoding="async" />
+            <img className="recognition-mark recognition-mark--tr" src={markAsset.url} alt="" width={800} height={800} loading="eager" decoding="async" />
+            <img className="recognition-mark recognition-mark--br" src={markAsset.url} alt="" width={800} height={800} loading="eager" decoding="async" />
+            <img className="recognition-mark recognition-mark--bl" src={markAsset.url} alt="" width={800} height={800} loading="eager" decoding="async" />
+          </div>
           <p className="recognition-eyebrow"><span className="status-dot" />RECOGNIZED FOR THE WORK</p>
           <h2 id="recognition-heading">
             <span>MULTI-AWARD-WINNING</span>

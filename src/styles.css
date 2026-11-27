@@ -431,13 +431,22 @@
 .recognition-section { padding: 0 54px 72px; background: var(--comparison-section); }
 .recognition-grid { display: grid; grid-template-columns: minmax(0, .43fr) minmax(0, .57fr); gap: 28px; max-width: 1600px; margin: 0 auto; }
 .recognition-editorial, .recognition-gallery { min-width: 0; min-height: 360px; border-radius: 24px; }
-.recognition-editorial { display: flex; flex-direction: column; justify-content: center; padding: 42px; border: 1px solid color-mix(in oklab, var(--recognition-panel-foreground) 12%, transparent); background: var(--recognition-panel); color: var(--recognition-panel-foreground); }
+.recognition-editorial { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 42px; border: 1px solid color-mix(in oklab, var(--recognition-panel-foreground) 12%, transparent); background: var(--recognition-panel); color: var(--recognition-panel-foreground); }
 .recognition-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 28px; color: var(--recognition-panel-muted); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
 .recognition-editorial h2 { margin: 0; font-family: var(--font-sans); font-size: clamp(28px, 2.6vw, 44px); font-weight: 800; line-height: 1.04; letter-spacing: -.035em; }
 .recognition-editorial h2 > span { display: block; }
 .recognition-editorial h2 > span + span { margin-top: 7px; }
 .recognition-highlight { color: var(--primary); }
 .recognition-copy { max-width: 390px; margin: 28px 0 0; color: var(--recognition-panel-muted); font-size: 14px; font-weight: 500; line-height: 1.65; }
+.recognition-editorial > :not(.recognition-marks) { position: relative; z-index: 1; }
+.recognition-marks { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.recognition-mark { position: absolute; width: auto; height: auto; opacity: .08; }
+.recognition-mark--tl { top: 26px; left: 26px; width: 62px; opacity: .13; transform: rotate(-12deg); }
+.recognition-mark--tr { top: 16px; right: 20px; width: 118px; opacity: .1; transform: rotate(10deg); }
+.recognition-mark--br { bottom: -38px; right: -30px; width: 216px; opacity: .07; transform: rotate(-10deg); }
+.recognition-mark--bl { bottom: 18px; left: -20px; width: 94px; opacity: .06; transform: rotate(14deg); }
+@media (max-width: 1023px) { .recognition-mark--tl { top: 20px; left: 20px; width: 48px; } .recognition-mark--tr { top: 12px; right: 14px; width: 88px; } .recognition-mark--br { bottom: -28px; right: -24px; width: 160px; } .recognition-mark--bl { bottom: 14px; left: -16px; width: 70px; } }
+@media (max-width: 767px) { .recognition-mark--tl { top: 18px; left: 18px; width: 40px; opacity: .12; } .recognition-mark--tr { top: 10px; right: 12px; width: 74px; opacity: .09; } .recognition-mark--br { bottom: -22px; right: -18px; width: 132px; opacity: .06; } .recognition-mark--bl { bottom: 12px; left: -14px; width: 58px; opacity: .05; } }
 .recognition-gallery { display: flex; align-items: center; overflow: hidden; border: 1px solid var(--comparison-border); background: var(--recognition-surface); }
 .recognition-awards-viewport { width: 100%; overflow: hidden; mask-image: linear-gradient(to right, transparent, black 14%, black 86%, transparent); }
 .recognition-awards-viewport:focus-visible { outline: 2px solid var(--primary); outline-offset: -4px; }
