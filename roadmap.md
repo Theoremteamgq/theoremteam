@@ -60,3 +60,8 @@
 - [x] Add Fabio, Barry and James's supplied photos to their review cards, cropped to the face.
 - [x] Add Mark Carroll's and Angela's supplied photos to their review cards.
 - [x] Add Oloyede Abdullah's and Adesewa's supplied photos to their review cards, cropped from the side-by-side portrait.
+
+## Video testimonials
+- [x] Add the two owner-supplied YouTube testimonials with the supplied links.
+- [x] Show Mary (UK) and Arto Kuvaja (Finland) as the supplied client attributions.
+- [x] Confirm the section heading clears the navigation bar on phone; the earlier collision was a scroll-position artifact, not a layout fault.
