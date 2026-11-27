@@ -2,7 +2,7 @@ import { Star } from "lucide-react";
 import googleAsset from "@/assets/trust-google.svg.asset.json";
 import trustpilotAsset from "@/assets/trust-trustpilot.svg.asset.json";
 import clutchAsset from "@/assets/trust-clutch.png.asset.json";
-import shopifyAsset from "@/assets/trust-shopify.svg.asset.json";
+import shopifyAsset from "@/assets/trust-shopify-lockup.png.asset.json";
 import techBehemothsAsset from "@/assets/trust-techbehemoths-logo.png.asset.json";
 
 type TrustItem = { id: string; name: string; logo: string; label: string; stars?: boolean };

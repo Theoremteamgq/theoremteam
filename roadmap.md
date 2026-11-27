@@ -40,3 +40,4 @@
 - [x] Verify desktop and mobile rendering, logo completeness, and page containment.
 - [ ] Replace the screenshot-cropped Clutch logo with the official Clutch logo file when the owner supplies it.
 - [x] Change the TechBehemoths wording to "Review" with the same five decorative stars as the other review items.
+- [x] Swap the Shopify wordmark for the owner-supplied bag + wordmark lockup, trimmed of its baked-in "Certified Partners" row and pale background.
