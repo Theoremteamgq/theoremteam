@@ -1,3 +1,5 @@
+import conversionBuddyLogo from "@/assets/conversion-buddy-logo.png.asset.json";
+import observaLogo from "@/assets/observa-logo.png.asset.json";
 import theoremLogo from "@/assets/theorem-team-logo.png.asset.json";
 
 type EcosystemBrand = {
@@ -29,12 +31,24 @@ const brands: EcosystemBrand[] = [
     name: "Conversion Buddy",
     description: "A dedicated ecommerce growth brand focused on helping brands improve conversion, storefront performance, and growth.",
     action: "EXPLORE CONVERSION BUDDY →",
+    logo: {
+      src: conversionBuddyLogo.url,
+      alt: "Conversion Buddy",
+      width: 412,
+      height: 413,
+    },
   },
   {
     name: "Observa",
     status: "UNDER DEVELOPMENT",
     description: "An ecommerce monitoring and alerting product designed to help Shopify merchants spot important changes across traffic, sales, conversion, and store performance.",
     action: "COMING SOON →",
+    logo: {
+      src: observaLogo.url,
+      alt: "Observa",
+      width: 366,
+      height: 365,
+    },
   },
 ];
 
