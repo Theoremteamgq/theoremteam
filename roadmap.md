@@ -57,3 +57,4 @@
 - [x] Add the continuous nine-review strip with owner-supplied wording, decorative stars, and initials avatars.
 - [x] Verify desktop presentation, edge fades, hover pause, and no sideways page scrolling.
 - [x] Show Vivian Rodvik's supplied headshot in her card while the other eight keep initials avatars.
+- [x] Add Fabio, Barry and James's supplied photos to their review cards, cropped to the face.
