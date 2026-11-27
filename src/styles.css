@@ -410,7 +410,7 @@
 .comparison-value svg { width: 14px; height: 14px; flex: 0 0 auto; margin-top: 2px; color: color-mix(in oklab, var(--comparison-secondary) 65%, transparent); stroke-width: 1.8; }
 .comparison-table .comparison-theorem { background: var(--comparison-theorem); box-shadow: inset 1px 0 0 color-mix(in oklab, var(--primary) 55%, var(--comparison-border)); color: var(--cta-ink); font-weight: 650; }
 .comparison-table thead .comparison-theorem-heading { color: var(--cta-ink); font-size: 12px; letter-spacing: .04em; }
-.comparison-theorem-heading > span:first-child { display: block; margin-bottom: 9px; }
+.comparison-logo { display: block; width: 148px; max-width: 100%; height: auto; margin-bottom: 10px; }
 .comparison-recommended { display: inline-flex; padding: 4px 7px; border-radius: 4px; background: var(--primary); color: var(--cta-ink); font-size: 8px; font-weight: 800; letter-spacing: .1em; line-height: 1; }
 .comparison-table .comparison-theorem .comparison-value svg { color: var(--primary); stroke-width: 2.5; }
 .comparison-table tbody tr:hover > * { background: var(--comparison-section); }

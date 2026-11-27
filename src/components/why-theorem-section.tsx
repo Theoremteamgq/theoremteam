@@ -1,4 +1,5 @@
 import { Check, MoveHorizontal, X } from "lucide-react";
+import logoAsset from "@/assets/theorem-team-logo.png.asset.json";
 
 type ComparisonRow = {
   criterion: string;
@@ -51,7 +52,7 @@ export function WhyTheoremSection() {
                   <th scope="col">FREELANCER</th>
                   <th scope="col">TYPICAL AGENCY</th>
                   <th className="comparison-theorem comparison-theorem-heading" scope="col">
-                    <span>THEOREM TEAM</span>
+                    <img className="comparison-logo" src={logoAsset.url} alt="Theorem Team" width={379} height={128} />
                     <span className="comparison-recommended">RECOMMENDED</span>
                   </th>
                 </tr>
