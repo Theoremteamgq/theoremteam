@@ -593,7 +593,7 @@
 .about-theorem-cta:hover svg { transform: translateX(3px); }
 .about-theorem-founder { min-width: 0; display: grid; grid-template-rows: minmax(240px, 1fr) auto; }
 .founder-photo { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--about-border); border-radius: 18px; background: var(--about-photo-surface); }
-.founder-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; transition: transform 220ms ease; }
+.founder-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transition: transform 220ms ease; }
 .founder-photo:hover img { transform: scale(1.015); }
 .founder-quote { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; margin: 12px 0 0; padding: 22px; border: 1px solid var(--about-border); border-radius: 12px; background: var(--about-surface); transition: border-color 200ms ease; }
 .founder-quote:hover { border-color: var(--primary); }
