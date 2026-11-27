@@ -965,3 +965,12 @@ html:has(.legal-page) { scroll-behavior: smooth; }
   .contact-card:hover .contact-card-email svg { transform: translateX(3px); color: #5E8F1F; }
 }
 @media (prefers-reduced-motion: reduce) { .contact-card, .contact-card-email svg { transition: none; } .contact-card:hover { transform: none; } .contact-card:hover .contact-card-email svg { transform: none; } }
+.contact-card-body { margin-bottom: 0; }
+.contact-shared { text-align: center; margin: clamp(48px, 6vw, 72px) auto 0; }
+.contact-shared p { font-size: clamp(16px, 1.4vw, 19px); color: var(--muted-foreground); margin: 0 0 8px; }
+.contact-shared a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; font-size: clamp(20px, 2vw, 26px); letter-spacing: -0.01em; color: #111016; text-decoration: none; transition: color .2s ease; }
+.contact-shared a svg { width: 20px; height: 20px; transition: transform .2s ease; }
+.contact-shared a:hover, .contact-shared a:focus-visible { color: #8DC63F; }
+.contact-shared a:hover svg, .contact-shared a:focus-visible svg { transform: translateX(4px); }
+.contact-shared a:focus-visible { outline: 2px solid #111016; outline-offset: 4px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .contact-shared a, .contact-shared a svg { transition: none; } .contact-shared a:hover svg { transform: none; } }

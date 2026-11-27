@@ -39,10 +39,13 @@ function ContactPage() {
                 <p className="contact-card-eyebrow">{c.eyebrow}</p>
                 <h2>{c.title}</h2>
                 <p className="contact-card-body">{c.body}</p>
-                <a className="contact-card-email" href={`mailto:${contactEmail}`}>{contactEmail} <ArrowRight aria-hidden="true" /></a>
               </li>
             ))}
           </ul>
+          <div className="contact-shared">
+            <p>Have a question or ready to start?</p>
+            <a href={`mailto:${contactEmail}`}>{contactEmail} <ArrowRight aria-hidden="true" /></a>
+          </div>
           <section className="contact-cta" aria-labelledby="contact-cta-heading">
             <p className="about-hero-eyebrow">NOT SURE WHERE TO START?</p>
             <h2 id="contact-cta-heading">TELL US WHAT'S NOT WORKING.</h2>
