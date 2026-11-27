@@ -1,7 +1,10 @@
 import { ArrowUpRight, Check, MousePointer2, ShoppingCart, Zap } from "lucide-react";
 import shopifyAsset from "@/assets/shopify.svg.asset.json";
+import { ProjectWall } from "./project-wall";
+import { projectScreenshots } from "./project-screenshots";
 
 export function CommerceVisual() {
+  if (projectScreenshots.length > 0) return <ProjectWall projects={projectScreenshots} />;
   return (
     <div className="commerce-visual" role="img" aria-label="Illustrative Shopify storefront with performance charts and checkout details">
       <div className="commerce-orbit commerce-orbit-outer" aria-hidden="true" />

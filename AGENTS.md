@@ -34,3 +34,4 @@ use the editor.
 - Use the shared project button variants for enquiry actions; their destination must be supplied by the owner rather than guessed.
 - Isolate the partner credential in a reusable presentation component using the uploaded asset pointer; this preserves original artwork independently of the headline icon.
 - Keep the decorative commerce illustration separate from the hero messaging in a responsive grid; this prevents floating graphics from shifting text alignment and keeps illustrated data distinct from business claims.
+- Keep the hero project wall in a separate presentation component with a curated screenshot list and duplicated CSS animation segments; this preserves the messaging layout and enables seamless opposing loops. Retain the current illustration until owner-supplied project screenshots are available, rather than inventing client work.

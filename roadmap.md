@@ -13,3 +13,7 @@
 - [x] Align the entire messaging column left on desktop and mobile.
 - [x] Add an unframed Shopify commerce visual with floating performance details on the right.
 - [x] Verify alignment, visual spacing, and the CTA on desktop and mobile.
+
+## Two-way project showcase
+- [x] Prepare opposing infinite columns, screenshot proportions, thin borders, edge fades, and reduced-motion support without changing the left hero.
+- [ ] Replace the existing illustration with real project screenshots and verify the populated wall — blocked on owner-supplied project images.

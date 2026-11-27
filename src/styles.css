@@ -204,6 +204,21 @@
 .enquiry-dialog { width: calc(100% - 32px); }
 .enquiry-dialog h2 { font-size: 32px; font-weight: 800; }
 .enquiry-dialog p { line-height: 1.7; }
+/* Two identical segments make both directions loop without a visible seam. */
+.project-wall { --project-wall-gap: 16px; position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--project-wall-gap); width: 100%; min-width: 0; height: 480px; overflow: hidden; padding: 0 8px; mask-image: linear-gradient(to bottom, transparent, var(--foreground) 12%, var(--foreground) 88%, transparent); }
+.project-wall-column { min-width: 0; height: 100%; }
+.project-wall-column-down { padding-top: 38px; transform: translateX(4px); }
+.project-wall-track { display: flex; flex-direction: column; will-change: transform; animation: project-wall-scroll 72s linear infinite; }
+.project-wall-column-down .project-wall-track { animation-direction: reverse; }
+.project-wall-group { display: flex; flex-direction: column; gap: var(--project-wall-gap); padding-bottom: var(--project-wall-gap); }
+.project-wall-card { flex-shrink: 0; margin: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 6px; background: var(--card); box-shadow: 0 2px 6px var(--visual-line); }
+.project-wall-card img { display: block; width: 100%; height: auto; }
+@keyframes project-wall-scroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@media (min-width: 1500px) { .project-wall { height: 530px; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .project-wall { --project-wall-gap: 12px; height: 430px; } }
+@media (max-width: 1023px) { .project-wall { --project-wall-gap: 12px; width: 440px; max-width: 100%; height: 430px; margin: 0 auto; } }
+@media (max-width: 767px) { .project-wall { --project-wall-gap: 10px; height: 340px; padding: 0 4px; } .project-wall-column-down { padding-top: 26px; transform: translateX(2px); } }
+@media (prefers-reduced-motion: reduce) { .project-wall-track { animation: none; will-change: auto; } .project-wall-column-down .project-wall-track { transform: translateY(-60px); } }
 /* Unframed commerce illustration; all cards and numbers are decorative concepts. */
 .commerce-visual { position: relative; width: 100%; height: 480px; min-width: 0; color: var(--visual-ink); }
 .commerce-orbit { position: absolute; border: 1px solid var(--visual-line); border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
