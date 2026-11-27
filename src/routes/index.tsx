@@ -41,7 +41,7 @@ function Index() {
                 <span className="headline-line headline-shopify"><span className="shopify-letter" aria-hidden="true"><img src={shopifyAsset.url} alt="" /></span><span>SHOPIFY EXPERIENCES.</span></span>
               </h1>
               <p className="hero-disciplines">DESIGN. SPEED. CONVERSION. RETENTION.</p>
-              <p className="hero-copy">We design, build, and optimize Shopify experiences engineered for growth.</p>
+              <p className="hero-copy">We design, build, and optimize high-performing Shopify experiences engineered to increase conversions, improve customer retention, and help ambitious ecommerce brands scale.</p>
               <div className="hero-actions">
                 <DialogTrigger asChild><Button variant="project" className="hero-cta" aria-label="BUILD WITH US →">BUILD WITH US <ArrowRight aria-hidden="true" /></Button></DialogTrigger>
                 <DialogTrigger asChild><Button variant="audit" className="hero-cta">FREE AUDIT</Button></DialogTrigger>
