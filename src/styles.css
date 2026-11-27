@@ -32,7 +32,6 @@
 @theme inline {
   --font-sans: "Bricolage Grotesque", sans-serif;
   --font-editorial: "Instrument Serif", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -788,15 +787,15 @@
 
 /* About page hero: editorial company profile with owner-supplied figures */
 .about-hero { position: relative; background-color: #F7F7F5; background-image: linear-gradient(rgb(17 16 22 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(17 16 22 / 0.045) 1px, transparent 1px); background-size: 52px 52px; background-position: center top; color: #111016; text-align: center; padding: clamp(110px, 14vw, 170px) 24px clamp(72px, 9vw, 110px); }
-.about-hero-eyebrow { font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: 0.22em; margin: 0 0 clamp(40px, 4.5vw, 56px); }
+.about-hero-eyebrow { font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: 0.18em; margin: 0 0 clamp(40px, 4.5vw, 56px); }
 .about-hero-heading { font-family: var(--font-sans); font-weight: 800; font-size: clamp(46px, 6.6vw, 104px); line-height: 0.95; letter-spacing: -0.035em; margin: 0 auto clamp(28px, 3vw, 38px); max-width: 1200px; }
-.about-hero-copy { font-family: var(--font-mono); font-size: clamp(15px, 1.35vw, 18px); line-height: 1.75; max-width: 880px; margin: 0 auto clamp(48px, 5vw, 62px); }
+.about-hero-copy { font-family: var(--font-sans); color: var(--muted-foreground); font-size: clamp(15px, 1.35vw, 18px); line-height: 1.6; max-width: 880px; margin: 0 auto clamp(48px, 5vw, 62px); }
 .about-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1160px; margin: 0 auto; border: 1px solid #111016; border-radius: 24px; padding: clamp(28px, 3vw, 40px) 0; background: rgb(247 247 245 / 0.6); }
 .about-stat { display: flex; flex-direction: column-reverse; align-items: center; gap: 10px; padding: 0 16px; border-left: 1px solid rgb(17 16 22 / 0.18); }
 .about-stat:first-child { border-left: 0; }
 .about-stat dd { margin: 0; font-family: var(--font-sans); font-weight: 800; font-size: clamp(44px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em; }
-.about-stat dt { font-family: var(--font-mono); font-size: clamp(13px, 1.1vw, 15px); }
-.about-hero-meta { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; color: #4A4A48; margin: clamp(30px, 3vw, 40px) 0 0; }
+.about-stat dt { font-family: var(--font-sans); font-size: clamp(14px, 1.1vw, 16px); color: var(--muted-foreground); }
+.about-hero-meta { font-family: var(--font-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #4A4A48; margin: clamp(30px, 3vw, 40px) 0 0; }
 @media (max-width: 640px) {
   .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
   .about-stat { padding: 28px 12px; }
@@ -810,9 +809,9 @@
 .our-story-eyebrow { margin-bottom: 24px; }
 .our-story-heading { font-family: var(--font-sans); font-weight: 800; font-size: clamp(38px, 5.4vw, 76px); line-height: 0.98; letter-spacing: -0.03em; margin: 0 auto clamp(40px, 5vw, 60px); }
 .our-story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 1120px; margin: 0 auto; align-items: stretch; text-align: left; }
-.our-story-panel { border: 1px solid #111016; border-radius: 24px; background: #F7F7F5; padding: clamp(28px, 3.4vw, 44px); font-family: var(--font-mono); font-size: 15px; line-height: 1.75; display: flex; flex-direction: column; }
+.our-story-panel { border: 1px solid #111016; border-radius: 24px; background: #F7F7F5; padding: clamp(28px, 3.4vw, 44px); font-family: var(--font-sans); font-size: 16px; line-height: 1.65; color: var(--muted-foreground); display: flex; flex-direction: column; }
 .our-story-panel p { margin: 0 0 20px; }
-.our-story-sign { margin-top: auto !important; margin-bottom: 0 !important; padding-top: 8px; }
+.our-story-sign { color: #111016; font-weight: 600; margin-top: auto !important; margin-bottom: 0 !important; padding-top: 8px; }
 .our-story-photo { border: 1px solid #111016; border-radius: 24px; background: #F7F7F5; padding: 12px; display: flex; }
 .our-story-photo img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; object-position: center 30%; border-radius: 16px; border: 1px solid rgb(17 16 22 / 0.2); filter: grayscale(1); display: block; }
 .our-story-closing { font-family: var(--font-sans); font-weight: 800; font-size: clamp(30px, 3.8vw, 54px); line-height: 1.02; letter-spacing: -0.025em; margin: clamp(56px, 7vw, 88px) auto 0; }
