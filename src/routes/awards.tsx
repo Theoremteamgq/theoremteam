@@ -1,6 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { awardsArchive } from "@/components/awards-archive-data";
@@ -19,7 +17,7 @@ function AwardsPage() {
       <header className="awards-archive-intro"><p className="section-eyebrow">THE ARCHIVE</p><h2 id="awards-archive-heading">Recognition, One Milestone At A Time.</h2><p>A collection of awards, rankings, and industry recognition earned along the way.</p></header>
       <div className="awards-list">{awardsArchive.map(award => <article className="award-entry" key={award.id}>
         <div className="award-entry-art"><img src={award.imageUrl} alt={award.name} width={award.width} height={award.height} loading="lazy" /></div>
-        <div className="award-entry-info"><p className="award-entry-meta">{award.metadata}</p><h3>{award.title}</h3><p className="award-entry-description">{award.description}</p>{award.href && <Button asChild variant="ghost" className="award-entry-link"><a href={award.href} target="_blank" rel="noopener noreferrer">VIEW RECOGNITION <ArrowRight aria-hidden="true" /></a></Button>}</div>
+        <div className="award-entry-info"><p className="award-entry-meta">{award.metadata}</p><h3>{award.title}</h3><p className="award-entry-description">{award.description}</p></div>
       </article>)}</div>
     </section>
     </div><FinalCtaSection />
