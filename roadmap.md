@@ -47,6 +47,7 @@
 - [x] Add temporary Case Studies navigation without full case-study pages.
 - [x] Verify desktop/tablet/mobile presentation, navigation, and result tests.
 - [x] Replace initial thumbnails with the four supplied project images, matched by their artwork.
+- [x] Point every row at its own case study page and the Resources menu's Case Studies entry at the Case Studies page.
 
 ## About Theorem homepage preview
 - [x] Add the supplied origin story, founding year, founder quote, and compact About CTA.
