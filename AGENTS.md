@@ -60,3 +60,5 @@ use the editor.
 - Keep ROI math in src/lib/roi-calculator.ts with numeric tests; Resources menus link to /roi-calculator.
 - Audit forms share validation for safe private saves.
 - Shopify Build page: /shopify-build, hero in shopify-build-hero.tsx.
+
+- Render the AI Ecom build-section character from its transparent asset pointer with CSS-only looping motion and a reduced-motion stop; this preserves the artwork and keeps motion separate from service copy.

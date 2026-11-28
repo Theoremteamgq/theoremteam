@@ -185,3 +185,7 @@
 - [x] Add the two-column section below the trust strip: visual left, supplied heading, intro and four numbered cards right.
 - [x] Keep the four supplied systems only, with decorative arrows until the owner supplies destinations.
 - [x] Verify desktop/tablet/phone stacking, no overflow, and reduced-motion behavior.
+
+## AI Ecom playful character
+- [x] Replace the build-section diagram with the transparent lime character and gentle looping motion.
+- [x] Verify image loading, animation, reduced-motion and desktop/phone containment.
