@@ -181,7 +181,7 @@
 .button-audit { background: var(--background); box-shadow: none; }
 .button-audit:hover { background: var(--soft-lime); box-shadow: none; }
 .hero-actions { display: flex; align-items: flex-start; justify-content: flex-start; gap: 18px; }
-@media (max-width: 767px) { .hero-actions { flex-direction: column; gap: 16px; } .hero-actions .button-project { width: 206px; } }
+@media (max-width: 767px) { .hero-actions { flex-direction: column; gap: 16px; } .hero-actions .button-project { width: 100%; } .hero-actions .hero-cta { justify-content: center; } }
 .button-header { height: 40px; background: transparent; box-shadow: none; padding: 0 17px; gap: 24px; }
 .button-header:hover { box-shadow: none; background: var(--primary); transform: none; }
 .commerce-hero { position: relative; padding: 48px 54px 64px; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 88px 88px; }
