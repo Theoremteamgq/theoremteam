@@ -25,8 +25,7 @@ export function RetentionHero() {
             {capabilities.map((c) => <li key={c}>{c}</li>)}
           </ul>
           <div className="aie-actions">
-            <Button asChild variant="project" className="aie-button aie-button-primary"><Link to={retentionHeroLinks.primary}>BUILD YOUR RETENTION SYSTEM <ArrowRight aria-hidden="true" /></Link></Button>
-            <Button asChild variant="ghost" className="aie-button aie-button-secondary"><Link to={retentionHeroLinks.secondary}>TALK TO THEOREM <ArrowRight aria-hidden="true" /></Link></Button>
+            <Button asChild variant="project" className="aie-button aie-button-primary"><Link to={retentionHeroLinks.primary}>BUILD WITH US <ArrowRight aria-hidden="true" /></Link></Button>
           </div>
         </div>
 
