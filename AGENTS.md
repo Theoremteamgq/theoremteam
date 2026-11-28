@@ -59,4 +59,4 @@ use the editor.
 - Keep the full FAQ at /faq with owner-supplied answers in faq-page-data.ts and a single shared accordion state; this preserves the homepage preview and closes the previous answer across categories.
 - Keep ROI math in src/lib/roi-calculator.ts with numeric tests; Resources menus link to /roi-calculator.
 - Audit forms share validation for safe private saves.
-- Keep the Shopify Build service page at /shopify-build with its hero in src/components/shopify-build-hero.tsx; later sections are added one at a time per owner briefs.
+- Shopify Build page: /shopify-build, hero in shopify-build-hero.tsx.
