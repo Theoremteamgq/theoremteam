@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AiEcomHero } from "@/components/ai-ecom-hero";
 import { SiteNav } from "@/components/site-nav";
+import { TrustStrip } from "@/components/trust-strip";
 
 const title = "AI Ecommerce Systems — Theorem Team";
 const description = "Practical AI systems for ecommerce brands, from agentic commerce and AI-powered advertising to custom workflows and AI-built storefront experiences.";
@@ -24,7 +25,7 @@ function AiEcomPage() {
   return (
     <div className="theorem-page">
       <SiteNav />
-      <main><AiEcomHero /></main>
+      <main className="aie-page"><AiEcomHero /><TrustStrip /></main>
     </div>
   );
 }
