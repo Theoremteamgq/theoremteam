@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import { aiEcomBuildContent } from "@/components/ai-ecom-build-data";
 
 export function AiEcomWhatWeBuild() {
@@ -55,7 +54,6 @@ export function AiEcomWhatWeBuild() {
             {items.map((item) => (
               <li className="aie-build-item" key={item.n}>
                 <span className="aie-build-num">{item.n}</span>
-                <ArrowRight className="aie-build-arrow" aria-hidden="true" />
                 <h3 className="aie-build-title">{item.title}</h3>
                 <p className="aie-build-body">{item.body}</p>
               </li>

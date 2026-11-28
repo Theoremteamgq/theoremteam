@@ -2170,9 +2170,7 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .aie-build-item { position: relative; display: grid; align-content: start; gap: 9px; border: 1px solid var(--ink); border-radius: 16px; background: #fff; padding: 16px 16px 18px; transition: transform .2s ease, box-shadow .2s ease; }
 .aie-build-item:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--lime); }
 .aie-build-num { width: max-content; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 10px; font-weight: 800; letter-spacing: .06em; padding: 3px 9px; }
-.aie-build-arrow { position: absolute; right: 14px; top: 16px; width: 16px; height: 16px; transition: transform .2s ease; }
-.aie-build-item:hover .aie-build-arrow { transform: translateX(3px); }
-.aie-build-title { margin: 2px 22px 0 0; font-size: clamp(14px, 1.15vw, 16px); font-weight: 800; letter-spacing: .02em; text-transform: uppercase; line-height: 1.2; }
+.aie-build-title { margin: 2px 0 0; font-size: clamp(14px, 1.15vw, 16px); font-weight: 800; letter-spacing: .02em; text-transform: uppercase; line-height: 1.2; }
 .aie-build-body { margin: 0; font-size: 13.5px; line-height: 1.55; color: #4A4A48; }
 @keyframes aie-build-float { 50% { transform: translateY(-7px); } }
 @media (max-width: 980px) {
@@ -2191,6 +2189,6 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {
   .aie-build-card { animation: none; }
-  .aie-build-item, .aie-build-arrow { transition: none; }
+  .aie-build-item { transition: none; }
   .aie-build-item:hover { transform: none; box-shadow: none; }
 }
