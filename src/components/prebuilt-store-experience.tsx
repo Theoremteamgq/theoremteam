@@ -3,6 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, ChevronDown, LockKeyhole, MousePointerClick, Smartphone } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { RecognitionSection } from "@/components/recognition-section";
+import { TrustStrip } from "@/components/trust-strip";
 import {
   formatPrebuiltPrice,
   prebuiltCheckout,
@@ -150,6 +152,9 @@ export function PrebuiltStoreExperience() {
           </div>
         </div>
       </section>
+
+      <RecognitionSection />
+      <TrustStrip />
 
       <section className="prebuilt-included" aria-labelledby="prebuilt-included-heading">
         <div className="prebuilt-section-heading">

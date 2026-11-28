@@ -1449,6 +1449,9 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 
 /* Pre-built Shopify Store: editorial product configuration with real supplied imagery. */
 .prebuilt-page { background: var(--background); color: var(--foreground); }
+/* Credibility band on the store page: keep it on the same column as the rest of the page. */
+.prebuilt-page .recognition-section, .prebuilt-page .trust-strip { padding-left: 24px; padding-right: 24px; }
+.prebuilt-page .recognition-grid, .prebuilt-page .trust-strip-list { max-width: 1280px; }
 .prebuilt-product { padding: clamp(132px, 12vw, 156px) 32px clamp(72px, 8vw, 104px); background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 52px 52px; }
 .prebuilt-product-layout { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(32px, 4vw, 64px); align-items: start; }
 .prebuilt-gallery, .prebuilt-product-info { min-width: 0; }
