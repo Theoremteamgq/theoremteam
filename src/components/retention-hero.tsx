@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import klaviyoBadge from "@/assets/klaviyo-partner-badge.png.asset.json";
 
 export const retentionHeroLinks = { primary: "/build-with-us", secondary: "/contact" } as const;
 const capabilities = ["CUSTOMER JOURNEYS", "EMAIL MARKETING", "AUTOMATION", "REPEAT PURCHASES"];
@@ -11,6 +12,9 @@ export function RetentionHero() {
     <section className="aie-hero" aria-labelledby="ret-heading">
       <div className="aie-hero-inner ret-hero-inner">
         <div className="aie-copy">
+          <a className="aie-partner ret-partner" href="https://www.klaviyo.com/" target="_blank" rel="noreferrer" aria-label="Visit Klaviyo (opens in a new tab)">
+            <img src={klaviyoBadge.url} alt="Klaviyo Partner" width={894} height={376} />
+          </a>
           <p className="aie-eyebrow">RETENTION MARKETING</p>
           <h1 id="ret-heading" className="aie-heading">
             <span>TURN FIRST-TIME BUYERS</span>

@@ -2254,3 +2254,4 @@ html:has(.aie-page) { scroll-behavior: smooth; }
   .ret-activity { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .ret-journey .is-current .ret-dot { animation: none; } }
+.ret-partner img { width: 150px; }
