@@ -12,6 +12,10 @@ export const awardsArchive = awardBadges.map(badge => {
     return { ...badge, title: `TechBehemoths — ${category}`, metadata: `WINNER · ${year}`, description: descriptions[category] ?? "TechBehemoths industry recognition for Theorem Team.", href: "https://techbehemoths.com/company/theorem-team" };
   }
   if (badge.id.startsWith("clutch")) {
+    if (badge.id.includes("shopify")) {
+      const nigeria = badge.id.includes("nigeria");
+      return { ...badge, title: nigeria ? "Top Shopify Company Nigeria" : "Top Shopify Company", metadata: nigeria ? "CLUTCH · 2026 · NIGERIA" : "CLUTCH · 2026", description: nigeria ? "Clutch recognition for Theorem Team as a Top Shopify Company in Nigeria for 2026." : "Clutch recognition for Theorem Team as a Top Shopify Company for 2026.", href: "https://clutch.co/profile/theorem-team" };
+    }
     const ecommerce = badge.id.includes("ecommerce");
     return { ...badge, title: ecommerce ? "Top E-Commerce Developers Nigeria" : "Top Web Developers Nigeria", metadata: "CLUTCH · 2026 · NIGERIA", description: ecommerce ? "Clutch recognition highlighting Theorem Team in its Nigeria ecommerce development category. The badge identifies the company’s focus on developing online commerce experiences." : "Clutch recognition highlighting Theorem Team in its Nigeria web development category. The badge identifies the company’s work building websites and digital experiences.", href: "https://clutch.co/profile/theorem-team" };
   }

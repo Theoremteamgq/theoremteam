@@ -1,6 +1,8 @@
 import africanExcellence from "@/assets/african-excellence-wordmark.png.asset.json";
 import clutchEcommerce2026 from "@/assets/clutch-top-e-commerce-developers-nigeria-2026.svg.asset.json";
 import clutchWeb2026 from "@/assets/clutch-top-web-developers-nigeria-2026.svg.asset.json";
+import clutchShopifyNigeria2026 from "@/assets/clutch-top-shopify-company-nigeria-2026.svg.asset.json";
+import clutchShopify2026 from "@/assets/clutch-top-shopify-company-2026.svg.asset.json";
 import tb2024Ecommerce from "@/assets/techbehemoths-2024-ecommerce-development.webp.asset.json";
 import tb2024WebDesign from "@/assets/techbehemoths-2024-web-design.webp.asset.json";
 import tb2024Wordpress from "@/assets/techbehemoths-2024-wordpress.webp.asset.json";
@@ -17,6 +19,20 @@ export type RecognitionAward = {
 };
 
 export const awardBadges: readonly RecognitionAward[] = [
+  {
+    id: "clutch-shopify-nigeria-2026",
+    name: "Clutch — Top Shopify Company Nigeria 2026",
+    imageUrl: clutchShopifyNigeria2026.url,
+    width: 999,
+    height: 1080,
+  },
+  {
+    id: "clutch-shopify-2026",
+    name: "Clutch — Top Shopify Company 2026",
+    imageUrl: clutchShopify2026.url,
+    width: 999,
+    height: 1080,
+  },
   {
     id: "clutch-web-2026",
     name: "Clutch — Top Web Developers Nigeria 2026",
