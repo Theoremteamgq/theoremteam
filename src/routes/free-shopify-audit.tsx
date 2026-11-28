@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { FreeAuditForm } from "@/components/free-audit-form";
+import { FinalCtaSection } from "@/components/final-cta-section";
 import { auditReviewAreas } from "@/lib/free-audit";
 import shopify from "@/assets/shopify.svg.asset.json";
 
@@ -22,6 +23,5 @@ function FreeShopifyAuditPage() {
     <section className="audit-request-section" id="audit-form" aria-label="Request your free Shopify audit"><FreeAuditForm /></section>
     <section className="audit-review-section" aria-labelledby="audit-review-heading"><div className="audit-inner"><p className="section-eyebrow">WHAT WE LOOK AT</p><h2 id="audit-review-heading">A QUICK LOOK AT<br />THE PARTS THAT MATTER.</h2><ol className="audit-review-grid">{auditReviewAreas.map((area, index) => <li key={area.title}><span className="audit-item-number">{String(index + 1).padStart(2, "0")}</span><h3>{area.title}</h3><p>{area.description}</p></li>)}</ol></div></section>
     <section className="audit-outcomes-section" aria-labelledby="audit-outcomes-heading"><div className="audit-inner"><h2 id="audit-outcomes-heading">NOT JUST A SCORE.<br /><em>ACTUAL OPPORTUNITIES.</em></h2><p>We'll identify the areas that deserve attention and explain where we see opportunities to improve the Shopify experience.</p><dl className="audit-outcomes"><div><dt>WHAT'S WORKING</dt><dd>The strengths worth keeping.</dd></div><div><dt>WHAT'S HOLDING YOU BACK</dt><dd>The biggest areas of friction or missed opportunity.</dd></div><div><dt>WHAT TO FIX FIRST</dt><dd>A practical view of where to focus before spending money on everything at once.</dd></div></dl></div></section>
-    <section className="audit-final-section" aria-labelledby="audit-final-heading"><div className="audit-inner"><p className="section-eyebrow">YOUR STORE COULD BE BETTER.</p><h2 id="audit-final-heading">LET'S FIND OUT WHAT'S<br />GETTING IN THE WAY.</h2><p>Request your free Shopify audit and get a clearer picture of where your store has room to improve.</p><AuditLink /></div></section>
-  </main><SiteFooter /></div>;
+  </main><FinalCtaSection /><SiteFooter /></div>;
 }

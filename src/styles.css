@@ -1499,8 +1499,6 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .audit-outcomes > div { border-top: 1px solid var(--foreground); padding-top: 20px; }
 .audit-outcomes dt { font-weight: 750; font-size: 14px; line-height: 1.5; margin-bottom: 12px; }
 .audit-outcomes dd { font-size: 14px; line-height: 1.7; margin: 0; }
-.audit-final-section { padding: 60px 32px 72px; border-top: 1px solid var(--border); }
-.audit-final-section .audit-inner > p:not(.section-eyebrow) { max-width: 680px; margin: 0 0 26px; font-size: 16px; line-height: 1.7; color: var(--muted-foreground); }
 @media (max-width: 767px) {
   .audit-hero { padding: 120px 20px 36px; }
   .audit-hero h1 { font-size: 36px; }
@@ -1516,7 +1514,7 @@ html:has(.legal-page) { scroll-behavior: smooth; }
   .audit-focus-option { padding: 12px 10px; font-size: 12px; }
   .audit-fieldset legend { font-size: 12px; padding-right: 8px; gap: 10px; }
   .audit-submit { padding-left: 12px; padding-right: 12px; font-size: 12px; }
-  .audit-review-section, .audit-outcomes-section, .audit-final-section { padding: 44px 20px; }
+  .audit-review-section, .audit-outcomes-section { padding: 44px 20px; }
   .audit-review-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .audit-review-grid li { padding: 24px; }
   .audit-outcomes { grid-template-columns: minmax(0, 1fr); gap: 24px; }
