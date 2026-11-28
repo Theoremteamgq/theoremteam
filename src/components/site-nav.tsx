@@ -18,7 +18,7 @@ const resources: { title: string; text: string; page?: "/roi-calculator" | "/cas
 ];
 const featured = featuredWork;
 
-type MenuId = "services" | "resources" | "store" | null;
+type MenuId = "services" | "resources" | null;
 
 export function SiteNav() {
   const [open, setOpen] = useState<MenuId>(null);
@@ -90,13 +90,7 @@ export function SiteNav() {
               </div>
             </div>
           </li>
-          <li {...hover("store")}>
-            <button type="button" className="nav-item" aria-expanded={open === "store"} aria-controls="menu-store" onClick={() => toggle("store")}>Pre-Built Store <span className="nav-new">NEW</span></button>
-            <div id="menu-store" className="nav-panel glass compact" data-open={open === "store"} hidden={open !== "store"}>
-              <p className="nav-panel-label">PRE-BUILT STORE</p>
-              <p className="nav-panel-text">Launch-ready Shopify stores, built on Theorem Team foundations. Details coming soon.</p>
-            </div>
-          </li>
+          <li><Link className="nav-item" to="/pre-built-store" onClick={close}>Pre-Built Store <span className="nav-new">NEW</span></Link></li>
           <li><Link className="nav-item" to="/about">About</Link></li>
           <li {...hover("resources")}>
             <button type="button" className="nav-item" aria-expanded={open === "resources"} aria-controls="menu-resources" onClick={() => toggle("resources")}>Resources <ChevronDown aria-hidden="true" /></button>
@@ -129,7 +123,7 @@ export function SiteNav() {
                 </ul>
               )}
             </li>
-            <li><a className="mobile-item" href="/#hero-heading" onClick={close}>Pre-Built Store <span className="nav-new">NEW</span></a></li>
+            <li><Link className="mobile-item" to="/pre-built-store" onClick={close}>Pre-Built Store <span className="nav-new">NEW</span></Link></li>
             <li><Link className="mobile-item" to="/about" onClick={close}>About</Link></li>
             <li>
               <button type="button" className="mobile-item" aria-expanded={mobileSection === "resources"} onClick={() => setMobileSection((s) => (s === "resources" ? null : "resources"))}>Resources <ChevronDown aria-hidden="true" /></button>
