@@ -1462,6 +1462,12 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .prebuilt-gallery-controls .button-outline { width: 44px; height: 44px; border-color: color-mix(in oklab, var(--foreground) 60%, transparent); border-radius: 50%; background: var(--card); box-shadow: none; }
 .prebuilt-gallery-controls .button-outline:hover { background: var(--soft-lime); }
 .prebuilt-gallery-controls button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+/* Two-column layout: the preview frame fills its column so no empty grid space is left beside the configurator. */
+@media (min-width: 901px) {
+  .prebuilt-product-layout { align-items: stretch; }
+  .prebuilt-gallery { display: flex; }
+  .prebuilt-gallery-main { flex: 1; aspect-ratio: auto; }
+}
 .prebuilt-eyebrow { margin: 0 0 18px; font-size: 11px; font-weight: 750; line-height: 1.4; letter-spacing: .14em; }
 .prebuilt-product-info > .prebuilt-eyebrow { display: inline-flex; padding: 8px 12px; border: 1px solid color-mix(in oklab, var(--foreground) 30%, transparent); border-radius: 999px; background: var(--card); }
 .prebuilt-product-info h1 { max-width: 680px; margin: 0; font-size: clamp(42px, 4.2vw, 62px); font-weight: 800; line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
