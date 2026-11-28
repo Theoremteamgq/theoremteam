@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteNav } from "@/components/site-nav";
-import { ShopifyBuildHero } from "@/components/shopify-build-hero";
+import { LandingPagesHero } from "@/components/landing-pages-hero";
 import { BrandLogosSection } from "@/components/brand-logos-section";
 import { ShopifyBuildPainPoints } from "@/components/shopify-build-pain-points";
 import { ShopifyBuildProcess } from "@/components/shopify-build-process";
@@ -12,7 +12,7 @@ import { RecognitionSection } from "@/components/recognition-section";
 import { FaqSection } from "@/components/faq-section";
 import { FinalCtaSection } from "@/components/final-cta-section";
 import { SiteFooter } from "@/components/site-footer";
-import { landingComparison, landingFaqItems, landingFinalCta, landingHero, landingOffers, landingPainPoints, landingProcess, landingStack } from "@/components/landing-pages-data";
+import { landingComparison, landingFaqItems, landingFinalCta, landingOffers, landingPainPoints, landingProcess, landingStack } from "@/components/landing-pages-data";
 
 export const Route = createFileRoute("/landing-pages")({
   head: () => ({
@@ -33,7 +33,7 @@ function LandingPagesPage() {
     <div className="theorem-page">
       <SiteNav />
       <main>
-        <ShopifyBuildHero content={landingHero} />
+        <LandingPagesHero />
         <BrandLogosSection />
         <ShopifyBuildPainPoints content={landingPainPoints} />
         <ShopifyBuildProcess content={landingProcess} />
