@@ -74,6 +74,6 @@ export const reviewPlatforms: ReviewPlatform[] = [
     description: "Explore Theorem Team through DesignRush and discover our agency profile, capabilities, and work.",
     logo: designRush.url,
     profileLabel: "VIEW DESIGNRUSH PROFILE",
-    profileHref: "https://www.designrush.com/",
+    profileHref: "https://www.designrush.com/agency/profile/theorem-team",
   },
 ];

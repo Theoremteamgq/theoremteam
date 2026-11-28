@@ -27,12 +27,12 @@ describe("Independent review platforms", () => {
       GoodFirms: "https://www.goodfirms.co/company/theorem-team",
       Clutch: "https://clutch.co/profile/theorem-team",
       TechBehemoths: "https://techbehemoths.com/company/theorem-team",
-      DesignRush: "https://www.designrush.com/",
+      DesignRush: "https://www.designrush.com/agency/profile/theorem-team",
     });
   });
 
-  it("keeps DesignRush on the general site until a profile is confirmed", () => {
+  it("uses the owner-confirmed DesignRush agency profile", () => {
     const designRush = reviewPlatforms.find((platform) => platform.id === "designrush");
-    expect(designRush?.profileHref).toBe("https://www.designrush.com/");
+    expect(designRush?.profileHref).toBe("https://www.designrush.com/agency/profile/theorem-team");
   });
 });
