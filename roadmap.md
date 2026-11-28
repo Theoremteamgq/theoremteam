@@ -266,3 +266,8 @@
 - [x] Keep Shopify and Klaviyo as the first two cards.
 - [x] Group Omnisend and the other seven remaining platform logos in the third card.
 - [x] Verify the three-card layout, logo loading and desktop/tablet/mobile containment.
+
+## Retention final call to action
+- [x] Add the shared closing panel after the FAQ with Retention-specific heading and copy.
+- [x] Keep Build With Us linked to the existing project enquiry page and omit unrelated audited-pages proof.
+- [x] Verify the closing panel, button navigation and desktop/mobile layout.
