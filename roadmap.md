@@ -247,3 +247,11 @@
 - [x] Add only the ten supplied platform cards directly after What We Build, using official stored artwork.
 - [x] Preserve the existing Theorem Team card, badge, divider and typography treatment.
 - [x] Verify desktop three-column, tablet two-column and mobile single-column layouts, logo loading and page containment.
+
+## Retention strategic comparison
+- [x] Add the supplied six-row comparison directly after the platform stack.
+- [x] Reuse the editorial table with light DIY/agency columns and the dark Theorem Team column with lime checks.
+- [x] Verify desktop readability, tablet/mobile horizontal scrolling and page containment.
+
+## Retention next section
+- [ ] Build the next section from the newly uploaded reference after the comparison, then verify desktop and mobile rendering.
