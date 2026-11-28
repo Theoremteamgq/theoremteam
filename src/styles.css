@@ -1215,7 +1215,6 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .review-logo-strip .review-strip-goodfirms img { height: 50px; }
 .review-logo-strip .review-strip-designrush img { max-width: 48px; height: 58px; }
 .review-logo-strip .review-strip-techbehemoths img { max-width: 132px; height: 42px; }
-.review-final { padding-top: 0; }
 @media (max-width: 900px) {
   .review-invitation-panel { grid-template-columns: minmax(0, 1fr); }
   .review-invitation-actions { max-width: 440px; }

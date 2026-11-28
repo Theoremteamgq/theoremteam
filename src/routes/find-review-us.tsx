@@ -1,8 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
+import { FinalCtaSection } from "@/components/final-cta-section";
 import { googleReviewUrl, reviewPlatforms, trustpilotProfileUrl } from "@/components/review-platforms-data";
 
 const title = "Find & Review Theorem Team | Shopify Agency";
@@ -94,16 +95,7 @@ function FindReviewUsPage() {
           ))}
         </nav>
 
-        <section className="final-cta-section review-final" aria-labelledby="review-final-heading">
-          <div className="final-cta-panel">
-            <p className="section-eyebrow">READY TO BUILD?</p>
-            <h2 className="final-cta-heading" id="review-final-heading">SEE WHAT WE CAN BUILD TOGETHER.</h2>
-            <p className="final-cta-copy">If you&apos;re looking for a Shopify team to build, optimize, or improve your ecommerce experience, let&apos;s talk.</p>
-            <Button asChild variant="project" className="hero-cta final-cta-button">
-              <Link to="/contact">BUILD WITH US <ArrowRight aria-hidden="true" /></Link>
-            </Button>
-          </div>
-        </section>
+        <FinalCtaSection />
       </main>
       <SiteFooter />
     </div>
