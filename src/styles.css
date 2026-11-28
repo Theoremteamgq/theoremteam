@@ -1934,12 +1934,10 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 /* Shopify Build: store strip */
 .sbs { background: #F7F7F5; padding: clamp(24px, 4vw, 56px) 0 clamp(60px, 7vw, 100px); overflow: hidden; }
 .sbs-track { display: flex; width: max-content; animation: sbs-scroll 60s linear infinite; }
-.sbs:hover .sbs-track { animation-play-state: paused; }
 .sbs-seq { list-style: none; margin: 0; padding: 0 0 0 20px; display: flex; gap: 20px; }
-.sbs-seq li { flex: none; width: clamp(200px, 22vw, 300px); aspect-ratio: 347 / 590; border: 1px solid #111016; border-radius: 18px; overflow: hidden; background: #FFFFFF; }
-.sbs-seq img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.sbs-seq li { flex: none; width: clamp(200px, 22vw, 300px); aspect-ratio: 347 / 590; border: 1px solid #111016; border-radius: 18px; overflow: hidden; background: #FFFFFF; user-select: none; -webkit-user-select: none; }
+.sbs-seq img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; -webkit-user-drag: none; }
 @keyframes sbs-scroll { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .sbs { overflow-x: auto; } .sbs-track { animation: none; } .sbs-seq[aria-hidden] { display: none; } }
 
 /* Shopify Build: tech stack */
 .sbk { --ink: #111016; --lime: #8DC63F; background-color: #F7F7F5; background-image: linear-gradient(rgb(17 16 22 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(17 16 22 / 0.045) 1px, transparent 1px); background-size: 52px 52px; color: var(--ink); padding: clamp(70px, 8vw, 120px) 24px; }

@@ -8,7 +8,7 @@ export function ShopifyBuildStoreStrip() {
           <ul className="sbs-seq" key={copy} aria-hidden={copy === 1 || undefined}>
             {projectScreenshots.map((s) => (
               <li key={s.id}>
-                <img src={s.src} alt={copy === 0 ? s.alt : ""} width={s.width} height={s.height} loading="lazy" decoding="async" />
+                <img src={s.src} alt={copy === 0 ? s.alt : ""} width={s.width} height={s.height} loading="eager" decoding="async" draggable={false} />
               </li>
             ))}
           </ul>

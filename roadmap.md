@@ -149,3 +149,7 @@
 ## Shopify Build page
 - [x] Add the client brand logo wall below the hero using the nine owner-supplied client marks.
 - [x] Verify desktop/phone layout, logo list, no overflow and page errors.
+
+## Shopify Build store strip motion
+- [x] Let the strip scroll on its own with no hover pause and no swipe or drag scrolling.
+- [x] Verify continuous movement, image loading, and that dragging cannot move it.
