@@ -1,4 +1,4 @@
-import bathSavvy from "@/assets/work-bath-savvy.jpg.asset.json";
+import bathSavvy from "@/assets/case-bath-savvy-product.png.asset.json";
 import candyStore from "@/assets/work-2-kids-candy.png.asset.json";
 import krazyKats from "@/assets/work-3-krazy-kats.jpg.asset.json";
 import styleInEverySpace from "@/assets/work-style-in-every-space.png.asset.json";
