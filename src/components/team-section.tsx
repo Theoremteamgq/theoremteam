@@ -11,7 +11,7 @@ export function TeamSection() {
     <section className="team-section" aria-labelledby="team-heading">
       <p className="about-hero-eyebrow">THE TEAM</p>
       <h2 id="team-heading" className="how-heading">THE PEOPLE BEHIND THEOREM TEAM.</h2>
-      <p className="how-copy">A focused team of ecommerce specialists working across strategy, growth, design, client success, and retention to build better Shopify experiences.</p>
+      <p className="how-copy">A focused team of ecommerce specialists working across strategy, growth, design, wholesale & B2B, and retention to build better Shopify experiences.</p>
       <div className="team-layout">
         <article className="team-card team-founder">
           <div className="team-photo team-founder-photo">

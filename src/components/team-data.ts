@@ -8,6 +8,6 @@ export const teamMembers: TeamMember[] = [
   { name: "Remilekun Adeagbo", role: "Founder & Team Lead" },
   { name: "John Eric", role: "Head Of Growth", photo: john.url },
   { name: "David Victor", role: "Head Of Design", photo: david.url },
-  { name: "Joshua Kelvin", role: "Client Success", photo: joshua.url },
+  { name: "Joshua Kelvin", role: "Head Of Wholesale & B2B", photo: joshua.url },
   { name: "Sam A", role: "Retention", photo: sam.url },
 ];
