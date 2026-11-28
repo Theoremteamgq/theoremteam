@@ -20,7 +20,7 @@ export const aiEcomHeroLinks = {
   lovable: "https://lovable.dev/",
   primary: "/build-with-us",
 } as const;
-export const aiEcomExploreDestination: string | null = null;
+export const aiEcomExploreDestination = "#what-we-build";
 
 const capabilities = ["AGENTIC COMMERCE", "CHATGPT ADS", "CUSTOM AI WORKFLOWS", "AI PAGE DESIGN"];
 export const heroTools = [
@@ -80,11 +80,7 @@ export function AiEcomHero() {
 
           <div className="aie-actions">
             <Button asChild variant="project" className="aie-button aie-button-primary"><Link to={aiEcomHeroLinks.primary}>BUILD WITH US <ArrowRight aria-hidden="true" /></Link></Button>
-            {aiEcomExploreDestination ? (
-              <Button asChild variant="ghost" className="aie-button aie-button-secondary"><a href={aiEcomExploreDestination}>EXPLORE AI ECOM <ArrowRight aria-hidden="true" /></a></Button>
-            ) : (
-              <Button type="button" variant="ghost" className="aie-button aie-button-secondary" disabled>EXPLORE AI ECOM <ArrowRight aria-hidden="true" /></Button>
-            )}
+            <Button asChild variant="ghost" className="aie-button aie-button-secondary"><a href={aiEcomExploreDestination}>EXPLORE AI ECOM <ArrowRight aria-hidden="true" /></a></Button>
           </div>
         </div>
 

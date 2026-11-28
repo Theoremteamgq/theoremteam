@@ -220,3 +220,7 @@
 ## AI Ecom closing panel wording
 - [x] Reword the GET STARTED heading and intro for AI Ecom while leaving the shared Shopify wording for every other page.
 - [x] Verify the AI Ecom wording on desktop and phone and the unchanged homepage panel.
+
+## AI Ecom Explore button
+- [x] Point EXPLORE AI ECOM at the What We Build section so it scrolls down the page.
+- [x] Verify the scroll lands on the section on desktop and phone, with reduced motion respected.

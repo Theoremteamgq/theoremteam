@@ -2131,7 +2131,7 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 }
 
 /* ---------- AI Ecom: What We Build ---------- */
-.aie-build { --ink: #111016; --lime: #8DC63F; background-color: var(--background); background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 52px 52px; border-top: 1px solid var(--border); color: var(--ink); padding: clamp(66px, 7vw, 116px) clamp(20px, 3.3vw, 52px); }
+.aie-build { --ink: #111016; --lime: #8DC63F; background-color: var(--background); background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 52px 52px; border-top: 1px solid var(--border); color: var(--ink); padding: clamp(66px, 7vw, 116px) clamp(20px, 3.3vw, 52px); scroll-margin-top: 96px; }
 .aie-build-inner { width: 100%; max-width: 1480px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr); grid-template-areas: "visual copy"; align-items: stretch; gap: clamp(34px, 4.6vw, 78px); }
 .aie-build-visual { grid-area: visual; position: relative; display: grid; place-items: center; width: 100%; max-width: 640px; margin-inline: auto; align-self: center; height: 620px; }
 .aie-build-character { display: block; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 90%; animation: aie-character-play 5.4s ease-in-out infinite; user-select: none; }
@@ -2208,3 +2208,6 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 /* AI Ecom — Common Questions */
 .aie-faq { background-color: var(--background); background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 52px 52px; border-top: 1px solid var(--border); }
 .aie-faq .faq-section { background: transparent; }
+
+html:has(.aie-page) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html:has(.aie-page) { scroll-behavior: auto; } }

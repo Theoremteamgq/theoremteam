@@ -5,7 +5,7 @@ export function AiEcomWhatWeBuild() {
   const { eyebrow, heading, intro, items } = aiEcomBuildContent;
 
   return (
-    <section className="aie-build" aria-labelledby="aie-build-heading">
+    <section className="aie-build" id="what-we-build" aria-labelledby="aie-build-heading">
       <div className="aie-build-inner">
         <div className="aie-build-visual" aria-hidden="true">
           <img
