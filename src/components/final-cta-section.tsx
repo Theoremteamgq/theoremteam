@@ -19,6 +19,8 @@ const defaultContent: FinalCtaContent = {
   primaryLabel: "BUILD WITH US",
 };
 
+export const defaultFinalCtaContent = defaultContent;
+
 export function FinalCtaSection({ content = defaultContent }: { content?: FinalCtaContent } = {}) {
   return (
     <section className="final-cta-section" id="get-started" aria-labelledby="final-cta-heading">
