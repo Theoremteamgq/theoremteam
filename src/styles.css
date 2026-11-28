@@ -1512,7 +1512,7 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .prebuilt-security-row svg { width: 13px; height: 13px; flex-shrink: 0; color: var(--foreground); }
 .prebuilt-included { max-width: 1280px; margin: 0 auto; padding: clamp(72px, 8vw, 108px) 24px; }
 .prebuilt-section-heading { max-width: 850px; margin-bottom: clamp(34px, 4vw, 50px); }
-.prebuilt-section-heading h2, .prebuilt-why-copy h2, .prebuilt-faq-intro h2, .prebuilt-final-panel h2 { margin: 0; font-size: clamp(38px, 4.8vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
+.prebuilt-section-heading h2, .prebuilt-why-copy h2, .prebuilt-faq-intro h2 { margin: 0; font-size: clamp(38px, 4.8vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
 .prebuilt-section-heading > p:last-child:not(.prebuilt-eyebrow) { max-width: 650px; margin: 20px 0 0; color: var(--muted-foreground); font-size: 15px; line-height: 1.65; }
 .prebuilt-included-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
 .prebuilt-included-grid > li { min-width: 0; min-height: 230px; padding: 24px; border: 1px solid color-mix(in oklab, var(--foreground) 34%, transparent); border-radius: 16px; background: var(--card); }
@@ -1554,12 +1554,6 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .prebuilt-faq-answer p { margin: 0; }
 .prebuilt-faq-answer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; color: var(--foreground); font-size: 11px; font-weight: 800; text-decoration: none; }
 .prebuilt-faq-answer a svg { width: 14px; height: 14px; }
-.prebuilt-final { padding: 0 24px clamp(72px, 8vw, 104px); }
-.prebuilt-final-panel { max-width: 1280px; margin: 0 auto; padding: clamp(44px, 7vw, 80px) clamp(24px, 5vw, 64px); border: 1px solid var(--foreground); border-radius: 24px; background-color: var(--soft-lime); background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 32px 32px; }
-.prebuilt-final-panel h2 { max-width: 900px; }
-.prebuilt-final-panel > p:not(.prebuilt-eyebrow) { max-width: 700px; margin: 24px 0 0; color: var(--muted-foreground); font-size: 16px; line-height: 1.7; }
-.prebuilt-final-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 30px; }
-.prebuilt-final-actions .button-project { gap: 30px; }
 @media (min-width: 1200px) and (min-height: 1000px) { .prebuilt-product-info { position: sticky; top: 104px; } }
 @media (max-width: 1200px) {
   .prebuilt-product-layout { gap: 30px; }
@@ -1613,7 +1607,7 @@ html:has(.legal-page) { scroll-behavior: smooth; }
   .prebuilt-security-row { grid-template-columns: minmax(0, 1fr); }
   .prebuilt-security-row li { align-items: center; font-size: 10px; }
   .prebuilt-included { padding: 64px 20px; }
-  .prebuilt-section-heading h2, .prebuilt-why-copy h2, .prebuilt-faq-intro h2, .prebuilt-final-panel h2 { font-size: clamp(34px, 10vw, 44px); }
+  .prebuilt-section-heading h2, .prebuilt-why-copy h2, .prebuilt-faq-intro h2 { font-size: clamp(34px, 10vw, 44px); }
   .prebuilt-included-grid { grid-template-columns: minmax(0, 1fr); }
   .prebuilt-included-grid > li { min-height: 0; }
   .prebuilt-included-grid > li > span { margin-bottom: 24px; }
@@ -1631,11 +1625,6 @@ html:has(.legal-page) { scroll-behavior: smooth; }
   .prebuilt-faq-question { padding: 16px; font-size: 14px; }
   .prebuilt-faq-question > span { grid-template-columns: 24px minmax(0, 1fr); gap: 6px; }
   .prebuilt-faq-answer { padding: 0 44px 18px; font-size: 13px; }
-  .prebuilt-final { padding: 0 20px 64px; }
-  .prebuilt-final-panel { padding: 36px 22px; border-radius: 20px; }
-  .prebuilt-final-panel > p:not(.prebuilt-eyebrow) { font-size: 15px; }
-  .prebuilt-final-actions { flex-direction: column; }
-  .prebuilt-final-actions .button-project { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .prebuilt-gallery-image { animation: none; }

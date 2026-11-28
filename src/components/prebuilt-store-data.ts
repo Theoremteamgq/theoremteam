@@ -175,14 +175,6 @@ export const prebuiltSections = {
   },
 } as const;
 
-export const prebuiltFinalCta = {
-  eyebrow: "READY TO LAUNCH?",
-  title: "Your Shopify Store Doesn't Have To Start From Zero.",
-  description: "Start with a professionally built foundation, customize it around your brand, and get closer to launch without the usual weeks of design and development.",
-  primaryLabel: "GET YOUR STORE",
-  secondaryLabel: "TALK TO THE TEAM",
-} as const;
-
 export function formatPrebuiltPrice(price: number) {
   return `$${price.toLocaleString("en-US")}`;
 }

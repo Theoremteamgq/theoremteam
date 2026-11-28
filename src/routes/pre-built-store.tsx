@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { PrebuiltStoreExperience } from "@/components/prebuilt-store-experience";
+import { FinalCtaSection } from "@/components/final-cta-section";
 
 const title = "Pre-Built Shopify Stores | Theorem Team";
 const description = "Launch faster with a professionally designed pre-built Shopify store from Theorem Team. Choose your store package, customize your brand, and get ready to sell.";
@@ -30,6 +31,7 @@ function PrebuiltStorePage() {
       <main className="prebuilt-page">
         <PrebuiltStoreExperience />
       </main>
+      <FinalCtaSection />
       <SiteFooter />
     </div>
   );

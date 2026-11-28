@@ -7,7 +7,6 @@ import {
   formatPrebuiltPrice,
   prebuiltCheckout,
   prebuiltFaqs,
-  prebuiltFinalCta,
   prebuiltHero,
   prebuiltIncluded,
   prebuiltNiches,
@@ -219,17 +218,6 @@ export function PrebuiltStoreExperience() {
         </Accordion>
       </section>
 
-      <section className="prebuilt-final" aria-labelledby="prebuilt-final-heading">
-        <div className="prebuilt-final-panel">
-          <p className="prebuilt-eyebrow">{prebuiltFinalCta.eyebrow}</p>
-          <h2 id="prebuilt-final-heading">{prebuiltFinalCta.title}</h2>
-          <p>{prebuiltFinalCta.description}</p>
-          <div className="prebuilt-final-actions">
-            <Button asChild variant="project"><a href="#prebuilt-product">{prebuiltFinalCta.primaryLabel}<ArrowRight aria-hidden="true" /></a></Button>
-            <Button asChild variant="audit"><Link to="/contact">{prebuiltFinalCta.secondaryLabel}<ArrowRight aria-hidden="true" /></Link></Button>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
