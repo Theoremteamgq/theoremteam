@@ -96,3 +96,4 @@
 - [x] Build /partners with the supplied hero, eight official partner cards, six toolkit tiles, final CTA and official external destinations.
 - [x] Connect only the existing footer Partner link, as requested, and add the page to the sitemap.
 - [x] Verify official logos, external links, navigation and 375/390px layouts.
+- [x] Replace the custom closing panel with the shared Get Started section and verify its Contact link.

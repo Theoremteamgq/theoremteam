@@ -1142,7 +1142,6 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .toolkit-card-copy { min-width: 0; }
 .toolkit-card h3 { margin: 0 0 5px; font-size: 20px; font-weight: 750; line-height: 1.2; letter-spacing: -.02em; }
 .toolkit-card p { margin: 0; color: var(--muted-foreground); font-size: 13px; line-height: 1.45; }
-.partners-final { padding-top: clamp(12px, 2vw, 24px); }
 @media (max-width: 1000px) {
   .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .partners-section-heading { grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -1165,7 +1164,6 @@ html:has(.legal-page) { scroll-behavior: smooth; }
   .toolkit-section::before { margin-bottom: 56px; }
   .toolkit-card { grid-template-columns: 66px minmax(0, 1fr); min-height: 102px; gap: 16px; padding: 16px; }
   .toolkit-logo-wrap { width: 66px; height: 66px; }
-  .partners-final { padding-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .partner-card, .partner-link svg { transition: none; }

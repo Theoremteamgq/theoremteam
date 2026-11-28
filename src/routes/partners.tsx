@@ -1,8 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { Button } from "@/components/ui/button";
+import { FinalCtaSection } from "@/components/final-cta-section";
 import { officialPartners, toolkitTools } from "@/components/partners-data";
 
 const title = "Shopify Partners & Ecommerce Technology | Theorem Team";
@@ -84,16 +84,7 @@ function PartnersPage() {
           </ul>
         </section>
 
-        <section className="final-cta-section partners-final" aria-labelledby="partners-final-heading">
-          <div className="final-cta-panel">
-            <p className="section-eyebrow">THE RIGHT STACK. THE RIGHT STRATEGY.</p>
-            <h2 className="final-cta-heading" id="partners-final-heading">LET&apos;S BUILD SOMETHING BETTER.</h2>
-            <p className="final-cta-copy">The technology matters. What matters more is knowing how to use it to create a better ecommerce experience.</p>
-            <Button asChild variant="project" className="hero-cta final-cta-button">
-              <Link to="/contact">BUILD WITH US <ArrowRight aria-hidden="true" /></Link>
-            </Button>
-          </div>
-        </section>
+        <FinalCtaSection />
       </main>
       <SiteFooter />
     </div>
