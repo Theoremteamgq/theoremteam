@@ -1344,8 +1344,9 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .csd-steps { position: relative; max-width: 760px; margin: 8px auto 0; padding: 32px; list-style: none; border: 1px solid var(--foreground); border-radius: 18px; background: var(--card); text-align: left; display: grid; gap: 28px; }
 .csd-steps li { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; }
 .csd-steps li:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 46px; bottom: -26px; width: 1px; background: var(--foreground); opacity: .3; }
-.csd-step-num { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--foreground); border-radius: 50%; font-size: 13px; font-weight: 800; background: var(--card); }
-.csd-steps li.is-active .csd-step-num { background: var(--primary); }
+.csd-step-num { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--foreground); border-radius: 50%; font-size: 13px; font-weight: 800; background: var(--card); transition: background-color .35s ease, transform .35s ease; }
+.csd-steps li.is-active .csd-step-num { background: var(--primary); transform: scale(1.08); }
+.csd-steps li.is-done::after { background: var(--primary); opacity: 1; width: 2px; }
 .csd-steps h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; letter-spacing: .01em; }
 .csd-steps p { color: var(--muted-foreground); font-size: 14px; line-height: 1.6; }
 .csd-result-text { max-width: 640px; margin: 24px auto 0; color: var(--muted-foreground); font-size: 16px; line-height: 1.65; }

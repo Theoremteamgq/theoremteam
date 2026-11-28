@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
@@ -44,6 +45,24 @@ export const Route = createFileRoute("/case-studies/$slug")({
 
 function CaseStudyPage() {
   const { study: c, previous, next } = Route.useLoaderData();
+  const stepsRef = useRef<HTMLOListElement>(null);
+  const [activeStep, setActiveStep] = useState(0);
+  useEffect(() => {
+    const update = () => {
+      const panel = stepsRef.current;
+      if (!panel) return;
+      const count = panel.querySelectorAll<HTMLElement>("li").length;
+      if (count === 0) return;
+      const rect = panel.getBoundingClientRect();
+      const progress = (window.innerHeight * 0.55 - rect.top) / rect.height;
+      const clamped = Math.min(1, Math.max(0, progress));
+      setActiveStep(Math.min(count - 1, Math.floor(clamped * count)));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => { window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+  }, []);
   const details: [string, string][] = [["CLIENT", c.name], ["INDUSTRY", c.category], ["SERVICE", c.serviceLabel], ["PLATFORM", c.platform], ["LOCATION", c.location]];
   return (
     <div className="theorem-page">
@@ -83,9 +102,9 @@ function CaseStudyPage() {
         <section className="csd-approach" aria-labelledby="csd-approach-heading">
           <p className="about-hero-eyebrow">THE APPROACH</p>
           <h2 id="csd-approach-heading">{c.approachHeading}</h2>
-          <ol className="csd-steps">
+          <ol className="csd-steps" ref={stepsRef}>
             {c.approach.map((step, i) => (
-              <li key={step.title} className={i === 0 ? "is-active" : undefined}>
+              <li key={step.title} className={`${i === activeStep ? "is-active" : ""}${i < activeStep ? " is-done" : ""}`}>
                 <span className="csd-step-num">{String(i + 1).padStart(2, "0")}</span>
                 <div><h3>{step.title}</h3><p>{step.text}</p></div>
               </li>
