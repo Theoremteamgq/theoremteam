@@ -6,6 +6,7 @@ import techBehemoths from "@/assets/trust-techbehemoths-logo.png.asset.json";
 import designRush from "@/assets/review-designrush.png.asset.json";
 
 export const googleReviewUrl = "https://g.page/r/Caf3xGq6B6yuEBM/review";
+export const googleProfileUrl = "https://share.google/o0gg9hBBfFj1O8vIm";
 export const trustpilotProfileUrl = "https://trustpilot.com/review/theoremteam.net";
 
 export type ReviewPlatform = {
@@ -27,7 +28,7 @@ export const reviewPlatforms: ReviewPlatform[] = [
     description: "Find Theorem Team on Google, explore our business profile, and share your experience working with us. Your review helps other businesses looking for Shopify expertise discover our work.",
     logo: google.url,
     profileLabel: "VIEW GOOGLE PROFILE",
-    profileHref: googleReviewUrl,
+    profileHref: googleProfileUrl,
     reviewHref: googleReviewUrl,
   },
   {

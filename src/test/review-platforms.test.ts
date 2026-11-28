@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { googleReviewUrl, reviewPlatforms, trustpilotProfileUrl } from "@/components/review-platforms-data";
+import { googleProfileUrl, googleReviewUrl, reviewPlatforms, trustpilotProfileUrl } from "@/components/review-platforms-data";
 
 describe("Independent review platforms", () => {
   it("lists exactly the six requested platforms", () => {
@@ -13,16 +13,17 @@ describe("Independent review platforms", () => {
     ]);
   });
 
-  it("uses the owner-confirmed Google review URL for both Google actions", () => {
+  it("uses the owner-supplied Google profile link and the confirmed review link", () => {
     const google = reviewPlatforms.find((platform) => platform.id === "google");
+    expect(googleProfileUrl).toBe("https://share.google/o0gg9hBBfFj1O8vIm");
     expect(googleReviewUrl).toBe("https://g.page/r/Caf3xGq6B6yuEBM/review");
-    expect(google?.profileHref).toBe(googleReviewUrl);
+    expect(google?.profileHref).toBe(googleProfileUrl);
     expect(google?.reviewHref).toBe(googleReviewUrl);
   });
 
   it("uses the supplied profile destinations", () => {
     expect(Object.fromEntries(reviewPlatforms.map((platform) => [platform.name, platform.profileHref]))).toEqual({
-      Google: googleReviewUrl,
+      Google: googleProfileUrl,
       Trustpilot: trustpilotProfileUrl,
       GoodFirms: "https://www.goodfirms.co/company/theorem-team",
       Clutch: "https://clutch.co/profile/theorem-team",
