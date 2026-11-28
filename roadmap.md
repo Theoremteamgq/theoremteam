@@ -212,3 +212,7 @@
 ## AI Ecom final call to action
 - [x] Add the existing GET STARTED panel as the page's last section, with the owner-supplied wording and proof figures.
 - [x] Verify heading, copy, button destination, proof line and desktop/phone containment.
+
+## AI Ecom footer
+- [x] Render the shared site footer on the AI Ecom page like every other page.
+- [x] Verify footer visibility and desktop/phone containment.
