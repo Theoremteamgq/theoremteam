@@ -2108,22 +2108,24 @@ html:has(.legal-page) { scroll-behavior: smooth; }
   .aie-tools-track { animation: none; }
 }
 
-/* AI Ecom trust badges: 2 + 2 + 1 layout on every screen size. */
-.aie-page .trust-strip { padding: 24px 54px 72px; background: var(--background); }
-.aie-page .trust-strip-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 880px; padding: 0; }
-.aie-page .trust-item { padding: 30px 16px; gap: 12px; }
-.aie-page .trust-item + .trust-item { border-left: 0; }
-.aie-page .trust-item:nth-child(even) { border-left: 1px solid var(--comparison-border); }
-.aie-page .trust-item:nth-child(n+3) { border-top: 1px solid var(--comparison-border); }
-.aie-page .trust-item:last-child { grid-column: 1 / -1; border-left: 0; }
-.aie-page .trust-logo { height: 34px; }
-.aie-page .trust-logo-techbehemoths { height: 54px; }
-.aie-page .trust-label { font-size: 16px; }
-.aie-page .trust-stars svg { width: 15px; height: 15px; }
+/* AI Ecom trust badges: one compact row of five; 2 + 2 + 1 only on phones. */
+.aie-page .trust-strip { padding: 20px 54px 30px; background: var(--background); }
+.aie-page .trust-strip-list { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 900px; padding: 0; }
+.aie-page .trust-item { padding: 10px 12px; gap: 4px; }
+.aie-page .trust-item + .trust-item { border-left: 1px solid var(--comparison-border); }
+.aie-page .trust-logo { height: 22px; }
+.aie-page .trust-logo-techbehemoths { height: 28px; }
+.aie-page .trust-label { font-size: 12px; gap: 4px; }
+.aie-page .trust-stars svg { width: 11px; height: 11px; }
 @media (max-width: 767px) {
-  .aie-page .trust-strip { padding: 8px 22px 44px; }
-  .aie-page .trust-item { padding: 18px 8px; }
-  .aie-page .trust-logo { height: 24px; }
-  .aie-page .trust-logo-techbehemoths { height: 38px; }
-  .aie-page .trust-label { font-size: 13px; }
+  .aie-page .trust-strip { padding: 8px 22px 30px; }
+  .aie-page .trust-strip-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .aie-page .trust-item { padding: 10px 8px; }
+  .aie-page .trust-item + .trust-item { border-left: 0; }
+  .aie-page .trust-item:nth-child(even) { border-left: 1px solid var(--comparison-border); }
+  .aie-page .trust-item:nth-child(n+3) { border-top: 1px solid var(--comparison-border); }
+  .aie-page .trust-item:last-child { grid-column: 1 / -1; border-left: 0; }
+  .aie-page .trust-logo { height: 20px; }
+  .aie-page .trust-logo-techbehemoths { height: 26px; }
+  .aie-page .trust-label { font-size: 12px; }
 }
