@@ -175,3 +175,8 @@
 ## AI Ecom full-character playback
 - [x] Extend desktop video to the marked logo-row baseline and show the entire source frame.
 - [x] Verify automatic looping playback, including reduced-motion settings, and mobile containment.
+
+## AI Ecom hero tool logos
+- [x] Replace the strip with the owner-supplied names, then drop Instinct at the owner's instruction: Muse, Grok, ChatGPT, Gemini, Comet, Copilot, Alexa, Claude Duet, Manus, Shopify Sidekick.
+- [x] Put real logo artwork in the strip: the owner's Muse file, official marks for Grok, ChatGPT, Gemini, Comet, Copilot, Alexa, Claude and Manus, and the Shopify bag for Shopify Sidekick.
+- [x] Verify every mark renders, the strip still scrolls on its own, and desktop/preview/phone layouts hold with no page overflow.

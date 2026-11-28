@@ -2076,8 +2076,8 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .aie-tools { grid-area: tools; min-width: 0; overflow: hidden; height: 80px; border-top: 1px solid var(--border); }
 .aie-tools-track { display: flex; width: max-content; height: 100%; animation: aie-tools-scroll 38s linear infinite; }
 .aie-tools-sequence { display: flex; align-items: center; flex-shrink: 0; gap: 36px; margin: 0; padding: 0 36px 0 0; list-style: none; }
-.aie-tools-sequence li { width: 92px; flex-shrink: 0; display: grid; place-items: center; }
-.aie-tools-sequence img { display: block; width: 100%; height: 28px; object-fit: contain; filter: grayscale(1); opacity: .65; }
+.aie-tools-sequence li { flex-shrink: 0; display: grid; place-items: center; }
+.aie-tools-sequence img { display: block; height: 26px; width: auto; max-width: 130px; object-fit: contain; filter: grayscale(1); opacity: 0.7; }
 @keyframes aie-tools-scroll { to { transform: translateX(-50%); } }
 @media (min-width: 1280px) {
   .aie-heading { font-size: 34px; }

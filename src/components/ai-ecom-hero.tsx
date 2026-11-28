@@ -5,12 +5,16 @@ import { Button } from "@/components/ui/button";
 import characterVideo from "@/assets/hatch-lime.mp4.asset.json";
 import characterPoster from "@/assets/hatch-lime-poster.png.asset.json";
 import lovableLogo from "@/assets/lovable-certified-full-on-light.svg.asset.json";
-import shopify from "@/assets/platform-shopify.webp.asset.json";
-import figma from "@/assets/platform-figma.svg.asset.json";
-import replo from "@/assets/platform-replo.svg.asset.json";
-import lovable from "@/assets/platform-lovable.svg.asset.json";
-import chatGPT from "@/assets/platform-chatgpt.svg.asset.json";
-import claude from "@/assets/platform-claude.svg.asset.json";
+import museMark from "@/assets/tool-muse.svg.asset.json";
+import grokMark from "@/assets/tool-grok.svg.asset.json";
+import chatGPTMark from "@/assets/tool-chatgpt.svg.asset.json";
+import geminiMark from "@/assets/tool-gemini.svg.asset.json";
+import cometMark from "@/assets/tool-comet.svg.asset.json";
+import copilotMark from "@/assets/tool-copilot.svg.asset.json";
+import alexaMark from "@/assets/tool-alexa.svg.asset.json";
+import claudeMark from "@/assets/tool-claude.svg.asset.json";
+import manusMark from "@/assets/tool-manus.svg.asset.json";
+import shopifyMark from "@/assets/shopify.svg.asset.json";
 
 export const aiEcomHeroLinks = {
   lovable: "https://lovable.dev/",
@@ -19,14 +23,18 @@ export const aiEcomHeroLinks = {
 export const aiEcomExploreDestination: string | null = null;
 
 const capabilities = ["AGENTIC COMMERCE", "CHATGPT ADS", "CUSTOM AI WORKFLOWS", "AI PAGE DESIGN"];
-const heroTools = [
-  { name: "Shopify", asset: shopify },
-  { name: "Figma", asset: figma },
-  { name: "Replo", asset: replo },
-  { name: "Lovable", asset: lovable },
-  { name: "ChatGPT", asset: chatGPT },
-  { name: "Claude", asset: claude },
-];
+export const heroTools = [
+  { name: "Muse", asset: museMark },
+  { name: "Grok", asset: grokMark },
+  { name: "ChatGPT", asset: chatGPTMark },
+  { name: "Gemini", asset: geminiMark },
+  { name: "Comet", asset: cometMark },
+  { name: "Copilot", asset: copilotMark },
+  { name: "Alexa", asset: alexaMark },
+  { name: "Claude Duet", asset: claudeMark },
+  { name: "Manus", asset: manusMark },
+  { name: "Shopify Sidekick", asset: shopifyMark },
+] as const;
 export function AiEcomHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -104,7 +112,7 @@ export function AiEcomHero() {
             {[0, 1].map((sequence) => (
               <ul className="aie-tools-sequence" key={sequence} aria-hidden={sequence === 1 ? true : undefined}>
                 {heroTools.map(({ name, asset }) => (
-                  <li key={name}><img src={asset.url} alt={sequence === 0 ? name : ""} width={100} height={30} /></li>
+                  <li key={name}><img src={asset.url} alt={sequence === 0 ? name : ""} width={120} height={26} /></li>
                 ))}
               </ul>
             ))}
