@@ -121,8 +121,9 @@ function CaseStudyPage() {
           <p className="csd-result-text">{c.resultText}</p>
         </section>
 
-        <section className="csd-details" aria-label="Project details">
+        <section className={`csd-details${c.tools?.length ? " has-tools" : ""}`} aria-label="Project details">
           {details.map(([k, v]) => (<div key={k}><span>{k}</span>{k === "PLATFORM" && v.toLowerCase() === "shopify" ? <img className="csd-detail-logo" src={shopifyLogo.url} alt="Shopify" /> : <strong>{v}</strong>}</div>))}
+          {c.tools?.length ? (<div><span>BUILT WITH</span><div className="csd-detail-tools">{c.tools.map((t) => (<img key={t.name} src={t.src} alt={t.name} />))}</div></div>) : null}
         </section>
 
         <nav className="csd-nav" aria-label="More case studies">

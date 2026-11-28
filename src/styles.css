@@ -1316,6 +1316,8 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .csd-details > div + div { border-left: 1px solid var(--foreground); }
 .csd-details span { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--muted-foreground); }
 .csd-details .csd-detail-logo { display: block; height: 24px; width: auto; margin-top: 3px; }
+.csd-detail-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; min-height: 27px; }
+.csd-detail-tools img { display: block; height: 22px; width: auto; }
 .csd-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--foreground); }
 .csd-nav > a { display: flex; align-items: center; gap: 12px; color: var(--foreground); text-decoration: none; font-size: 20px; font-weight: 800; }
 .csd-nav > a small { display: block; font-size: 11px; letter-spacing: .08em; color: var(--muted-foreground); }
@@ -1351,5 +1353,6 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .csd-steps p { color: var(--muted-foreground); font-size: 14px; line-height: 1.6; }
 .csd-result-text { max-width: 640px; margin: 24px auto 0; color: var(--muted-foreground); font-size: 16px; line-height: 1.65; }
 .csd-details { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-@media (max-width: 860px) { .csd-details { grid-template-columns: repeat(2, minmax(0, 1fr)); } .csd-details > div:nth-child(odd) { border-left: 0; } .csd-details > div:nth-child(n+3) { border-top: 1px solid var(--foreground); } .csd-details > div:nth-child(even) { border-left: 1px solid var(--foreground); } }
+.csd-details.has-tools { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 860px) { .csd-details { grid-template-columns: repeat(2, minmax(0, 1fr)); } .csd-details.has-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } .csd-details > div:nth-child(odd) { border-left: 0; } .csd-details > div:nth-child(n+3) { border-top: 1px solid var(--foreground); } .csd-details > div:nth-child(even) { border-left: 1px solid var(--foreground); } }
 @media (max-width: 520px) { .csd-steps { padding: 22px 18px; } }

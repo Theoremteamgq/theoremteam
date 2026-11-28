@@ -31,6 +31,15 @@ describe("case study pages", () => {
   });
 });
 
+describe("2 kids candy store tooling", () => {
+  it("shows the owner-supplied Replo logo and keeps it off the other projects", () => {
+    const candy = caseStudies.find((c) => c.slug === "2-kids-candy-store");
+    expect(candy?.tools?.map((t) => t.name)).toEqual(["Replo"]);
+    expect(candy?.tools?.[0]?.src.startsWith("/__l5e/assets-v1/")).toBe(true);
+    expect(caseStudies.filter((c) => c.slug !== "2-kids-candy-store").every((c) => !c.tools)).toBe(true);
+  });
+});
+
 describe("styleineveryspace store availability", () => {
   it("shows the monochrome App Store and Google Play badges", () => {
     const metric = caseStudies.find((c) => c.slug === "styleineveryspace")?.metrics[1];
