@@ -208,3 +208,7 @@
 
 ## AI Ecom FAQ — Chat with us destination
 - [ ] Replace the current Contact destination once the owner supplies what "Chat with us." should open.
+
+## AI Ecom final call to action
+- [x] Add the existing GET STARTED panel as the page's last section, with the owner-supplied wording and proof figures.
+- [x] Verify heading, copy, button destination, proof line and desktop/phone containment.

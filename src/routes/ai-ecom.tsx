@@ -7,6 +7,7 @@ import { aiEcomFaqItems } from "@/components/ai-ecom-faq-data";
 import { SiteNav } from "@/components/site-nav";
 import { TrustStrip } from "@/components/trust-strip";
 import { RecognitionSection } from "@/components/recognition-section";
+import { FinalCtaSection } from "@/components/final-cta-section";
 
 const title = "AI Ecommerce Systems — Theorem Team";
 const description = "Practical AI systems for ecommerce brands, from agentic commerce and AI-powered advertising to custom workflows and AI-built storefront experiences.";
@@ -30,7 +31,7 @@ function AiEcomPage() {
   return (
     <div className="theorem-page">
       <SiteNav />
-      <main className="aie-page"><AiEcomHero /><TrustStrip /><AiEcomWhatWeBuild /><AiEcomComparison /><RecognitionSection /><div className="aie-faq"><FaqSection items={aiEcomFaqItems} contactLink id="ai-ecom-faq" /></div></main>
+      <main className="aie-page"><AiEcomHero /><TrustStrip /><AiEcomWhatWeBuild /><AiEcomComparison /><RecognitionSection /><div className="aie-faq"><FaqSection items={aiEcomFaqItems} contactLink id="ai-ecom-faq" /></div><FinalCtaSection /></main>
     </div>
   );
 }
