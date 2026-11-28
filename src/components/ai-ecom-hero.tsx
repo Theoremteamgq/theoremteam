@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import characterVideo from "@/assets/hatch-lime.mp4.asset.json";
 import characterPoster from "@/assets/hatch-lime-poster.png.asset.json";
-import lovableLogo from "@/assets/platform-lovable.svg.asset.json";
+import lovableLogo from "@/assets/lovable-certified-full-on-light.svg.asset.json";
 
 export const aiEcomHeroLinks = {
   lovable: "https://lovable.dev/",
@@ -38,10 +38,7 @@ export function AiEcomHero() {
       <div className="aie-hero-inner">
         <div className="aie-copy">
           <a className="aie-partner" href={aiEcomHeroLinks.lovable} target="_blank" rel="noreferrer" aria-label="Visit Lovable (opens in a new tab)">
-            <img src={lovableLogo.url} alt="Lovable" width={74} height={13} />
-            <span className="aie-partner-divider" aria-hidden="true" />
-            <span>PARTNER</span>
-            <ArrowUpRight aria-hidden="true" />
+            <img src={lovableLogo.url} alt="Lovable Certified Partner" width={522} height={176} />
           </a>
 
           <p className="aie-eyebrow">AI ECOMMERCE</p>

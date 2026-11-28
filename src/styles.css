@@ -2050,11 +2050,9 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .aie-hero { min-height: calc(100svh - 78px); display: grid; align-items: center; padding: 64px clamp(20px, 3.3vw, 52px) 64px; background-color: var(--background); background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 52px 52px; color: var(--foreground); }
 .aie-hero-inner { width: 100%; max-width: 1480px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(30px, 3.5vw, 58px); }
 .aie-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
-.aie-partner { display: inline-flex; align-items: center; gap: 10px; min-height: 38px; margin: 0 0 clamp(26px, 2.6vw, 38px); padding: 8px 14px; border: 1px solid color-mix(in oklab, var(--foreground) 22%, transparent); border-radius: 999px; background: var(--card); color: var(--foreground); font-size: 10px; font-weight: 750; letter-spacing: 0; text-decoration: none; transition: transform .2s ease, border-color .2s ease; }
-.aie-partner:hover { transform: translateY(-2px); border-color: var(--foreground); }
-.aie-partner img { display: block; width: 68px; height: auto; }
-.aie-partner svg { width: 13px; height: 13px; }
-.aie-partner-divider { width: 1px; height: 14px; background: color-mix(in oklab, var(--foreground) 20%, transparent); }
+.aie-partner { display: inline-flex; max-width: 100%; margin: 0 0 clamp(26px, 2.6vw, 38px); text-decoration: none; transition: transform .2s ease; }
+.aie-partner:hover { transform: translateY(-2px); }
+.aie-partner img { display: block; width: 220px; max-width: 100%; height: auto; }
 .aie-eyebrow { margin: 0 0 20px; font-size: 11px; font-weight: 750; letter-spacing: 0; }
 .aie-heading { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.1; letter-spacing: 0; }
 .aie-heading span { display: block; }
