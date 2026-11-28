@@ -8,6 +8,7 @@ import { ShopifyBuildOffers } from "@/components/shopify-build-offers";
 import { ShopifyBuildStoreStrip } from "@/components/shopify-build-store-strip";
 import { ShopifyBuildStack } from "@/components/shopify-build-stack";
 import { ShopifyBuildCompare } from "@/components/shopify-build-compare";
+import { ShopifyBuildAwards } from "@/components/shopify-build-awards";
 import { SiteFooter } from "@/components/site-footer";
 
 export const Route = createFileRoute("/shopify-build")({
@@ -27,7 +28,7 @@ function ShopifyBuildPage() {
   return (
     <div className="theorem-page">
       <SiteNav />
-      <main><ShopifyBuildHero /><BrandLogosSection /><ShopifyBuildPainPoints /><ShopifyBuildProcess /><ShopifyBuildOffers /><ShopifyBuildStoreStrip /><ShopifyBuildStack /><ShopifyBuildCompare /></main>
+      <main><ShopifyBuildHero /><BrandLogosSection /><ShopifyBuildPainPoints /><ShopifyBuildProcess /><ShopifyBuildOffers /><ShopifyBuildStoreStrip /><ShopifyBuildStack /><ShopifyBuildCompare /><ShopifyBuildAwards /></main>
       <SiteFooter />
     </div>
   );
