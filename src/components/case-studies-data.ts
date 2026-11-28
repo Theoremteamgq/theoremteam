@@ -33,5 +33,5 @@ export function getCaseStudy(slug: string) {
   const i = caseStudies.findIndex((c) => c.slug === slug);
   if (i < 0) return undefined;
   const n = caseStudies.length;
-  return { study: caseStudies[i], previous: caseStudies[(i - 1 + n) % n], next: caseStudies[(i + 1) % n] };
+  return { study: caseStudies[i]!, previous: caseStudies[(i - 1 + n) % n]!, next: caseStudies[(i + 1) % n]! };
 }
