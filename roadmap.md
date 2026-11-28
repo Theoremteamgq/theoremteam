@@ -81,7 +81,7 @@
 
 ## Video testimonials + brand wall
 - [x] Prepare the side-by-side layout with divider and 3x3 logo grid (2 columns on phone).
-- [ ] Add genuine client logos when the owner supplies them.
+- [x] Add the nine genuine client logos supplied by the owner.
 
 ## Dedicated FAQ page
 - [x] Add all 30 supplied answers in seven categories and the supplied closing CTA.
@@ -91,3 +91,8 @@
 - [x] Build the supplied interactive calculator with exact formulas, validation, currencies and quick-select targets.
 - [x] Connect the Resources menus and footer to /roi-calculator, and add the page to the sitemap.
 - [x] Test calculation rules and verify the complete flow on desktop and phone.
+
+## Partners & Technology page
+- [x] Build /partners with the supplied hero, eight official partner cards, six toolkit tiles, final CTA and official external destinations.
+- [x] Connect only the existing footer Partner link, as requested, and add the page to the sitemap.
+- [x] Verify official logos, external links, navigation and 375/390px layouts.

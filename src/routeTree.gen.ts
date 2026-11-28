@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as CaseStudiesRouteImport } from './routes/case-studies'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PrivacyPolicyDataAgreementForSuperiorSolutionsRouteImport } from './routes/privacy-policy-data-agreement-for-superior-solutions'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
@@ -46,6 +47,11 @@ const ContactRoute = ContactRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnersRoute = PartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/case-studies': typeof CaseStudiesRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/partners': typeof PartnersRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/privacy-policy-data-agreement-for-superior-solutions': typeof PrivacyPolicyDataAgreementForSuperiorSolutionsRoute
   '/refund-policy': typeof RefundPolicyRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/case-studies': typeof CaseStudiesRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/partners': typeof PartnersRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/privacy-policy-data-agreement-for-superior-solutions': typeof PrivacyPolicyDataAgreementForSuperiorSolutionsRoute
   '/refund-policy': typeof RefundPolicyRoute
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/case-studies': typeof CaseStudiesRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/partners': typeof PartnersRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/privacy-policy-data-agreement-for-superior-solutions': typeof PrivacyPolicyDataAgreementForSuperiorSolutionsRoute
   '/refund-policy': typeof RefundPolicyRoute
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/case-studies'
     | '/contact'
     | '/faq'
+    | '/partners'
     | '/privacy-policy'
     | '/privacy-policy-data-agreement-for-superior-solutions'
     | '/refund-policy'
@@ -163,6 +173,7 @@ export interface FileRouteTypes {
     | '/case-studies'
     | '/contact'
     | '/faq'
+    | '/partners'
     | '/privacy-policy'
     | '/privacy-policy-data-agreement-for-superior-solutions'
     | '/refund-policy'
@@ -178,6 +189,7 @@ export interface FileRouteTypes {
     | '/case-studies'
     | '/contact'
     | '/faq'
+    | '/partners'
     | '/privacy-policy'
     | '/privacy-policy-data-agreement-for-superior-solutions'
     | '/refund-policy'
@@ -194,6 +206,7 @@ export interface RootRouteChildren {
   CaseStudiesRoute: typeof CaseStudiesRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  PartnersRoute: typeof PartnersRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   PrivacyPolicyDataAgreementForSuperiorSolutionsRoute: typeof PrivacyPolicyDataAgreementForSuperiorSolutionsRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
@@ -239,6 +252,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partners': {
+      id: '/partners'
+      path: '/partners'
+      fullPath: '/partners'
+      preLoaderRoute: typeof PartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -306,6 +326,7 @@ const rootRouteChildren: RootRouteChildren = {
   CaseStudiesRoute: CaseStudiesRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  PartnersRoute: PartnersRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   PrivacyPolicyDataAgreementForSuperiorSolutionsRoute:
     PrivacyPolicyDataAgreementForSuperiorSolutionsRoute,
