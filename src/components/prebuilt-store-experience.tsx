@@ -45,21 +45,6 @@ function StoreGallery() {
           </div>
         )}
       </div>
-      <div className="prebuilt-thumbnails" aria-label="Choose a store preview">
-        {prebuiltStoreImages.map((image, index) => (
-          <button
-            type="button"
-            className="prebuilt-thumbnail"
-            key={image.id}
-            onClick={() => setActiveIndex(index)}
-            aria-label={`View ${image.label}`}
-            aria-current={index === activeIndex ? "true" : undefined}
-          >
-            <img src={image.src} alt="" width={image.width} height={image.height} loading="lazy" />
-            <span>{image.label}</span>
-          </button>
-        ))}
-      </div>
     </div>
   );
 }

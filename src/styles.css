@@ -1461,12 +1461,7 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .prebuilt-gallery-controls { position: absolute; right: 18px; bottom: 18px; display: flex; gap: 8px; }
 .prebuilt-gallery-controls .button-outline { width: 44px; height: 44px; border-color: color-mix(in oklab, var(--foreground) 60%, transparent); border-radius: 50%; background: var(--card); box-shadow: none; }
 .prebuilt-gallery-controls .button-outline:hover { background: var(--soft-lime); }
-.prebuilt-thumbnails { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-.prebuilt-thumbnail { min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--foreground); font: inherit; text-align: left; cursor: pointer; transition: border-color .18s ease, background-color .18s ease; }
-.prebuilt-thumbnail[aria-current="true"] { border-color: var(--foreground); background: var(--soft-lime); }
-.prebuilt-thumbnail img { display: block; width: 100%; height: 106px; object-fit: contain; }
-.prebuilt-thumbnail span { display: block; margin-top: 8px; color: var(--muted-foreground); font-size: 10px; font-weight: 650; line-height: 1.35; }
-.prebuilt-thumbnail:focus-visible, .prebuilt-gallery-controls button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.prebuilt-gallery-controls button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .prebuilt-eyebrow { margin: 0 0 18px; font-size: 11px; font-weight: 750; line-height: 1.4; letter-spacing: .14em; }
 .prebuilt-product-info > .prebuilt-eyebrow { display: inline-flex; padding: 8px 12px; border: 1px solid color-mix(in oklab, var(--foreground) 30%, transparent); border-radius: 999px; background: var(--card); }
 .prebuilt-product-info h1 { max-width: 680px; margin: 0; font-size: clamp(42px, 4.2vw, 62px); font-weight: 800; line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
@@ -1592,9 +1587,6 @@ html:has(.legal-page) { scroll-behavior: smooth; }
   .prebuilt-gallery-main { aspect-ratio: .96; padding: 16px; border-radius: 18px; }
   .prebuilt-gallery-count { top: 12px; left: 12px; }
   .prebuilt-gallery-controls { right: 12px; bottom: 12px; }
-  .prebuilt-thumbnails { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x proximity; }
-  .prebuilt-thumbnail { flex: 0 0 46%; scroll-snap-align: start; }
-  .prebuilt-thumbnail img { height: 88px; }
   .prebuilt-product-info h1 { font-size: clamp(38px, 11vw, 48px); }
   .prebuilt-product-copy { font-size: 15px; }
   .prebuilt-hero-trust { grid-template-columns: minmax(0, 1fr); }
@@ -1631,7 +1623,7 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {
   .prebuilt-gallery-image { animation: none; }
-  .prebuilt-thumbnail, .prebuilt-package-card { transition: none; }
+  .prebuilt-package-card { transition: none; }
   .prebuilt-faq-item * { animation: none; transition: none; }
 }
 @keyframes prebuilt-image-in { from { opacity: .35; } to { opacity: 1; } }
