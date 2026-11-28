@@ -1,3 +1,4 @@
+import logo from "@/assets/theorem-team-logo.png.asset.json";
 const rows = [
   { label: "What gets built", free: "Builds what was requested.", agency: "Builds what fits the standard process.", us: "Builds around your brand, customers, and growth goals." },
   { label: "How it's judged", free: "Whether the project gets delivered.", agency: "Whether the site looks good at launch.", us: "How the Shopify experience performs after launch." },
@@ -26,7 +27,7 @@ export function ShopifyBuildCompare() {
           </div>
           {([["Freelancer", "free"], ["Typical Agency", "agency"], ["Theorem Team", "us"]] as const).map(([name, key]) => (
             <div className={`sbc-col${key === "us" ? " sbc-col-us" : ""}`} role="rowgroup" key={key}>
-              <div className="sbc-cell sbc-th" role="columnheader">{name}</div>
+              <div className="sbc-cell sbc-th" role="columnheader">{key === "us" ? <img className="sbc-logo" src={logo.url} alt="Theorem Team" width={379} height={128} /> : name}</div>
               {rows.map((r) => (
                 <div className="sbc-cell" role="cell" key={r.label}>
                   <span className="sbc-mlabel">{r.label}</span>
