@@ -1,0 +1,71 @@
+const cards = [
+  {
+    title: ["Your Store Looks Better.", "But It Still Doesn't Sell."],
+    body: "A redesign can improve the visuals without fixing the real problems. We look beyond aesthetics to find the friction stopping visitors from becoming customers.",
+    visual: "store",
+  },
+  {
+    title: ["Every New Idea Becomes", "Another Development Task."],
+    body: "Theme changes, new sections, apps, custom features and fixes can quickly turn your store into a growing backlog. We build with a clear system so your Shopify experience can actually evolve.",
+    visual: "backlog",
+  },
+  {
+    title: ["Your Store Looks Great.", "Your Mobile Experience Doesn't."],
+    body: "Heavy assets, unnecessary scripts and poorly structured experiences can slow customers down. We build performance into the experience from the start — especially where it matters most: mobile.",
+    visual: "mobile",
+  },
+] as const;
+
+function Visual({ kind }: { kind: (typeof cards)[number]["visual"] }) {
+  return (
+    <div className="sb-pain-visual" aria-hidden="true">
+      <div className="sb-pain-window">
+        <div className="sb-pain-bar"><i /><i /><i /><span>{kind === "store" ? "Storefront: new homepage" : kind === "backlog" ? "Theme backlog" : "Mobile: product page"}</span></div>
+        {kind === "store" && (
+          <div className="sb-pain-body">
+            <div className="sb-pain-hero-block" />
+            <div className="sb-pain-row"><b /><b /><b /></div>
+            <div className="sb-pain-metric"><span>Conversion rate</span><strong>0.6%</strong><em>↓</em></div>
+          </div>
+        )}
+        {kind === "backlog" && (
+          <div className="sb-pain-body">
+            <div className="sb-pain-ticket-head"><span>Pending tasks</span><strong>12</strong></div>
+            {["New section", "App conflict", "Custom bundle", "Theme fixes"].map((t) => (
+              <div className="sb-pain-ticket" key={t}><span>{t}</span><small>queued</small></div>
+            ))}
+          </div>
+        )}
+        {kind === "mobile" && (
+          <div className="sb-pain-body sb-pain-mobile">
+            <div><span>Load time</span><strong>5.8s</strong><small>mobile, 4G</small></div>
+            <div className="sb-pain-phone"><div className="sb-pain-loader"><i /></div><b /><b /><b /></div>
+            <ul><li>4 MB images</li><li>9 scripts</li><li>6 apps</li></ul>
+          </div>
+        )}
+        <div className="sb-pain-flag">{kind === "store" ? "Looks great, sells the same" : kind === "backlog" ? "Still waiting" : "Visitor gone"}</div>
+      </div>
+    </div>
+  );
+}
+
+export function ShopifyBuildPainPoints() {
+  return (
+    <section className="sb-pain" aria-labelledby="sb-pain-heading">
+      <div className="sb-pain-inner">
+        <p className="sb-pain-eyebrow">IS THIS YOU?</p>
+        <h2 id="sb-pain-heading" className="sb-pain-heading">New Shopify Store.<br />Same Sales As Before.</h2>
+        <p className="sb-pain-intro">A new Shopify store should do more than look better. It should make it easier for customers to buy, easier for your team to operate, and easier for your business to grow.</p>
+        <ul className="sb-pain-grid">
+          {cards.map((c) => (
+            <li className="sb-pain-card" key={c.visual}>
+              <Visual kind={c.visual} />
+              <h3>{c.title[0]}<br />{c.title[1]}</h3>
+              <p>{c.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
