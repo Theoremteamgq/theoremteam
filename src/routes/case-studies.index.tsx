@@ -1,17 +1,16 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { FinalCtaSection } from "@/components/final-cta-section";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { caseStudyFilters, filterCaseStudies, type CaseStudyFilter } from "@/components/case-studies-data";
 
 const title = "Shopify Case Studies & Ecommerce Results | Theorem Team";
 const description = "Explore Theorem Team Shopify case studies covering ecommerce design, landing pages, CRO, retention, app development, and measurable business results.";
 const url = "https://theoremteam.lovable.app/case-studies";
 
-export const Route = createFileRoute("/case-studies")({
+export const Route = createFileRoute("/case-studies/")({
   head: () => ({
     meta: [
       { title },
@@ -49,9 +48,7 @@ function CaseStudiesPage() {
             <ul className="cs-grid">
               {items.map((c) => (
                 <li key={c.slug}>
-                  <Dialog>
-                    <DialogTrigger asChild>
-                      <button type="button" className="cs-card" aria-label={`${c.title} — learn more`}>
+                  <Link to="/case-studies/$slug" params={{ slug: c.slug }} className="cs-card" aria-label={`${c.title} — learn more`}>
                         <span className="cs-card-head">
                           <img className="cs-logo" src={c.logo} alt={c.name} loading="lazy" />
                           <span className="cs-pill">{c.service}</span>
@@ -61,13 +58,7 @@ function CaseStudiesPage() {
                         <span className="cs-title">{c.title}</span>
                         <span className="cs-desc">{c.description}</span>
                         <span className="cs-cta">Learn More <ArrowRight aria-hidden="true" /></span>
-                      </button>
-                    </DialogTrigger>
-                    <DialogContent className="enquiry-dialog">
-                      <DialogTitle>{c.name}</DialogTitle>
-                      <DialogDescription>The full case study is coming soon.</DialogDescription>
-                    </DialogContent>
-                  </Dialog>
+                      </Link>
                 </li>
               ))}
             </ul>

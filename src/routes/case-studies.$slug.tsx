@@ -1,0 +1,98 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { SiteNav } from "@/components/site-nav";
+import { SiteFooter } from "@/components/site-footer";
+import { FinalCtaSection } from "@/components/final-cta-section";
+import { getCaseStudy } from "@/components/case-studies-data";
+
+const base = "https://theoremteam.lovable.app";
+
+export const Route = createFileRoute("/case-studies/$slug")({
+  loader: ({ params }) => {
+    const data = getCaseStudy(params.slug);
+    if (!data) throw notFound();
+    return data;
+  },
+  head: ({ loaderData }) => {
+    if (!loaderData) return { meta: [{ title: "Case study not found | Theorem Team" }, { name: "robots", content: "noindex" }] };
+    const c = loaderData.study;
+    const title = `${c.name}: ${c.result} | Theorem Team Case Study`;
+    const url = `${base}/case-studies/${c.slug}`;
+    const image = c.image.startsWith("http") ? c.image : `${base}${c.image}`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: `${c.description} ${c.result} for ${c.name}, ${c.location}.` },
+        { property: "og:title", content: title },
+        { property: "og:description", content: c.description },
+        { property: "og:type", content: "article" },
+        { property: "og:url", content: url },
+        { property: "og:image", content: image },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:image", content: image },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: c.title, image, url, author: { "@type": "Organization", name: "Theorem Team" }, about: { "@type": "Organization", name: c.name } }) }],
+    };
+  },
+  notFoundComponent: () => (
+    <div className="theorem-page"><SiteNav /><main className="csd-page"><section className="csd-empty"><h1>CASE STUDY NOT FOUND.</h1><Link className="csd-link" to="/case-studies">VIEW ALL CASE STUDIES <ArrowRight aria-hidden="true" /></Link></section></main><SiteFooter /></div>
+  ),
+  component: CaseStudyPage,
+});
+
+function CaseStudyPage() {
+  const { study: c, previous, next } = Route.useLoaderData();
+  const details = [["CLIENT", c.name], ["INDUSTRY", c.category], ["SERVICE", c.serviceLabel], ["LOCATION", c.location]];
+  return (
+    <div className="theorem-page">
+      <SiteNav />
+      <main className="csd-page">
+        <section className="csd-hero">
+          <div className="csd-hero-copy">
+            <p className="about-hero-eyebrow">{c.category.toUpperCase()} · {c.serviceLabel.toUpperCase()}</p>
+            <h1>{c.title}</h1>
+            <p className="csd-summary">{c.description}</p>
+            <div className="csd-metrics-panel">
+              {c.metrics.map((m) => (<div key={m.label}><strong>{m.value}</strong><span>{m.label}</span></div>))}
+            </div>
+            <div className="csd-hero-row">
+              <Link className="csd-btn" to="/contact">START YOUR PROJECT <ArrowRight aria-hidden="true" /></Link>
+              <span className="csd-meta">{c.service} · {c.category.toUpperCase()}</span>
+            </div>
+          </div>
+          <div className="csd-hero-image"><img src={c.image} alt={`${c.name} project`} /></div>
+        </section>
+
+        <section className="csd-client" aria-label="Client">
+          <p>{c.name} is a {c.category.toLowerCase()} brand based in {c.location}. Theorem Team delivered {c.serviceLabel.toLowerCase()} work for the brand.</p>
+          <div className="csd-client-card">
+            <img src={c.logo} alt={`${c.name} logo`} />
+            <strong>{c.name}</strong>
+            <span>Powered by Theorem Team</span>
+          </div>
+        </section>
+
+        <section className="csd-results" aria-labelledby="csd-results-heading">
+          <p className="about-hero-eyebrow">THE RESULTS</p>
+          <h2 id="csd-results-heading">WHAT MOVED.</h2>
+          <div className={`csd-results-grid${c.metrics.length === 1 ? " is-single" : ""}`}>
+            {c.metrics.map((m) => (<div key={m.label} className="csd-result-card"><strong>{m.value}</strong><span>{m.label}</span></div>))}
+          </div>
+        </section>
+
+        <section className="csd-details" aria-label="Project details">
+          {details.map(([k, v]) => (<div key={k}><span>{k}</span><strong>{v}</strong></div>))}
+        </section>
+
+        <nav className="csd-nav" aria-label="More case studies">
+          <Link to="/case-studies/$slug" params={{ slug: previous.slug }}><ArrowLeft aria-hidden="true" /><span><small>PREVIOUS CASE STUDY</small>{previous.name}</span></Link>
+          <Link to="/case-studies/$slug" params={{ slug: next.slug }} className="is-next"><span><small>NEXT CASE STUDY</small>{next.name}</span><ArrowRight aria-hidden="true" /></Link>
+          <Link className="csd-link csd-all" to="/case-studies">VIEW ALL CASE STUDIES <ArrowRight aria-hidden="true" /></Link>
+        </nav>
+      </main>
+      <FinalCtaSection />
+      <SiteFooter />
+    </div>
+  );
+}

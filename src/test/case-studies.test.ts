@@ -16,3 +16,13 @@ describe("case studies", () => {
     expect(filterCaseStudies("CRO")).toHaveLength(0);
   });
 });
+
+describe("case study pages", () => {
+  it("resolves slugs with wrapping previous/next and rejects unknown ones", async () => {
+    const { getCaseStudy } = await import("@/components/case-studies-data");
+    const first = getCaseStudy("bath-savvy-naturals");
+    expect(first?.previous.slug).toBe("styleineveryspace");
+    expect(first?.next.slug).toBe("2-kids-candy-store");
+    expect(getCaseStudy("rest")).toBeUndefined();
+  });
+});
