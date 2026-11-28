@@ -133,4 +133,5 @@
 - [x] Use the owner-supplied Pre-built Shopify Dropshipping Store PNG as three real gallery and showcase views.
 - [x] Use the confirmed prices: $350 for one product, $499 for 25 products and $799 for 100 products.
 - [x] Remove the three preview cards under the storefront image, keeping the large preview and its arrows.
+- [x] Fill the space below the store preview with the supplied client review and verify desktop/mobile layouts.
 - [ ] Connect GET YOUR STORE to secure checkout when the owner supplies the real checkout URL.

@@ -45,6 +45,16 @@ function StoreGallery() {
           </div>
         )}
       </div>
+      <figure className="prebuilt-client-review" aria-label="Client review">
+        <figcaption>Looking for a Shopify Dropshipping Expert to Build and Scale a Store from Scratch</figcaption>
+        <div className="prebuilt-review-rating" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span><strong>5.0</strong></div>
+        <blockquote>
+          <p>“Absolutely outstanding work. He was extremely responsive, patient, and fully committed to delivering the exact results I wanted. His communication is clear, his attitude is professional, and he genuinely puts effort into every detail.</p>
+          <p>I truly appreciate his dedication and teamwork throughout the process.</p>
+          <p>Highly recommended — I will definitely continue working with him.”</p>
+        </blockquote>
+        <p className="prebuilt-review-endorsement"><Check aria-hidden="true" />Endorsed by client</p>
+      </figure>
     </div>
   );
 }
