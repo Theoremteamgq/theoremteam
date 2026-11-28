@@ -256,3 +256,8 @@
 ## Retention recognition gallery
 - [x] Reuse the existing recognition section and owner-supplied award artwork directly after the comparison.
 - [x] Verify award loading, gallery motion, reduced motion and desktop/mobile containment.
+
+## Retention FAQ
+- [x] Add all twenty supplied questions and answers directly after recognition using the shared accordion.
+- [x] Keep one answer open at a time and link Chat with us to Contact.
+- [x] Verify accordion interaction, Contact navigation and desktop/mobile containment.

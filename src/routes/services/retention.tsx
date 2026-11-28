@@ -7,6 +7,8 @@ import { RetentionWhatWeBuild } from "@/components/retention-what-we-build";
 import { RetentionStack } from "@/components/retention-stack";
 import { RetentionComparison } from "@/components/retention-comparison";
 import { RecognitionSection } from "@/components/recognition-section";
+import { FaqSection } from "@/components/faq-section";
+import { retentionFaqItems } from "@/components/retention-faq-data";
 import { SiteFooter } from "@/components/site-footer";
 
 const title = "Retention Marketing — Theorem Team";
@@ -39,6 +41,7 @@ function RetentionPage() {
         <RetentionStack />
         <RetentionComparison />
         <RecognitionSection />
+        <div className="ret-faq"><FaqSection items={retentionFaqItems} contactLink id="retention-faq" /></div>
       </main>
       <SiteFooter />
     </div>
