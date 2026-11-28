@@ -6,6 +6,7 @@ type EcosystemBrand = {
   name: string;
   description: string;
   action: string;
+  href?: string;
   logo?: {
     src: string;
     alt: string;
@@ -15,7 +16,7 @@ type EcosystemBrand = {
   status?: string;
 };
 
-const brands: EcosystemBrand[] = [
+export const ecosystemBrands: EcosystemBrand[] = [
   {
     name: "Theorem Team",
     description: "The Shopify-focused ecommerce agency helping ambitious brands design, build, and optimize better digital experiences.",
@@ -31,6 +32,7 @@ const brands: EcosystemBrand[] = [
     name: "Conversion Buddy",
     description: "A dedicated ecommerce growth brand focused on helping brands improve conversion, storefront performance, and growth.",
     action: "EXPLORE CONVERSION BUDDY →",
+    href: "https://www.conversionbuddy.agency/",
     logo: {
       src: conversionBuddyLogo.url,
       alt: "Conversion Buddy",
@@ -59,7 +61,7 @@ export function EcosystemSection() {
       <h2 id="ecosystem-heading" className="ecosystem-heading">THREE PRODUCTS.<br />ONE ECOSYSTEM.</h2>
       <p className="ecosystem-copy">Theorem Team is more than an agency. We’re building products and brands that solve real problems across ecommerce, conversion, and Shopify.</p>
       <ul className="ecosystem-grid" aria-label="Theorem Team ecosystem">
-        {brands.map((brand) => (
+        {ecosystemBrands.map((brand) => (
           <li className="ecosystem-card" key={brand.name}>
             <div className="ecosystem-logo-slot">
               {brand.logo ? (
@@ -78,7 +80,18 @@ export function EcosystemSection() {
               {brand.status ? <span className="ecosystem-status">{brand.status}</span> : null}
             </div>
             <p className="ecosystem-description">{brand.description}</p>
-            <span className="ecosystem-action">{brand.action}</span>
+            {brand.href ? (
+              <a
+                className="ecosystem-action ecosystem-action-link"
+                href={brand.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {brand.action}
+              </a>
+            ) : (
+              <span className="ecosystem-action">{brand.action}</span>
+            )}
           </li>
         ))}
       </ul>
