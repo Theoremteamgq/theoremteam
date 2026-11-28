@@ -2,11 +2,11 @@ import { ArrowRight, Bot, Check, LayoutTemplate, MousePointerClick, RefreshCcw, 
 import { Link } from "@tanstack/react-router";
 import { DialogTrigger } from "@/components/ui/dialog";
 
-type Service = { title: string; icon: LucideIcon; description: string; included: [string, string, string]; page?: string };
+type Service = { title: string; icon: LucideIcon; description: string; included: [string, string, string]; page?: "/shopify-build" | "/landing-pages" };
 
 export const serviceCards: Service[] = [
   { title: "SHOPIFY BUILD", icon: ShoppingBag, description: "We design and build high-performing Shopify stores around your brand, customers, and growth goals — from UX and storefront architecture to development and performance.", included: ["Store strategy & UX", "Custom Shopify development", "Performance optimization"], page: "/shopify-build" },
-  { title: "LANDING PAGES", icon: LayoutTemplate, description: "We create focused Shopify landing pages designed around your offer, your audience, and the actions that matter most to your business.", included: ["Conversion-focused strategy", "Custom page design", "Shopify / Replo development"] },
+  { title: "LANDING PAGES", icon: LayoutTemplate, description: "We create focused Shopify landing pages designed around your offer, your audience, and the actions that matter most to your business.", included: ["Conversion-focused strategy", "Custom page design", "Shopify / Replo development"], page: "/landing-pages" },
   { title: "AI ECOM", icon: Bot, description: "We build practical AI-powered systems that automate repetitive ecommerce work, improve decision-making, and help teams operate faster.", included: ["AI workflow strategy", "Custom AI systems", "Ecommerce automation"] },
   { title: "RETENTION", icon: RefreshCcw, description: "We build retention systems that bring customers back, increase repeat purchases, and create stronger long-term customer value.", included: ["Customer journey strategy", "Retention systems", "Repeat-purchase optimization"] },
   { title: "CRO", icon: MousePointerClick, description: "We identify the friction holding your store back and turn existing traffic into more customers and revenue through focused conversion optimization.", included: ["Conversion analysis", "UX & funnel optimization", "Testing strategy"] },
@@ -33,8 +33,8 @@ export function ServicesSection() {
             <ul>
               {included.map((item) => (<li key={item}><Check aria-hidden="true" />{item}</li>))}
             </ul>
-            {page === "/shopify-build" ? (
-              <Link to="/shopify-build" className="service-cta">LEARN MORE <ArrowRight aria-hidden="true" /></Link>
+            {page ? (
+              <Link to={page} className="service-cta">LEARN MORE <ArrowRight aria-hidden="true" /></Link>
             ) : (
               <DialogTrigger asChild>
                 <button type="button" className="service-cta">LEARN MORE <ArrowRight aria-hidden="true" /></button>

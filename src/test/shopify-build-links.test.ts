@@ -15,9 +15,9 @@ describe("Shopify Build navigation links", () => {
     expect(item?.anchor).toBeUndefined();
   });
 
-  it("leaves the other service menu items pointing at the homepage services list", () => {
-    const others = services.filter((s) => s.title !== "SHOPIFY BUILD");
-    expect(others).toHaveLength(4);
+  it("leaves the remaining service menu items pointing at the homepage services list", () => {
+    const others = services.filter((s) => s.title !== "SHOPIFY BUILD" && s.title !== "LANDING PAGES");
+    expect(others).toHaveLength(3);
     for (const s of others) expect(s.page).toBeUndefined();
   });
 
@@ -26,9 +26,9 @@ describe("Shopify Build navigation links", () => {
     expect(card?.page).toBe("/shopify-build");
   });
 
-  it("leaves the other homepage service cards opening the enquiry dialog", () => {
-    const others = serviceCards.filter((s) => s.title !== "SHOPIFY BUILD");
-    expect(others).toHaveLength(4);
+  it("leaves the remaining homepage service cards opening the enquiry dialog", () => {
+    const others = serviceCards.filter((s) => s.title !== "SHOPIFY BUILD" && s.title !== "LANDING PAGES");
+    expect(others).toHaveLength(3);
     for (const s of others) expect(s.page).toBeUndefined();
   });
 });
