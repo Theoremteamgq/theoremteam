@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
+import { FinalCtaSection } from "@/components/final-cta-section";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { caseStudyFilters, filterCaseStudies, type CaseStudyFilter } from "@/components/case-studies-data";
 
@@ -77,16 +78,8 @@ function CaseStudiesPage() {
             </div>
           )}
         </section>
-        <section className="cs-final" aria-labelledby="cs-final-heading">
-          <p className="about-hero-eyebrow">YOUR STORE COULD BE NEXT</p>
-          <h2 id="cs-final-heading">LET'S BUILD SOMETHING WORTH SHOWING.</h2>
-          <p>Tell us what you're building, what's not working, or where you want to take your ecommerce experience next.</p>
-          <div className="cs-final-actions">
-            <Link className="cs-btn cs-btn-primary" to="/contact">BUILD WITH US <ArrowRight aria-hidden="true" /></Link>
-            <a className="cs-btn cs-btn-outline" href="/#services-heading">START A CRO SPRINT <ArrowRight aria-hidden="true" /></a>
-          </div>
-        </section>
       </main>
+      <FinalCtaSection />
       <SiteFooter />
     </div>
   );
