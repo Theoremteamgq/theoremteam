@@ -2,6 +2,8 @@ import { retentionStackContent } from "@/components/retention-stack-data";
 
 export function RetentionStack() {
   const { eyebrow, heading, intro, platforms } = retentionStackContent;
+  const primaryPlatforms = platforms.slice(0, 2);
+  const additionalPlatforms = platforms.slice(2);
 
   return (
     <section className="sbk ret-stack" aria-labelledby="ret-stack-heading">
@@ -16,7 +18,7 @@ export function RetentionStack() {
         </header>
 
         <ul className="sbk-grid">
-          {platforms.map((platform) => (
+          {primaryPlatforms.map((platform) => (
             <li className="sbk-card" key={platform.name}>
               <div className="sbk-top">
                 <span className="sbk-logo">
@@ -36,6 +38,21 @@ export function RetentionStack() {
               <p className="sbk-body">{platform.description}</p>
             </li>
           ))}
+          <li className="sbk-card ret-stack-more">
+            <h3 className="sr-only">Additional retention platforms</h3>
+            <ul className="ret-stack-more-grid" aria-label="Additional retention platforms">
+              {additionalPlatforms.map((platform) => (
+                <li className="ret-stack-more-logo" key={platform.name}>
+                  <img
+                    src={platform.asset.url}
+                    alt={`${platform.name} logo`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </li>
+              ))}
+            </ul>
+          </li>
         </ul>
       </div>
     </section>

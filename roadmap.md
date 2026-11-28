@@ -261,3 +261,8 @@
 - [x] Add all twenty supplied questions and answers directly after recognition using the shared accordion.
 - [x] Keep one answer open at a time and link Chat with us to Contact.
 - [x] Verify accordion interaction, Contact navigation and desktop/mobile containment.
+
+## Retention three-card platform stack
+- [x] Keep Shopify and Klaviyo as the first two cards.
+- [x] Group Omnisend and the other seven remaining platform logos in the third card.
+- [x] Verify the three-card layout, logo loading and desktop/tablet/mobile containment.
