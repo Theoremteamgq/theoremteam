@@ -8,17 +8,19 @@ export const shopifyBuildStack = [
   { name: "Replo", cat: "Shopify Page Builder", src: replo.url, mark: "wide", body: "For flexible, high-converting Shopify pages — including landing pages, product pages, custom sections, and campaign experiences." },
 ] as const;
 
-export function ShopifyBuildStack() {
+export type StackItem = { name: string; cat: string; src: string; mark: "wide" | "symbol"; body: string };
+
+export function ShopifyBuildStack({ items = shopifyBuildStack, intro = "We keep the build stack focused so every tool has a purpose — from designing the experience to building and refining the final Shopify storefront." }: { items?: readonly StackItem[]; intro?: string } = {}) {
   return (
     <section className="sbk" aria-labelledby="sbk-heading">
       <div className="sbk-inner">
         <header className="sbk-head">
           <p className="sbk-eyebrow">THE TOOLS BEHIND THE BUILD.</p>
           <h2 id="sbk-heading">A Focused Stack.<br />Built For Shopify.</h2>
-          <p>We keep the build stack focused so every tool has a purpose — from designing the experience to building and refining the final Shopify storefront.</p>
+          <p>{intro}</p>
         </header>
         <ul className="sbk-grid">
-          {shopifyBuildStack.map((t) => (
+          {items.map((t) => (
             <li className="sbk-card" key={t.name}>
               <div className="sbk-top">
                 <span className="sbk-logo"><img className={`sbk-logo-${t.mark}`} src={t.src} alt={`${t.name} logo`} loading="lazy" decoding="async" /></span>

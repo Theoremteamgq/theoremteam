@@ -7,7 +7,7 @@ import { faqItems } from "./faq-data";
 type FaqItem = { q: string; a: string };
 
 /** items/contactLink let other pages reuse the accordion; default is the homepage preview with the enquiry dialog. */
-export function FaqSection({ items = faqItems, contactLink = false, id = "faq" }: { items?: FaqItem[]; contactLink?: boolean; id?: string } = {}) {
+export function FaqSection({ items = faqItems, contactLink = false, id = "faq" }: { items?: readonly FaqItem[]; contactLink?: boolean; id?: string } = {}) {
   const [open, setOpen] = useState<number | null>(null);
   return (
     <section className="faq-section" id={id} aria-labelledby={`${id}-heading`}>

@@ -153,3 +153,8 @@
 ## Shopify Build store strip motion
 - [x] Let the strip scroll on its own with no hover pause and no swipe or drag scrolling.
 - [x] Verify continuous movement, image loading, and that dragging cannot move it.
+
+## Landing Pages service page
+- [x] Mirror the Shopify Build page structure with the supplied landing-page copy, real project imagery, existing awards and shared components.
+- [x] Add all 15 landing-page FAQs, working hero and closing actions, metadata and sitemap entry.
+- [x] Add regression tests and verify desktop, tablet and phone layouts and interactions.

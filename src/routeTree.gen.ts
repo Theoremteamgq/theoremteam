@@ -17,6 +17,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FindReviewUsRouteImport } from './routes/find-review-us'
 import { Route as FreeShopifyAuditRouteImport } from './routes/free-shopify-audit'
+import { Route as LandingPagesRouteImport } from './routes/landing-pages'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PreBuiltStoreRouteImport } from './routes/pre-built-store'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
@@ -69,6 +70,11 @@ const FindReviewUsRoute = FindReviewUsRouteImport.update({
 const FreeShopifyAuditRoute = FreeShopifyAuditRouteImport.update({
   id: '/free-shopify-audit',
   path: '/free-shopify-audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LandingPagesRoute = LandingPagesRouteImport.update({
+  id: '/landing-pages',
+  path: '/landing-pages',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PartnersRoute = PartnersRouteImport.update({
@@ -151,6 +157,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/find-review-us': typeof FindReviewUsRoute
   '/free-shopify-audit': typeof FreeShopifyAuditRoute
+  '/landing-pages': typeof LandingPagesRoute
   '/partners': typeof PartnersRoute
   '/pre-built-store': typeof PreBuiltStoreRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -174,6 +181,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/find-review-us': typeof FindReviewUsRoute
   '/free-shopify-audit': typeof FreeShopifyAuditRoute
+  '/landing-pages': typeof LandingPagesRoute
   '/partners': typeof PartnersRoute
   '/pre-built-store': typeof PreBuiltStoreRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -198,6 +206,7 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/find-review-us': typeof FindReviewUsRoute
   '/free-shopify-audit': typeof FreeShopifyAuditRoute
+  '/landing-pages': typeof LandingPagesRoute
   '/partners': typeof PartnersRoute
   '/pre-built-store': typeof PreBuiltStoreRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -223,6 +232,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/find-review-us'
     | '/free-shopify-audit'
+    | '/landing-pages'
     | '/partners'
     | '/pre-built-store'
     | '/privacy-policy'
@@ -246,6 +256,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/find-review-us'
     | '/free-shopify-audit'
+    | '/landing-pages'
     | '/partners'
     | '/pre-built-store'
     | '/privacy-policy'
@@ -269,6 +280,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/find-review-us'
     | '/free-shopify-audit'
+    | '/landing-pages'
     | '/partners'
     | '/pre-built-store'
     | '/privacy-policy'
@@ -293,6 +305,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   FindReviewUsRoute: typeof FindReviewUsRoute
   FreeShopifyAuditRoute: typeof FreeShopifyAuditRoute
+  LandingPagesRoute: typeof LandingPagesRoute
   PartnersRoute: typeof PartnersRoute
   PreBuiltStoreRoute: typeof PreBuiltStoreRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
@@ -364,6 +377,13 @@ declare module '@tanstack/react-router' {
       path: '/free-shopify-audit'
       fullPath: '/free-shopify-audit'
       preLoaderRoute: typeof FreeShopifyAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/landing-pages': {
+      id: '/landing-pages'
+      path: '/landing-pages'
+      fullPath: '/landing-pages'
+      preLoaderRoute: typeof LandingPagesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/partners': {
@@ -469,6 +489,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   FindReviewUsRoute: FindReviewUsRoute,
   FreeShopifyAuditRoute: FreeShopifyAuditRoute,
+  LandingPagesRoute: LandingPagesRoute,
   PartnersRoute: PartnersRoute,
   PreBuiltStoreRoute: PreBuiltStoreRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
