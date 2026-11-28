@@ -97,3 +97,9 @@
 - [x] Connect only the existing footer Partner link, as requested, and add the page to the sitemap.
 - [x] Verify official logos, external links, navigation and 375/390px layouts.
 - [x] Replace the custom closing panel with the shared Get Started section and verify its Contact link.
+
+## Find & Review Us page
+- [x] Build /find-review-us with six official platform cards, review actions, clickable logo strip, closing CTA and SEO metadata.
+- [x] Connect the existing footer Find & Review Us link and add the page to the sitemap.
+- [x] Verify every supplied destination, logo, review action and 375/390px layout without inventing ratings or profile URLs.
+- [x] Use the owner-confirmed Google review URL for both Google actions.
