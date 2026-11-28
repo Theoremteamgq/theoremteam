@@ -1333,3 +1333,18 @@ html:has(.legal-page) { scroll-behavior: smooth; }
   .csd-nav > a.is-next { justify-content: flex-start; text-align: left; flex-direction: row-reverse; }
   .csd-nav > a { font-size: 17px; }
 }
+.csd-challenge, .csd-approach { margin-top: clamp(64px, 8vw, 96px); text-align: center; }
+.csd-challenge h2, .csd-approach h2 { max-width: 820px; margin: 14px auto 22px; font-size: clamp(32px, 4vw, 52px); font-weight: 800; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+.csd-challenge-copy { max-width: 680px; margin: 0 auto; display: grid; gap: 12px; color: var(--muted-foreground); font-size: 16px; line-height: 1.65; }
+.csd-challenge-copy p, .csd-steps p { margin: 0; }
+.csd-steps { position: relative; max-width: 760px; margin: 8px auto 0; padding: 32px; list-style: none; border: 1px solid var(--foreground); border-radius: 18px; background: var(--card); text-align: left; display: grid; gap: 28px; }
+.csd-steps li { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; }
+.csd-steps li:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 46px; bottom: -26px; width: 1px; background: var(--foreground); opacity: .3; }
+.csd-step-num { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--foreground); border-radius: 50%; font-size: 13px; font-weight: 800; background: var(--card); }
+.csd-steps li.is-active .csd-step-num { background: var(--primary); }
+.csd-steps h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; letter-spacing: .01em; }
+.csd-steps p { color: var(--muted-foreground); font-size: 14px; line-height: 1.6; }
+.csd-result-text { max-width: 640px; margin: 24px auto 0; color: var(--muted-foreground); font-size: 16px; line-height: 1.65; }
+.csd-details { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 860px) { .csd-details { grid-template-columns: repeat(2, minmax(0, 1fr)); } .csd-details > div:nth-child(odd) { border-left: 0; } .csd-details > div:nth-child(n+3) { border-top: 1px solid var(--foreground); } .csd-details > div:nth-child(even) { border-left: 1px solid var(--foreground); } }
+@media (max-width: 520px) { .csd-steps { padding: 22px 18px; } }

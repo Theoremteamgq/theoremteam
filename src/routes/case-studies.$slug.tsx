@@ -16,15 +16,15 @@ export const Route = createFileRoute("/case-studies/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Case study not found | Theorem Team" }, { name: "robots", content: "noindex" }] };
     const c = loaderData.study;
-    const title = `${c.name}: ${c.result} | Theorem Team Case Study`;
+    const title = `${c.title} | Theorem Team`;
     const url = `${base}/case-studies/${c.slug}`;
     const image = c.image.startsWith("http") ? c.image : `${base}${c.image}`;
     return {
       meta: [
         { title },
-        { name: "description", content: `${c.description} ${c.result} for ${c.name}, ${c.location}.` },
+        { name: "description", content: c.summary },
         { property: "og:title", content: title },
-        { property: "og:description", content: c.description },
+        { property: "og:description", content: c.summary },
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
         { property: "og:image", content: image },
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/case-studies/$slug")({
 
 function CaseStudyPage() {
   const { study: c, previous, next } = Route.useLoaderData();
-  const details = [["CLIENT", c.name], ["INDUSTRY", c.category], ["SERVICE", c.serviceLabel], ["LOCATION", c.location]];
+  const details = [["CLIENT", c.name], ["INDUSTRY", c.category], ["SERVICE", c.serviceLabel], ["PLATFORM", c.platform], ["LOCATION", c.location]];
   return (
     <div className="theorem-page">
       <SiteNav />
@@ -52,7 +52,7 @@ function CaseStudyPage() {
           <div className="csd-hero-copy">
             <p className="about-hero-eyebrow">{c.category.toUpperCase()} · {c.serviceLabel.toUpperCase()}</p>
             <h1>{c.title}</h1>
-            <p className="csd-summary">{c.description}</p>
+            <p className="csd-summary">{c.summary}</p>
             <div className="csd-metrics-panel">
               {c.metrics.map((m) => (<div key={m.label}><strong>{m.value}</strong><span>{m.label}</span></div>))}
             </div>
@@ -65,12 +65,31 @@ function CaseStudyPage() {
         </section>
 
         <section className="csd-client" aria-label="Client">
-          <p>{c.name} is a {c.category.toLowerCase()} brand based in {c.location}. Theorem Team delivered {c.serviceLabel.toLowerCase()} work for the brand.</p>
+          <p>{c.summary}</p>
           <div className="csd-client-card">
             <img src={c.logo} alt={`${c.name} logo`} />
             <strong>{c.name}</strong>
             <span>Powered by Theorem Team</span>
           </div>
+        </section>
+
+        <section className="csd-challenge" aria-labelledby="csd-challenge-heading">
+          <p className="about-hero-eyebrow">THE CHALLENGE</p>
+          <h2 id="csd-challenge-heading">{c.challengeHeading}</h2>
+          <div className="csd-challenge-copy">{c.challenge.map((t) => <p key={t}>{t}</p>)}</div>
+        </section>
+
+        <section className="csd-approach" aria-labelledby="csd-approach-heading">
+          <p className="about-hero-eyebrow">THE APPROACH</p>
+          <h2 id="csd-approach-heading">{c.approachHeading}</h2>
+          <ol className="csd-steps">
+            {c.approach.map((step, i) => (
+              <li key={step.title} className={i === 0 ? "is-active" : undefined}>
+                <span className="csd-step-num">{String(i + 1).padStart(2, "0")}</span>
+                <div><h3>{step.title}</h3><p>{step.text}</p></div>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section className="csd-results" aria-labelledby="csd-results-heading">
@@ -79,6 +98,7 @@ function CaseStudyPage() {
           <div className={`csd-results-grid${c.metrics.length === 1 ? " is-single" : ""}`}>
             {c.metrics.map((m) => (<div key={m.label} className="csd-result-card"><strong>{m.value}</strong><span>{m.label}</span></div>))}
           </div>
+          <p className="csd-result-text">{c.resultText}</p>
         </section>
 
         <section className="csd-details" aria-label="Project details">
@@ -86,8 +106,8 @@ function CaseStudyPage() {
         </section>
 
         <nav className="csd-nav" aria-label="More case studies">
-          <Link to="/case-studies/$slug" params={{ slug: previous.slug }}><ArrowLeft aria-hidden="true" /><span><small>PREVIOUS CASE STUDY</small>{previous.name}</span></Link>
-          <Link to="/case-studies/$slug" params={{ slug: next.slug }} className="is-next"><span><small>NEXT CASE STUDY</small>{next.name}</span><ArrowRight aria-hidden="true" /></Link>
+          {previous ? <Link to="/case-studies/$slug" params={{ slug: previous.slug }}><ArrowLeft aria-hidden="true" /><span><small>PREVIOUS CASE STUDY</small>{previous.name}</span></Link> : <span />}
+          {next ? <Link to="/case-studies/$slug" params={{ slug: next.slug }} className="is-next"><span><small>NEXT CASE STUDY</small>{next.name}</span><ArrowRight aria-hidden="true" /></Link> : <span />}
           <Link className="csd-link csd-all" to="/case-studies">VIEW ALL CASE STUDIES <ArrowRight aria-hidden="true" /></Link>
         </nav>
       </main>
