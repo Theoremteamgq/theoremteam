@@ -17,6 +17,13 @@ describe("AI Ecom hero tool strip", () => {
     ]);
   });
 
+  it("uses the owner-supplied Shopify Sidekick and Claude Duet artwork", () => {
+    const sidekick = heroTools.find((tool) => tool.name === "Shopify Sidekick");
+    const duet = heroTools.find((tool) => tool.name === "Claude Duet");
+    expect(sidekick?.asset.url).toContain("tool-shopify-sidekick");
+    expect(duet?.asset.url).toContain("tool-claude-duet");
+  });
+
   it("gives every entry its own logo file", () => {
     const urls = heroTools.map((tool) => tool.asset.url);
     expect(new Set(urls).size).toBe(heroTools.length);

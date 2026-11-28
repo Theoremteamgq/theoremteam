@@ -12,9 +12,9 @@ import geminiMark from "@/assets/tool-gemini.svg.asset.json";
 import cometMark from "@/assets/tool-comet.svg.asset.json";
 import copilotMark from "@/assets/tool-copilot.svg.asset.json";
 import alexaMark from "@/assets/tool-alexa.svg.asset.json";
-import claudeMark from "@/assets/tool-claude.svg.asset.json";
+import claudeDuetMark from "@/assets/tool-claude-duet.png.asset.json";
 import manusMark from "@/assets/tool-manus.svg.asset.json";
-import shopifyMark from "@/assets/shopify.svg.asset.json";
+import sidekickMark from "@/assets/tool-shopify-sidekick.png.asset.json";
 
 export const aiEcomHeroLinks = {
   lovable: "https://lovable.dev/",
@@ -31,9 +31,9 @@ export const heroTools = [
   { name: "Comet", asset: cometMark },
   { name: "Copilot", asset: copilotMark },
   { name: "Alexa", asset: alexaMark },
-  { name: "Claude Duet", asset: claudeMark },
+  { name: "Claude Duet", asset: claudeDuetMark },
   { name: "Manus", asset: manusMark },
-  { name: "Shopify Sidekick", asset: shopifyMark },
+  { name: "Shopify Sidekick", asset: sidekickMark },
 ] as const;
 export function AiEcomHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
