@@ -228,3 +228,7 @@
 ## Retention platform marks
 - [x] Add the owner-named platform marks to the Retention hero as a single-ink scrolling row under a divider.
 - [x] Verify all nine marks load and the row reads correctly on desktop and phone, with reduced motion respected.
+
+## Retention hero artwork
+- [x] Replace the coded hero visual with the owner-supplied workflow artwork, background removed.
+- [x] Verify the artwork renders cleanly on desktop and phone with reduced motion respected.

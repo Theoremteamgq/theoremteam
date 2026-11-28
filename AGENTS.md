@@ -63,5 +63,5 @@ use the editor.
 
 - Render the AI Ecom build-section character from its transparent asset pointer with CSS-only looping motion and a reduced-motion stop; this preserves the artwork and keeps motion separate from service copy.
 - Keep the AI Ecom comparison in a separate semantic table component with a horizontally scrollable wrapper; this preserves row-header associations and the highlighted column on mobile.
-- Retention service page lives at /services/retention; its hero reuses the .aie-hero layout classes with a coded CSS journey visual (no generated imagery) so it stays consistent with AI Ecom.
+- Retention service page lives at /services/retention; its hero reuses the .aie-hero layout classes and shows the owner-supplied workflow artwork as a background-removed asset pointer, so the artwork stays exact and never re-drawn in code.
 - Keep the Retention hero's platform marks in their own data module and marquee component (src/components/retention-platforms-data.ts, src/components/retention-platforms.tsx) as single-ink asset pointers for the platforms the owner has named; never add a platform mark the owner has not supplied.

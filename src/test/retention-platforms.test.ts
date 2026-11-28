@@ -30,4 +30,11 @@ describe("Retention platform marks", () => {
     expect(hero).toContain("RetentionPlatforms");
     expect(hero).toContain("<RetentionPlatforms />");
   });
+
+  it("shows the supplied workflow artwork instead of the coded visual", () => {
+    expect(hero).toContain("retention-workflow-dashboard.png.asset.json");
+    expect(hero).toContain('className="ret-workflow"');
+    expect(hero).not.toContain("ret-system");
+    expect(hero).not.toContain("ret-journey");
+  });
 });

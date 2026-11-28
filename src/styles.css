@@ -2216,43 +2216,8 @@ html:has(.aie-page) { scroll-behavior: smooth; }
 .ret-hero-inner { grid-template-areas: "copy video" "tools video"; }
 .ret-visual { display: grid; align-items: center; }
 .ret-platforms .aie-tools-sequence img { max-width: 150px; }
-.ret-system { display: grid; gap: 12px; padding: 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); box-shadow: 0 24px 50px -36px color-mix(in oklab, var(--foreground) 40%, transparent); }
-.ret-card { min-width: 0; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--background); }
-.ret-label { margin: 0 0 6px; color: var(--muted-foreground); font-size: 9px; font-weight: 750; letter-spacing: 0; }
-.ret-strong { margin: 0; font-size: 14px; font-weight: 750; }
-.ret-muted { margin: 2px 0 0; color: var(--muted-foreground); font-size: 11px; }
-.ret-profile { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
-.ret-profile .ret-label { margin-bottom: 2px; }
-.ret-avatar { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--foreground); color: var(--primary); font-size: 12px; font-weight: 800; }
-.ret-pill { display: inline-flex; padding: 4px 8px; border-radius: 999px; background: var(--primary); color: var(--foreground); font-size: 9px; font-weight: 800; }
-.ret-journey { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 4px 0; padding: 12px 0; list-style: none; position: relative; }
-.ret-journey::before { content: ""; position: absolute; top: 23px; left: 10%; right: 10%; border-top: 1px dashed var(--border); }
-.ret-journey li { position: relative; display: grid; justify-items: center; gap: 8px; text-align: center; font-size: 9px; font-weight: 750; line-height: 1.25; color: var(--muted-foreground); }
-.ret-dot { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--border); border-radius: 50%; background: var(--card); }
-.ret-dot svg { width: 12px; height: 12px; }
-.ret-journey .is-done { color: var(--foreground); }
-.ret-journey .is-done .ret-dot { border-color: var(--foreground); background: var(--foreground); color: var(--primary); }
-.ret-journey .is-current { color: var(--foreground); }
-.ret-journey .is-current .ret-dot { border: 6px solid var(--primary); background: var(--foreground); animation: ret-pulse 2.4s ease-in-out infinite; }
-@keyframes ret-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--primary) 30%, transparent); } }
-.ret-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.ret-bar { height: 4px; margin-top: 12px; border-radius: 4px; background: var(--muted); overflow: hidden; }
-.ret-bar i { display: block; height: 100%; background: var(--primary); }
-.ret-product { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
-.ret-product > span { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: color-mix(in oklab, var(--primary) 30%, var(--card)); }
-.ret-dark { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
-.ret-dark .ret-label { color: color-mix(in oklab, var(--background) 65%, transparent); }
-.ret-dark .ret-pill { margin-top: 10px; }
-.ret-activity { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: 14px; }
-.ret-activity .ret-label { margin: 0; }
-.ret-spark { display: flex; align-items: flex-end; gap: 5px; height: 36px; }
-.ret-spark i { flex: 1; border-radius: 3px 3px 0 0; background: color-mix(in oklab, var(--foreground) 14%, transparent); }
-.ret-spark i:last-child { background: var(--primary); }
-@media (max-width: 900px) { .ret-hero-inner { grid-template-areas: "copy" "video" "tools"; } .ret-visual { aspect-ratio: auto; max-height: none; } }
-@media (max-width: 640px) {
-  .ret-system { padding: 12px; gap: 10px; }
-  .ret-journey li { font-size: 7.5px; }
-  .ret-activity { grid-template-columns: minmax(0, 1fr); }
-}
-@media (prefers-reduced-motion: reduce) { .ret-journey .is-current .ret-dot { animation: none; } }
+.ret-workflow { display: block; width: 100%; height: auto; max-height: min(560px, 62svh); margin: 0 auto; object-fit: contain; filter: drop-shadow(0 26px 34px color-mix(in oklab, var(--foreground) 12%, transparent)); animation: ret-float 7s ease-in-out infinite; }
+@keyframes ret-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -10px, 0); } }
+@media (max-width: 900px) { .ret-hero-inner { grid-template-areas: "copy" "video" "tools"; } .ret-visual { aspect-ratio: auto; max-height: none; } .ret-workflow { max-height: none; } }
+@media (prefers-reduced-motion: reduce) { .ret-workflow { animation: none; } }
 .ret-partner img { width: 150px; }
