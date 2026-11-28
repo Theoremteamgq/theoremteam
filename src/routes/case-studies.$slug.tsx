@@ -4,6 +4,7 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { FinalCtaSection } from "@/components/final-cta-section";
 import { getCaseStudy } from "@/components/case-studies-data";
+import shopifyLogo from "@/assets/platform-shopify.webp.asset.json";
 
 const base = "https://theoremteam.lovable.app";
 
@@ -43,7 +44,7 @@ export const Route = createFileRoute("/case-studies/$slug")({
 
 function CaseStudyPage() {
   const { study: c, previous, next } = Route.useLoaderData();
-  const details = [["CLIENT", c.name], ["INDUSTRY", c.category], ["SERVICE", c.serviceLabel], ["PLATFORM", c.platform], ["LOCATION", c.location]];
+  const details: [string, string][] = [["CLIENT", c.name], ["INDUSTRY", c.category], ["SERVICE", c.serviceLabel], ["PLATFORM", c.platform], ["LOCATION", c.location]];
   return (
     <div className="theorem-page">
       <SiteNav />
@@ -102,7 +103,7 @@ function CaseStudyPage() {
         </section>
 
         <section className="csd-details" aria-label="Project details">
-          {details.map(([k, v]) => (<div key={k}><span>{k}</span><strong>{v}</strong></div>))}
+          {details.map(([k, v]) => (<div key={k}><span>{k}</span>{k === "PLATFORM" && v.toLowerCase() === "shopify" ? <img className="csd-detail-logo" src={shopifyLogo.url} alt="Shopify" /> : <strong>{v}</strong>}</div>))}
         </section>
 
         <nav className="csd-nav" aria-label="More case studies">
