@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 const steps = [
   { n: "01", title: "Discover & Strategize", body: "We start by understanding your brand, customers, products, and growth goals before touching the design.", items: ["Business & Goal Review", "Customer & Audience Research", "Store Audit", "Competitor Analysis", "Sitemap & Store Structure"], visual: "sitemap" },
   { n: "02", title: "UX & Store Architecture", body: "We turn the strategy into a clear storefront experience that helps customers find what they need and move naturally toward purchase.", items: ["Information Architecture", "Navigation", "User Experience", "Conversion Strategy", "Mobile Experience", "Page Structure"], visual: "wireframe" },
@@ -37,6 +38,21 @@ function Visual({ kind }: { kind: (typeof steps)[number]["visual"] }) {
 }
 
 export function ShopifyBuildProcess() {
+  const listRef = useRef<HTMLOListElement>(null);
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const onScroll = () => {
+      const cards = Array.from(list.querySelectorAll<HTMLElement>(".sb-proc-step"));
+      let idx = 0;
+      cards.forEach((c, i) => { if (c.getBoundingClientRect().top <= window.innerHeight * 0.45) idx = i; });
+      setActive(idx);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
     <section className="sb-proc" aria-labelledby="sb-proc-heading">
       <div className="sb-proc-inner">
@@ -45,10 +61,12 @@ export function ShopifyBuildProcess() {
           <h2 id="sb-proc-heading">From First Idea<br />To Shopify Store That Sells.</h2>
           <p>Every Shopify build starts with understanding the business behind the store. We plan the experience, build it properly, and make sure every important detail is ready before launch.</p>
         </header>
-        <ol className="sb-proc-list">
-          {steps.map((s) => (
-            <li className="sb-proc-step" key={s.n}>
-              <span className="sb-proc-dot" aria-hidden="true">{s.n}</span>
+        <ol className="sb-proc-list" ref={listRef}>
+          <li className="sb-proc-track" aria-hidden="true">
+            <span className="sb-proc-dot" key={active}>{steps[active]?.n}</span>
+          </li>
+          {steps.map((s, i) => (
+            <li className="sb-proc-step" key={s.n} style={{ ["--i" as string]: i }}>
               <article className="sb-proc-card">
                 <div className="sb-proc-copy">
                   <span className="sb-proc-tag">STEP {s.n}</span>

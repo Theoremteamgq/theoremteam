@@ -1849,9 +1849,11 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .sb-proc-head > p:last-child { margin: 0 auto; max-width: 620px; font-size: clamp(15px, 1.2vw, 17px); line-height: 1.6; color: #4A4A48; }
 .sb-proc-list { list-style: none; margin: 0; padding: 0 0 0 64px; position: relative; display: grid; gap: 24px; }
 .sb-proc-list::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: var(--ink); }
-.sb-proc-step { position: relative; }
-.sb-proc-dot { position: absolute; left: -64px; top: 28px; width: 44px; height: 44px; border-radius: 50%; background: var(--lime); border: 2px solid var(--ink); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
-.sb-proc-card { border: 1px solid var(--ink); border-radius: 24px; background: #FFFFFF; padding: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: center; transition: transform .25s ease; }
+.sb-proc-track { position: absolute; left: 0; top: 0; bottom: 0; width: 44px; z-index: 2; }
+.sb-proc-step { position: sticky; top: calc(130px + var(--i) * 18px); }
+@keyframes sb-proc-pop { from { transform: scale(.6); } to { transform: scale(1); } }
+.sb-proc-dot { position: sticky; top: 50vh; animation: sb-proc-pop .25s ease; width: 44px; height: 44px; border-radius: 50%; background: var(--lime); border: 2px solid var(--ink); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+.sb-proc-card { border: 1px solid var(--ink); border-radius: 24px; background: #FFFFFF; box-shadow: 0 -8px 24px -18px rgb(17 16 22 / .35); padding: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: center; transition: transform .25s ease; }
 .sb-proc-card:hover { transform: translateY(-4px); }
 .sb-proc-card:hover .sb-proc-visual { opacity: 1; transform: scale(1.03); }
 .sb-proc-tag { display: inline-block; background: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: .08em; padding: 4px 10px; border-radius: 99px; }
@@ -1881,6 +1883,6 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .sb-proc-qa p { margin: 0; display: flex; align-items: center; gap: 8px; border: 1px solid #E5E5E2; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
 .sb-proc-qa p span { width: 16px; height: 16px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; font-size: 10px; font-weight: 800; }
 .sb-proc-qa em { font-style: normal; font-weight: 800; text-align: center; border: 1px solid var(--ink); border-radius: 99px; padding: 4px 0; }
-@media (prefers-reduced-motion: reduce) { .sb-proc-card, .sb-proc-visual { transition: none; } .sb-proc-card:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sb-proc-dot { animation: none; } .sb-proc-card, .sb-proc-visual { transition: none; } .sb-proc-card:hover { transform: none; } }
 @media (max-width: 860px) { .sb-proc-card { grid-template-columns: 1fr; } .sb-proc-visual { max-width: 340px; } }
-@media (max-width: 560px) { .sb-proc-list { padding-left: 46px; } .sb-proc-list::before { left: 15px; } .sb-proc-dot { left: -46px; width: 32px; height: 32px; font-size: 11px; top: 24px; } .sb-proc-card { border-radius: 18px; } }
+@media (max-width: 560px) { .sb-proc-list { padding-left: 46px; } .sb-proc-list::before { left: 15px; } .sb-proc-track { width: 32px; } .sb-proc-dot { width: 32px; height: 32px; font-size: 11px; } .sb-proc-step { top: calc(90px + var(--i) * 12px); } .sb-proc-card { border-radius: 18px; } }
