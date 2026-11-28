@@ -1499,11 +1499,6 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .audit-outcomes > div { border-top: 1px solid var(--foreground); padding-top: 20px; }
 .audit-outcomes dt { font-weight: 750; font-size: 14px; line-height: 1.5; margin-bottom: 12px; }
 .audit-outcomes dd { font-size: 14px; line-height: 1.7; margin: 0; }
-.audit-trust-section { padding: 64px 32px; }
-.audit-trust-copy > p:last-child { max-width: 760px; color: var(--muted-foreground); font-size: 16px; line-height: 1.7; }
-.audit-awards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; padding: 28px 0 0; margin: 0; list-style: none; }
-.audit-awards li { display: grid; place-items: center; height: 115px; }
-.audit-awards img { width: 100%; height: 100%; max-width: 130px; max-height: 115px; object-fit: contain; }
 .audit-final-section { padding: 60px 32px 72px; border-top: 1px solid var(--border); }
 .audit-final-section .audit-inner > p:not(.section-eyebrow) { max-width: 680px; margin: 0 0 26px; font-size: 16px; line-height: 1.7; color: var(--muted-foreground); }
 @media (max-width: 767px) {
@@ -1521,12 +1516,10 @@ html:has(.legal-page) { scroll-behavior: smooth; }
   .audit-focus-option { padding: 12px 10px; font-size: 12px; }
   .audit-fieldset legend { font-size: 12px; padding-right: 8px; gap: 10px; }
   .audit-submit { padding-left: 12px; padding-right: 12px; font-size: 12px; }
-  .audit-review-section, .audit-outcomes-section, .audit-trust-section, .audit-final-section { padding: 44px 20px; }
+  .audit-review-section, .audit-outcomes-section, .audit-final-section { padding: 44px 20px; }
   .audit-review-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .audit-review-grid li { padding: 24px; }
   .audit-outcomes { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .audit-awards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .audit-awards li, .audit-awards img { height: 90px; }
 }
 
 /* Pre-built Shopify Store: editorial product configuration with real supplied imagery. */
