@@ -115,3 +115,8 @@
 - [x] Connect BUILD WITH US buttons and sitemap to the new page.
 - [x] Verify submission storage, validation, navigation and 375/390px layouts.
 - [x] Embed the supplied scheduler: https://meetings-eu1.hubspot.com/theorem.
+
+## Awards archive
+- [x] Create /awards with all nine supplied badges, separate factual entries and approved external profiles.
+- [x] Link footer Awards to the page and add it to the sitemap.
+- [x] Verify every badge, footer navigation and desktop/375/390px layouts.

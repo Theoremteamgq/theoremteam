@@ -1410,3 +1410,34 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .consultation-closing h2 { font-size: 30px; font-weight: 800; margin: 0 0 20px; }
 @media (max-width: 1023px) { .consultation-page { padding: 125px 30px 56px; } .consultation-layout { gap: 32px; } .consultation-profile h1 { font-size: 42px; } .consultation-right h2 { font-size: 30px; } .consultation-form { padding: 22px; } }
 @media (max-width: 767px) { .consultation-page { padding: 115px 20px 48px; background-size: 60px 60px; } .consultation-layout { grid-template-columns: minmax(0, 1fr); gap: 42px; } .consultation-profile h1 { font-size: 38px; } .consultation-right h2 { font-size: 30px; } .consultation-portrait > img { aspect-ratio: 1.15; } .consultation-copy { font-size: 15px; } .consultation-form { padding: 22px 18px; } .consultation-question > label { font-size: 22px; } .consultation-progress-dots { gap: 3px; } .consultation-progress-dots i { width: 6px; height: 6px; } .consultation-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; margin-top: 36px; } .consultation-proof > div { padding: 22px; } .consultation-proof > div:nth-child(3) { border-left: 0; } .consultation-proof > div:nth-child(n+3) { border-top: 1px solid var(--border); } .consultation-proof dt { font-size: 30px; } .consultation-calendar iframe { height: 740px; } .consultation-closing { margin-top: 40px; } }
+
+/* Editorial archive of original owner-supplied award artwork. */
+.awards-page { padding: 145px 54px 80px; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 88px 88px; }
+.awards-hero { max-width: 760px; margin: 0 auto 72px; text-align: center; }
+.awards-page .section-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0; margin: 0 0 20px; }
+.awards-hero h1 { font-size: 54px; font-weight: 800; line-height: 1.1; letter-spacing: 0; margin: 0 0 24px; }
+.awards-hero > p:last-child { max-width: 640px; margin: 0 auto; font-size: 16px; line-height: 1.65; color: var(--muted-foreground); }
+.awards-archive { max-width: 1120px; margin: 0 auto; }
+.awards-archive-intro { border-top: 1px solid var(--border); padding: 32px 0; }
+.awards-archive-intro .section-eyebrow { margin-bottom: 14px; }
+.awards-archive-intro h2 { font-size: 30px; line-height: 1.2; font-weight: 800; margin: 0 0 12px; }
+.awards-archive-intro > p:last-child { color: var(--muted-foreground); font-size: 15px; line-height: 1.6; margin: 0; }
+.awards-list { display: grid; gap: 18px; }
+.award-entry { display: grid; grid-template-columns: 185px minmax(0, 1fr); gap: 38px; align-items: center; border: 1px solid var(--foreground); border-radius: 16px; padding: 30px 36px; background: var(--background); transition: transform 180ms ease; }
+.award-entry:hover { transform: translateY(-2px); }
+.award-entry-art { width: 185px; height: 190px; display: grid; place-items: center; }
+.award-entry-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.award-entry-info { min-width: 0; }
+.award-entry-meta { margin: 0 0 12px; font-size: 11px; font-weight: 700; color: var(--muted-foreground); }
+.award-entry-info h3 { font-size: 28px; font-weight: 800; line-height: 1.2; letter-spacing: 0; margin: 0 0 14px; }
+.award-entry-description { color: var(--muted-foreground); font-size: 15px; line-height: 1.65; margin: 0; max-width: 680px; }
+.award-entry-link { padding: 0; margin-top: 20px; color: var(--foreground); font-size: 11px; font-weight: 700; gap: 16px; }
+.award-entry-link svg { transition: transform 180ms ease; }
+.award-entry-link:hover svg { transform: translateX(4px); }
+.awards-closing { max-width: 1120px; margin: 64px auto 0; padding: 42px 0 0; border-top: 1px solid var(--foreground); }
+.awards-closing h2 { font-size: 40px; font-weight: 800; line-height: 1.15; margin: 0 0 22px; }
+.awards-closing > p:not(.section-eyebrow) { max-width: 740px; color: var(--muted-foreground); font-size: 16px; line-height: 1.7; }
+.awards-actions { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 28px; }
+@media (max-width: 1023px) { .awards-page { padding: 125px 30px 64px; } .award-entry { gap: 24px; padding: 26px; grid-template-columns: 145px minmax(0, 1fr); } .award-entry-art { width: 145px; height: 155px; } }
+@media (max-width: 767px) { .awards-page { padding: 115px 20px 48px; background-size: 60px 60px; } .awards-hero { text-align: left; margin-bottom: 40px; } .awards-hero h1 { font-size: 36px; } .awards-hero > p:last-child { font-size: 15px; } .awards-archive-intro h2 { font-size: 25px; } .award-entry { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 24px 20px; } .award-entry-art { width: 155px; height: 165px; } .award-entry-info h3 { font-size: 25px; overflow-wrap: anywhere; } .award-entry-description { font-size: 14px; } .awards-closing h2 { font-size: 30px; } .awards-actions { flex-direction: column; align-items: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .award-entry, .award-entry-link svg { transition: none; transform: none; } .award-entry:hover, .award-entry-link:hover svg { transform: none; } }
