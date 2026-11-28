@@ -1,5 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Check, ShoppingBag, Sparkles, Zap } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import characterVideo from "@/assets/hatch-lime.mp4.asset.json";
+import characterPoster from "@/assets/hatch-lime-poster.png.asset.json";
 import lovableLogo from "@/assets/platform-lovable.svg.asset.json";
 
 export const aiEcomHeroLinks = {
@@ -9,10 +13,26 @@ export const aiEcomHeroLinks = {
 export const aiEcomExploreDestination: string | null = null;
 
 const capabilities = ["AGENTIC COMMERCE", "CHATGPT ADS", "CUSTOM AI WORKFLOWS", "AI PAGE DESIGN"];
-const agentActivity = ["Product discovered", "Customer intent detected", "Recommendation generated", "Checkout action prepared"];
-const workflowSteps = ["Customer data", "AI analysis", "Product recommendation", "Email / Store / Ad action"];
-
 export function AiEcomHero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePlayback = () => {
+      const video = videoRef.current;
+      if (!video) return;
+      if (motion.matches) {
+        video.pause();
+        video.currentTime = 0;
+      } else {
+        void video.play().catch(() => {});
+      }
+    };
+    updatePlayback();
+    motion.addEventListener("change", updatePlayback);
+    return () => motion.removeEventListener("change", updatePlayback);
+  }, []);
+
   return (
     <section className="aie-hero" aria-labelledby="aie-heading">
       <div className="aie-hero-inner">
@@ -36,65 +56,30 @@ export function AiEcomHero() {
           </ul>
 
           <div className="aie-actions">
-            <Link to={aiEcomHeroLinks.primary} className="aie-button aie-button-primary">BUILD WITH US <ArrowRight aria-hidden="true" /></Link>
+            <Button asChild variant="project" className="aie-button aie-button-primary"><Link to={aiEcomHeroLinks.primary}>BUILD WITH US <ArrowRight aria-hidden="true" /></Link></Button>
             {aiEcomExploreDestination ? (
-              <a href={aiEcomExploreDestination} className="aie-button aie-button-secondary">EXPLORE AI ECOM <ArrowRight aria-hidden="true" /></a>
+              <Button asChild variant="ghost" className="aie-button aie-button-secondary"><a href={aiEcomExploreDestination}>EXPLORE AI ECOM <ArrowRight aria-hidden="true" /></a></Button>
             ) : (
-              <button type="button" className="aie-button aie-button-secondary" disabled>EXPLORE AI ECOM <ArrowRight aria-hidden="true" /></button>
+              <Button type="button" variant="ghost" className="aie-button aie-button-secondary" disabled>EXPLORE AI ECOM <ArrowRight aria-hidden="true" /></Button>
             )}
           </div>
         </div>
 
-        <div className="aie-visual" id="ai-ecom-visual" role="img" aria-label="An AI commerce system connecting product discovery, advertising, workflows, and storefront page design">
-          <div className="aie-system-bar" aria-hidden="true">
-            <span><i />THEOREM / AI COMMERCE SYSTEM</span>
-            <span>LIVE SYSTEM<i /></span>
-          </div>
-          <div className="aie-canvas" aria-hidden="true">
-            <section className="aie-panel aie-agent">
-              <header className="aie-panel-head">
-                <span className="aie-panel-symbol"><Sparkles /></span>
-                <div><strong>AI COMMERCE AGENT</strong><small>STORE COPILOT</small></div>
-                <span className="aie-status">ACTIVE</span>
-              </header>
-              <div className="aie-product">
-                <span className="aie-product-art"><ShoppingBag /></span>
-                <div><small>PRODUCT DISCOVERED</small><strong>Featured product</strong></div>
-                <span>01</span>
-              </div>
-              <ul className="aie-activity">
-                {agentActivity.map((item, index) => (
-                  <li key={item}><span><Check /></span>{item}<small>{index === agentActivity.length - 1 ? "READY" : "DONE"}</small></li>
-                ))}
-              </ul>
-            </section>
-
-            <section className="aie-panel aie-ads">
-              <header className="aie-panel-head"><div><strong>CHATGPT ADS</strong><small>CREATIVE GENERATOR</small></div><ArrowUpRight /></header>
-              <div className="aie-ad-fields"><span>Campaign</span><span>Product</span><span>Audience</span><span>Creative</span></div>
-              <div className="aie-ad-cards">
-                {[1, 2, 3].map((concept) => <div key={concept}><i /><span>CONCEPT 0{concept}</span></div>)}
-              </div>
-              <footer className="aie-generated">GENERATED <ArrowRight /></footer>
-            </section>
-
-            <section className="aie-panel aie-workflow">
-              <header className="aie-panel-head"><div><strong>CUSTOM AI WORKFLOW</strong><small>CONNECTED ACTIONS</small></div><Zap /></header>
-              <div className="aie-flow"><span>STORE</span><ArrowRight /><span>AI</span><ArrowRight /><span>DECISION</span><ArrowRight /><span>ACTION</span></div>
-              <ol className="aie-workflow-steps">
-                {workflowSteps.map((step) => <li key={step}>{step}</li>)}
-              </ol>
-            </section>
-
-            <section className="aie-panel aie-page-design">
-              <header className="aie-panel-head"><div><strong>AI PAGE DESIGN</strong><small>STOREFRONT ASSEMBLY</small></div><span className="aie-status">BUILDING</span></header>
-              <div className="aie-page-preview">
-                <div className="aie-browser"><i /><i /><i /><span /></div>
-                <div className="aie-page-hero"><small>HERO</small><b /><b /></div>
-                <div className="aie-page-sections"><span>Product</span><span>Reviews</span><span>CTA</span></div>
-              </div>
-            </section>
-          </div>
+        <div className="aie-visual" id="ai-ecom-visual">
+          <video
+            ref={videoRef}
+            className="aie-character-video"
+            src={characterVideo.url}
+            poster={characterPoster.url}
+            width={320}
+            height={320}
+            muted
+            loop
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            aria-label="Lime AI ecommerce character working on a laptop"
+          />
         </div>
       </div>
     </section>

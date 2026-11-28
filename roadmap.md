@@ -163,3 +163,7 @@
 - [x] Build only the supplied hero with the approved Lovable artwork, exact messaging, working CTAs and four-panel AI commerce visual.
 - [x] Verify the route, destinations, animation, reduced-motion behavior and desktop/tablet/mobile containment.
 - [x] Keep EXPLORE AI ECOM inactive until later sections exist, as the owner chose.
+
+## AI Ecom hero video update
+- [x] Replace the panel illustration with the supplied animation recolored lime, retaining hero copy and actions.
+- [x] Verify video playback, proportions and desktop/mobile layouts.
