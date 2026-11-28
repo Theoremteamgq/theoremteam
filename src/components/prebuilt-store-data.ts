@@ -159,11 +159,6 @@ export const prebuiltSections = {
     title: "Why Spend Weeks Building What You Can Start With?",
     description: "Starting a Shopify store from a blank canvas can take time, money, and countless design decisions. A pre-built store gives you a proven starting point — so you can focus more of your energy on your products, customers, and growth.",
   },
-  showcase: {
-    eyebrow: "INSIDE THE STORE",
-    title: "Designed To Look Like A Real Brand.",
-    description: "Real supplied storefront imagery, presented without invented analytics or unsupported performance claims.",
-  },
   faq: {
     eyebrow: "COMMON QUESTIONS",
     title: "Everything You Need To Know Before You Buy.",

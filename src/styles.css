@@ -1510,7 +1510,7 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .prebuilt-security-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid var(--border); list-style: none; }
 .prebuilt-security-row li { display: flex; align-items: flex-start; gap: 6px; color: var(--muted-foreground); font-size: 9px; line-height: 1.45; }
 .prebuilt-security-row svg { width: 13px; height: 13px; flex-shrink: 0; color: var(--foreground); }
-.prebuilt-included, .prebuilt-showcase { max-width: 1280px; margin: 0 auto; padding: clamp(72px, 8vw, 108px) 24px; }
+.prebuilt-included { max-width: 1280px; margin: 0 auto; padding: clamp(72px, 8vw, 108px) 24px; }
 .prebuilt-section-heading { max-width: 850px; margin-bottom: clamp(34px, 4vw, 50px); }
 .prebuilt-section-heading h2, .prebuilt-why-copy h2, .prebuilt-faq-intro h2, .prebuilt-final-panel h2 { margin: 0; font-size: clamp(38px, 4.8vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
 .prebuilt-section-heading > p:last-child:not(.prebuilt-eyebrow) { max-width: 650px; margin: 20px 0 0; color: var(--muted-foreground); font-size: 15px; line-height: 1.65; }
@@ -1538,13 +1538,6 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .prebuilt-reason-grid li > span { color: var(--primary); font-size: 11px; font-weight: 800; }
 .prebuilt-reason-grid h3 { margin: 20px 0 10px; font-size: 13px; font-weight: 800; letter-spacing: .06em; }
 .prebuilt-reason-grid p { margin: 0; color: color-mix(in oklab, var(--background) 65%, transparent); font-size: 13px; line-height: 1.65; }
-.prebuilt-showcase { padding-top: 0; }
-.prebuilt-showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.prebuilt-showcase-item { display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden; border: 1px solid color-mix(in oklab, var(--foreground) 55%, transparent); border-radius: 20px; background: var(--card); }
-.prebuilt-showcase-dual-mobile { grid-column: 1 / -1; }
-.prebuilt-showcase-item img { display: block; width: 100%; height: 420px; padding: 24px; object-fit: contain; }
-.prebuilt-showcase-dual-mobile img { height: min(66vw, 680px); }
-.prebuilt-showcase-item figcaption { padding: 15px 20px; border-top: 1px solid var(--border); color: var(--muted-foreground); font-size: 11px; font-weight: 650; }
 .prebuilt-faq { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(40px, 6vw, 80px); align-items: start; padding: clamp(60px, 7vw, 92px) 24px; border-top: 1px solid var(--border); }
 .prebuilt-faq-intro { position: sticky; top: 120px; }
 .prebuilt-faq-intro h2 { font-size: clamp(36px, 4vw, 54px); }
@@ -1619,7 +1612,7 @@ html:has(.legal-page) { scroll-behavior: smooth; }
   .prebuilt-selection-summary strong { grid-column: 2; grid-row: 1 / 3; }
   .prebuilt-security-row { grid-template-columns: minmax(0, 1fr); }
   .prebuilt-security-row li { align-items: center; font-size: 10px; }
-  .prebuilt-included, .prebuilt-showcase { padding: 64px 20px; }
+  .prebuilt-included { padding: 64px 20px; }
   .prebuilt-section-heading h2, .prebuilt-why-copy h2, .prebuilt-faq-intro h2, .prebuilt-final-panel h2 { font-size: clamp(34px, 10vw, 44px); }
   .prebuilt-included-grid { grid-template-columns: minmax(0, 1fr); }
   .prebuilt-included-grid > li { min-height: 0; }
@@ -1634,10 +1627,6 @@ html:has(.legal-page) { scroll-behavior: smooth; }
   .prebuilt-why { padding: 64px 20px; }
   .prebuilt-why-panel { padding: 28px 22px; border-radius: 20px; }
   .prebuilt-reason-grid { margin-top: 30px; }
-  .prebuilt-showcase { padding-top: 0; }
-  .prebuilt-showcase-grid { grid-template-columns: minmax(0, 1fr); }
-  .prebuilt-showcase-dual-mobile { grid-column: auto; }
-  .prebuilt-showcase-item img, .prebuilt-showcase-dual-mobile img { height: 340px; padding: 14px; }
   .prebuilt-faq { gap: 34px; padding: 56px 20px; }
   .prebuilt-faq-question { padding: 16px; font-size: 14px; }
   .prebuilt-faq-question > span { grid-template-columns: 24px minmax(0, 1fr); gap: 6px; }

@@ -198,22 +198,6 @@ export function PrebuiltStoreExperience() {
         </div>
       </section>
 
-      <section className="prebuilt-showcase" aria-labelledby="prebuilt-showcase-heading">
-        <div className="prebuilt-section-heading">
-          <p className="prebuilt-eyebrow">{prebuiltSections.showcase.eyebrow}</p>
-          <h2 id="prebuilt-showcase-heading">{prebuiltSections.showcase.title}</h2>
-          <p>{prebuiltSections.showcase.description}</p>
-        </div>
-        <div className="prebuilt-showcase-grid">
-          {prebuiltStoreImages.map((image) => (
-            <figure key={image.id} className={`prebuilt-showcase-item prebuilt-showcase-${image.id}`}>
-              <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
-              <figcaption>{image.label}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
       <section className="prebuilt-faq" aria-labelledby="prebuilt-faq-heading">
         <div className="prebuilt-faq-intro">
           <p className="prebuilt-eyebrow">{prebuiltSections.faq.eyebrow}</p>
