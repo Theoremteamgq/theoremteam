@@ -8,23 +8,23 @@ const route = readFileSync(resolve(process.cwd(), "src/routes/ai-ecom.tsx"), "ut
 describe("AI Ecom Common Questions section", () => {
   it("shows the six supplied questions in the supplied order", () => {
     expect(aiEcomFaqItems.map((item) => item.q)).toEqual([
-      "What makes a Shopify landing page different from a normal Shopify page?",
-      "Do you build landing pages for paid advertising?",
-      "Can you build product landing pages?",
-      "Can you build landing pages in Replo?",
-      "Can you work with our existing Shopify store?",
-      "How do you make sure the landing page converts?",
+      "What can you build with AI for my ecommerce business?",
+      "What is Agentic Commerce and how can it help my store?",
+      "Can you build custom AI workflows for my ecommerce team?",
+      "Can you build AI-powered pages and storefronts with Lovable?",
+      "Can you help us use ChatGPT for ecommerce advertising?",
+      "Can you connect AI to our existing ecommerce tools and workflows?",
     ]);
   });
 
-  it("keeps every answer from the approved landing-page wording", () => {
+  it("keeps every answer in the owner-supplied wording", () => {
     expect(aiEcomFaqItems.map((item) => item.a)).toEqual([
-      "A landing page is built around one audience, offer, and desired action. Unlike a general store page, it removes unnecessary distractions and focuses the message, proof, and CTA on a specific conversion goal.",
-      "Yes. We can shape the page around the campaign message, audience intent, and offer so the experience feels consistent with the ad that brought the visitor there.",
-      "Yes. Product landing pages can focus on benefits, product storytelling, social proof, objections, trust, and a clear path toward purchase.",
-      "Yes, when it fits the project. We use Replo for flexible Shopify landing pages, custom sections, responsive layouts, and faster campaign iteration.",
-      "Yes. We can build within your existing Shopify setup and keep the landing page aligned with your products, brand, storefront, and customer journey.",
-      "Measure the action the page was built to earn, such as purchases, leads, sign-ups, or applications. Analytics can then be used to review conversion behavior and identify opportunities for iteration.",
+      "We build practical AI systems around real ecommerce needs — including agentic commerce experiences, AI-powered advertising, custom workflows, and AI-built storefront experiences.",
+      "Agentic commerce uses AI to help customers discover products, compare options, get recommendations, and move closer to purchase. We build these experiences around your products, customers, and ecommerce goals.",
+      "Yes. We can automate repetitive tasks such as product research, content workflows, reporting, customer operations, and other processes using AI and the tools your team already uses.",
+      "Yes. We use modern AI development tools such as Lovable to design and build custom ecommerce experiences, internal tools, landing pages, and storefront interfaces faster.",
+      "Yes. We can build AI-powered advertising workflows around product research, creative concepts, ad copy, campaign workflows, and testing — helping your team move faster without replacing your existing advertising strategy.",
+      "Yes. We can connect AI systems to the tools and workflows your business already uses, creating a more connected system instead of forcing your team to work from another disconnected platform.",
     ]);
   });
 

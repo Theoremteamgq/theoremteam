@@ -201,3 +201,10 @@
 ## AI Ecom Common Questions
 - [x] Add the six supplied questions after recognition, reusing the approved landing-page answers and the Contact destination.
 - [x] Verify question order, answer wording, accordion behavior, and desktop/phone containment.
+
+## AI Ecom Common Questions — owner answers supplied
+- [x] Replace the reused landing-page answers with the owner-supplied AI Ecom questions and answers, verbatim.
+- [x] Re-verify question order, answer wording, Contact destination and desktop/phone containment.
+
+## AI Ecom FAQ — Chat with us destination
+- [ ] Replace the current Contact destination once the owner supplies what "Chat with us." should open.
