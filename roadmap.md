@@ -145,3 +145,7 @@
 - [x] Add the dedicated audit page, diagnostic sections and validated private request form.
 - [x] Link homepage FREE AUDIT and include the public page in the sitemap without changing nav/footer.
 - [x] Verify submission, private storage, success state and desktop/mobile layouts.
+
+## Shopify Build page
+- [x] Add the client brand logo wall below the hero using the nine owner-supplied client marks.
+- [x] Verify desktop/phone layout, logo list, no overflow and page errors.
