@@ -25,6 +25,5 @@ function BuildWithUsPage() {
       <section className="consultation-right" aria-label="Project qualification and call booking"><ConsultationForm /></section>
     </div>
     <dl className="consultation-proof" aria-label="Theorem Team verified figures"><div><dt>{credibilityFigures.rating}★</dt><dd>Verified Rating</dd></div>{aboutStats.slice(1).map(stat => <div key={stat.label}><dt>{stat.value}</dt><dd>{stat.label}</dd></div>)}</dl>
-    <section className="consultation-closing"><p className="section-eyebrow">READY TO BUILD SOMETHING BETTER?</p><h2>Let's talk about what's next.</h2><a href="mailto:remilekun@theoremteam.net">remilekun@theoremteam.net <ArrowRight size={16} aria-hidden="true" /></a></section>
   </main><SiteFooter /></div>;
 }
