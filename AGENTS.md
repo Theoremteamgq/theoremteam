@@ -63,3 +63,4 @@ use the editor.
 
 - Render the AI Ecom build-section character from its transparent asset pointer with CSS-only looping motion and a reduced-motion stop; this preserves the artwork and keeps motion separate from service copy.
 - Keep the AI Ecom comparison in a separate semantic table component with a horizontally scrollable wrapper; this preserves row-header associations and the highlighted column on mobile.
+- Retention service page lives at /services/retention; its hero reuses the .aie-hero layout classes with a coded CSS journey visual (no generated imagery) so it stays consistent with AI Ecom.
