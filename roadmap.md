@@ -253,5 +253,6 @@
 - [x] Reuse the editorial table with light DIY/agency columns and the dark Theorem Team column with lime checks.
 - [x] Verify desktop readability, tablet/mobile horizontal scrolling and page containment.
 
-## Retention next section
-- [ ] Build the next section from the newly uploaded reference after the comparison, then verify desktop and mobile rendering.
+## Retention recognition gallery
+- [x] Reuse the existing recognition section and owner-supplied award artwork directly after the comparison.
+- [x] Verify award loading, gallery motion, reduced motion and desktop/mobile containment.
