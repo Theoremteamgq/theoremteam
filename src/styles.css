@@ -1940,3 +1940,25 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .sbs-seq img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 @keyframes sbs-scroll { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .sbs { overflow-x: auto; } .sbs-track { animation: none; } .sbs-seq[aria-hidden] { display: none; } }
+
+/* Shopify Build: tech stack */
+.sbk { --ink: #111016; --lime: #8DC63F; background-color: #F7F7F5; background-image: linear-gradient(rgb(17 16 22 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(17 16 22 / 0.045) 1px, transparent 1px); background-size: 52px 52px; color: var(--ink); padding: clamp(70px, 8vw, 120px) 24px; }
+.sbk-inner { max-width: 1180px; margin: 0 auto; }
+.sbk-head { text-align: center; max-width: 900px; margin: 0 auto clamp(40px, 5vw, 64px); }
+.sbk-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; margin: 0 0 18px; color: #4A4A48; }
+.sbk-head h2 { font-weight: 800; font-size: clamp(32px, 4.6vw, 62px); line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; margin: 0 0 20px; }
+.sbk-head > p:last-child { margin: 0 auto; max-width: 620px; font-size: clamp(15px, 1.2vw, 17px); line-height: 1.6; color: #4A4A48; }
+.sbk-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.sbk-card { border: 1px solid var(--ink); border-radius: 20px; background: #FFFFFF; padding: 22px; display: grid; gap: 20px; align-content: start; transition: transform .2s ease; }
+.sbk-card:hover { transform: translateY(-3px); }
+.sbk-top { display: flex; align-items: center; gap: 18px; padding-bottom: 20px; border-bottom: 1px solid #E5E5E2; }
+.sbk-logo { flex: none; width: 104px; height: 88px; border-radius: 14px; background: #F7F7F5; border: 1px solid #E5E5E2; display: grid; place-items: center; padding: 14px; }
+.sbk-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.sbk-logo-symbol { height: 46px; }
+.sbk-logo-wide { width: 76px; height: auto; }
+.sbk-top h3 { margin: 0; font-weight: 800; font-size: 24px; letter-spacing: -0.01em; }
+.sbk-cat { margin: 4px 0 0; display: inline-block; font-size: 12px; font-weight: 700; background: var(--lime); border-radius: 99px; padding: 3px 10px; }
+.sbk-body { margin: 0; font-size: 15px; line-height: 1.6; color: #4A4A48; }
+@media (prefers-reduced-motion: reduce) { .sbk-card { transition: none; } .sbk-card:hover { transform: none; } }
+@media (max-width: 1000px) { .sbk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .sbk-grid { grid-template-columns: 1fr; gap: 16px; } }
