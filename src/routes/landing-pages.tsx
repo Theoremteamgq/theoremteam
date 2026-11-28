@@ -11,7 +11,7 @@ import { RecognitionSection } from "@/components/recognition-section";
 import { FaqSection } from "@/components/faq-section";
 import { FinalCtaSection } from "@/components/final-cta-section";
 import { SiteFooter } from "@/components/site-footer";
-import { landingComparison, landingFaqItems, landingFinalCta, landingOffers, landingPainPoints, landingProcess, landingStack } from "@/components/landing-pages-data";
+import { landingComparison, landingFaqItems, landingOffers, landingPainPoints, landingProcess, landingStack } from "@/components/landing-pages-data";
 
 export const Route = createFileRoute("/landing-pages")({
   head: () => ({
@@ -41,7 +41,7 @@ function LandingPagesPage() {
         <ShopifyBuildCompare content={landingComparison} />
         <RecognitionSection />
         <FaqSection items={landingFaqItems} contactLink id="landing-pages-faq" />
-        <FinalCtaSection content={landingFinalCta} />
+        <FinalCtaSection />
       </main>
       <SiteFooter />
     </div>
