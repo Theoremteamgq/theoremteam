@@ -31,20 +31,24 @@ export function AiEcomHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePlayback = () => {
-      const video = videoRef.current;
-      if (!video) return;
-      if (motion.matches) {
-        video.pause();
-        video.currentTime = 0;
-      } else {
-        void video.play().catch(() => {});
-      }
+    const video = videoRef.current;
+    if (!video) return;
+    const startPlayback = () => {
+      video.muted = true;
+      void video.play().catch(() => {});
     };
-    updatePlayback();
-    motion.addEventListener("change", updatePlayback);
-    return () => motion.removeEventListener("change", updatePlayback);
+    const resumeVisiblePlayback = () => {
+      if (document.visibilityState === "visible") startPlayback();
+    };
+    startPlayback();
+    video.addEventListener("canplay", startPlayback);
+    document.addEventListener("visibilitychange", resumeVisiblePlayback);
+    document.addEventListener("pointerdown", startPlayback, { once: true });
+    return () => {
+      video.removeEventListener("canplay", startPlayback);
+      document.removeEventListener("visibilitychange", resumeVisiblePlayback);
+      document.removeEventListener("pointerdown", startPlayback);
+    };
   }, []);
 
   return (
@@ -85,6 +89,7 @@ export function AiEcomHero() {
             poster={characterPoster.url}
             width={320}
             height={320}
+            autoPlay
             muted
             loop
             playsInline

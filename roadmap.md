@@ -171,3 +171,7 @@
 ## AI Ecom hero composition
 - [x] Contain and lower the video, with a compact horizontal tool-logo strip below the buttons.
 - [x] Verify desktop/mobile bounds, playback, continuous logo movement and existing actions.
+
+## AI Ecom full-character playback
+- [x] Extend desktop video to the marked logo-row baseline and show the entire source frame.
+- [x] Verify automatic looping playback, including reduced-motion settings, and mobile containment.
