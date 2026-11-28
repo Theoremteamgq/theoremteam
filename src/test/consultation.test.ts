@@ -1,8 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { consultationSchema, emptyConsultation, questions, services, revenues, trafficRanges, budgets, timelines } from "@/lib/consultation";
+import { consultationSchema, consultationSteps, emptyConsultation, questions, services, revenues, trafficRanges, budgets, timelines } from "@/lib/consultation";
 
 const valid = { name: "Test Visitor", email: "test@example.com", company: "Test Brand", website: "https://example.com", service: "CRO", challenge: "Improve checkout conversion", revenue: "$5K–$25K", traffic: "5K–25K", budget: "$2.5K–$5K", timeline: "This month", notes: "" };
 describe("consultation qualification", () => {
+  it("groups all questions into exactly two steps without losing answers", () => {
+    expect(consultationSteps).toHaveLength(2);
+    expect(consultationSteps.flat().map(q => q.key)).toEqual(questions.map(q => q.key));
+    expect(consultationSteps[0].map(q => q.key)).toEqual(["name", "email", "company", "website"]);
+  });
   it("requires all ten qualification answers before booking", () => {
     expect(questions).toHaveLength(11);
     expect(consultationSchema.safeParse(emptyConsultation).success).toBe(false);

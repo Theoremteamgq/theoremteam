@@ -35,4 +35,5 @@ export const questions: Question[] = [
   { key: "notes", label: "Anything else we should know?", kind: "textarea", optional: true },
 ];
 export const emptyConsultation: ConsultationDraft = { name: "", email: "", company: "", website: "", service: "", challenge: "", revenue: "", traffic: "", budget: "", timeline: "", notes: "" };
+export const consultationSteps = [questions.slice(0, 4), questions.slice(4)] as const;
 export const meetingUrl = "https://meetings-eu1.hubspot.com/theorem";

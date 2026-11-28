@@ -1378,11 +1378,12 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .consultation-progress-dots { display: flex; gap: 4px; }
 .consultation-progress-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--border); }
 .consultation-progress-dots i.is-filled { background: var(--primary); }
-.consultation-question { padding: 28px 0 16px; min-height: 190px; }
-.consultation-question > label { display: block; font-size: 24px; line-height: 1.3; font-weight: 700; margin-bottom: 24px; }
-.consultation-question > input, .consultation-question textarea { display: block; width: 100%; border: 1px solid var(--foreground); border-radius: 8px; padding: 14px 16px; font: inherit; font-size: 16px; color: var(--foreground); background: var(--background); }
-.consultation-question textarea { resize: vertical; min-height: 130px; }
-.consultation-question > input:focus-visible, .consultation-question textarea:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.consultation-fields { display: grid; gap: 22px; padding: 26px 0 16px; }
+.consultation-question { min-width: 0; }
+.consultation-question > label { display: block; font-size: 16px; line-height: 1.4; font-weight: 700; margin-bottom: 10px; }
+.consultation-question > input, .consultation-question textarea, .consultation-question select { display: block; width: 100%; border: 1px solid var(--foreground); border-radius: 8px; padding: 12px 14px; font: inherit; font-size: 16px; color: var(--foreground); background: var(--background); }
+.consultation-question textarea { resize: vertical; min-height: 100px; }
+.consultation-question > input:focus-visible, .consultation-question textarea:focus-visible, .consultation-question select:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .consultation-options { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
 .consultation-options label { display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-size: 14px; cursor: pointer; }
 .consultation-options label.is-selected { background: var(--soft-lime); border-color: var(--foreground); }
@@ -1391,7 +1392,7 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .consultation-actions .button-project { box-shadow: none; gap: 20px; }
 .consultation-small { font-size: 12px; line-height: 1.65; color: var(--muted-foreground); margin: 18px 0 0; }
 .consultation-small a { font-size: inherit; }
-.consultation-question .consultation-small { margin: -15px 0 20px; }
+.consultation-question .consultation-small { margin: 0 0 10px; }
 .consultation-error { color: var(--destructive); font-size: 14px; line-height: 1.5; }
 .consultation-review { margin: 16px 0; }
 .consultation-review > div { display: grid; grid-template-columns: minmax(0, 1fr) 32px; gap: 5px 10px; padding: 14px 0; border-bottom: 1px solid var(--border); }
