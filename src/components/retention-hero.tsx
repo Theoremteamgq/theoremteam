@@ -6,6 +6,9 @@ import klaviyoBadge from "@/assets/klaviyo-partner-badge.png.asset.json";
 import retentionWorkflow from "@/assets/retention-workflow-dashboard.png.asset.json";
 
 export const retentionHeroLinks = { primary: "/build-with-us", secondary: "/contact" } as const;
+export const retentionExploreDestination = "#ret-what-we-build";
+export const retentionHeroPrimaryLabel = "BUILD RETENTION";
+export const retentionHeroExploreLabel = "EXPLORE WHAT WE BUILD";
 const capabilities = ["CUSTOMER JOURNEYS", "EMAIL MARKETING", "AUTOMATION", "REPEAT PURCHASES"];
 
 export function RetentionHero() {
@@ -26,7 +29,8 @@ export function RetentionHero() {
             {capabilities.map((c) => <li key={c}>{c}</li>)}
           </ul>
           <div className="aie-actions">
-            <Button asChild variant="project" className="aie-button aie-button-primary"><Link to={retentionHeroLinks.primary}>BUILD WITH US <ArrowRight aria-hidden="true" /></Link></Button>
+            <Button asChild variant="project" className="aie-button aie-button-primary"><Link to={retentionHeroLinks.primary}>{retentionHeroPrimaryLabel} <ArrowRight aria-hidden="true" /></Link></Button>
+            <Button asChild variant="ghost" className="aie-button aie-button-secondary"><a href={retentionExploreDestination}>{retentionHeroExploreLabel} <ArrowRight aria-hidden="true" /></a></Button>
           </div>
         </div>
 

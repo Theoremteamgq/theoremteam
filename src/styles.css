@@ -2273,7 +2273,7 @@ html:has(.aie-page) { scroll-behavior: smooth; }
 }
 
 /* Retention: What We Build */
-.ret-build { background-color: var(--background); background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 52px 52px; border-top: 1px solid var(--border); color: var(--cta-ink); padding: clamp(72px, 8vw, 116px) clamp(20px, 3.3vw, 52px) clamp(78px, 8vw, 120px); }
+.ret-build { background-color: var(--background); background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 52px 52px; border-top: 1px solid var(--border); color: var(--cta-ink); padding: clamp(72px, 8vw, 116px) clamp(20px, 3.3vw, 52px) clamp(78px, 8vw, 120px); scroll-margin-top: 96px; }
 .ret-build-inner { width: 100%; max-width: 1240px; margin: 0 auto; }
 .ret-build-head { max-width: 900px; margin: 0 auto clamp(42px, 5vw, 64px); text-align: center; }
 .ret-build-eyebrow { margin: 0 0 20px; color: var(--muted-foreground); font-size: 11px; font-weight: 800; letter-spacing: .14em; }

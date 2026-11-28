@@ -150,7 +150,7 @@ export function RetentionWhatWeBuild() {
   const { eyebrow, heading, intro, cards } = retentionWhatWeBuildContent;
 
   return (
-    <section className="ret-build" aria-labelledby="ret-build-heading">
+    <section className="ret-build" id="ret-what-we-build" aria-labelledby="ret-build-heading">
       <div className="ret-build-inner">
         <header className="ret-build-head">
           <p className="ret-build-eyebrow">{eyebrow}</p>

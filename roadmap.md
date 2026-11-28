@@ -271,3 +271,8 @@
 - [x] Add the shared closing panel after the FAQ with Retention-specific heading and copy.
 - [x] Keep Build With Us linked to the existing project enquiry page and omit unrelated audited-pages proof.
 - [x] Verify the closing panel, button navigation and desktop/mobile layout.
+
+## Retention hero actions
+- [x] Keep the primary button on Build With Us with a short retention label.
+- [x] Add an explore button that scrolls to the What We Build section.
+- [x] Verify labels, destinations, scroll position and desktop/mobile layout.
