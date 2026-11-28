@@ -11,6 +11,7 @@ import { ShopifyBuildCompare } from "@/components/shopify-build-compare";
 import { ShopifyBuildAwards } from "@/components/shopify-build-awards";
 import { FaqSection } from "@/components/faq-section";
 import { shopifyBuildFaqItems } from "@/components/shopify-build-faq-data";
+import { FinalCtaSection } from "@/components/final-cta-section";
 import { SiteFooter } from "@/components/site-footer";
 
 export const Route = createFileRoute("/shopify-build")({
@@ -30,7 +31,7 @@ function ShopifyBuildPage() {
   return (
     <div className="theorem-page">
       <SiteNav />
-      <main><ShopifyBuildHero /><BrandLogosSection /><ShopifyBuildPainPoints /><ShopifyBuildProcess /><ShopifyBuildOffers /><ShopifyBuildStoreStrip /><ShopifyBuildStack /><ShopifyBuildCompare /><ShopifyBuildAwards /><FaqSection items={shopifyBuildFaqItems} contactLink id="shopify-build-faq" /></main>
+      <main><ShopifyBuildHero /><BrandLogosSection /><ShopifyBuildPainPoints /><ShopifyBuildProcess /><ShopifyBuildOffers /><ShopifyBuildStoreStrip /><ShopifyBuildStack /><ShopifyBuildCompare /><ShopifyBuildAwards /><FaqSection items={shopifyBuildFaqItems} contactLink id="shopify-build-faq" /><FinalCtaSection /></main>
       <SiteFooter />
     </div>
   );
