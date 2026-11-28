@@ -1,12 +1,26 @@
 import { describe, expect, it } from "vitest";
 import { awardBadges } from "@/components/award-badges";
-import { awardsArchive } from "@/components/awards-archive-data";
+import { awardsArchive, awardsByYear } from "@/components/awards-archive-data";
 
 describe("supplied awards archive", () => {
   it("includes every supplied badge exactly once without substituting artwork", () => {
     expect(awardsArchive).toHaveLength(11);
-    expect(awardsArchive.map(a => [a.id, a.imageUrl])).toEqual(awardBadges.map(a => [a.id, a.imageUrl]));
+    const pair = (a: { id: string; imageUrl: string }): [string, string] => [a.id, a.imageUrl];
+    const sortById = (rows: [string, string][]) => [...rows].sort((a, b) => a[0].localeCompare(b[0]));
+    expect(sortById(awardsArchive.map(pair))).toEqual(sortById(awardBadges.map(pair)));
     expect(new Set(awardsArchive.map(a => a.id)).size).toBe(11);
+  });
+  it("groups the archive by year, newest first, with every badge in exactly one group", () => {
+    expect(awardsByYear.map(group => group.label)).toEqual(["2026", "2025", "2024", "Other Recognition"]);
+    expect(awardsByYear.map(group => group.awards.map(a => a.year))).toEqual([
+      [2026, 2026, 2026, 2026],
+      [2025, 2025, 2025],
+      [2024, 2024, 2024],
+      [null],
+    ]);
+    expect(awardsByYear.flatMap(group => group.awards.map(a => a.id)).sort()).toEqual(
+      awardBadges.map(a => a.id).sort(),
+    );
   });
   it("keeps six separate TechBehemoths recognitions for the supplied years", () => {
     expect(awardsArchive.filter(a => a.metadata === "WINNER · 2024")).toHaveLength(3);

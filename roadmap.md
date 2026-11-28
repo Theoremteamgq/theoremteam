@@ -120,3 +120,7 @@
 - [x] Create /awards with all eleven supplied badges, separate factual entries and approved external profiles.
 - [x] Link footer Awards to the page and add it to the sitemap.
 - [x] Verify every badge, footer navigation and desktop/375/390px layouts.
+
+## Awards archive sorted by year
+- [x] Group the eleven supplied recognitions under year headings, newest first, with the undated African Excellence entry last.
+- [x] Verify group order, counts, badge coverage, and that each heading clears the floating navigation on desktop and phone.
