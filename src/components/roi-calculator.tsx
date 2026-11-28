@@ -212,7 +212,7 @@ export function RoiCalculator() {
         ) : null}
         <div className="roi-results-cta">
           <p>WANT TO TURN THESE NUMBERS INTO REAL GROWTH?</p>
-          <Button asChild variant="project"><Link to="/contact">BUILD WITH US <ArrowRight aria-hidden="true" /></Link></Button>
+          <Button asChild variant="project"><Link to="/build-with-us">BUILD WITH US <ArrowRight aria-hidden="true" /></Link></Button>
         </div>
       </section>
     </div>

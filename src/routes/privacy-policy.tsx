@@ -11,6 +11,8 @@ export const Route = createFileRoute("/privacy-policy")({
       { property: "og:title", content: "Privacy Policy | Theorem Team" },
       { property: "og:description", content: "Learn how Theorem Team collects, uses, protects, and manages personal information when you use our website or services." },
       { property: "og:url", content: url },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: url }],
   }),

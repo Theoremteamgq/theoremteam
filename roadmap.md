@@ -109,3 +109,9 @@
 - [x] Remove the two placeholder showcase cards from the Services menu.
 - [x] Feature the two published case studies the owner picked: Bath Savvy Naturals and 3 Krazy Kats Diamond Art.
 - [x] Verify the cards open the real case study pages on desktop and phone.
+
+## Build With Us consultation page
+- [x] Build the founder-led page with qualification, review and real HubSpot booking after successful storage.
+- [x] Connect BUILD WITH US buttons and sitemap to the new page.
+- [x] Verify submission storage, validation, navigation and 375/390px layouts.
+- [x] Embed the supplied scheduler: https://meetings-eu1.hubspot.com/theorem.

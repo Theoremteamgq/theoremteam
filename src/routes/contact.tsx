@@ -15,6 +15,8 @@ export const Route = createFileRoute("/contact")({
       { property: "og:title", content: "Contact Theorem Team | Shopify Ecommerce Agency" },
       { property: "og:description", content: "Talk to Theorem Team about Shopify design, development, CRO, ecommerce growth, retention, and custom ecommerce projects." },
       { property: "og:url", content: url },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: url }],
   }),

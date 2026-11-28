@@ -10,7 +10,7 @@ export function FinalCtaSection() {
         <p className="section-eyebrow">GET STARTED</p>
         <h2 className="final-cta-heading" id="final-cta-heading">Ready To Build A Shopify Store That Actually Performs?</h2>
         <p className="final-cta-copy">We’ll look at your store, identify the biggest opportunities, and show you what we’d fix first.</p>
-        <Button asChild variant="project" className="hero-cta final-cta-button"><Link to="/contact">BUILD WITH US <ArrowRight aria-hidden="true" /></Link></Button>
+        <Button asChild variant="project" className="hero-cta final-cta-button"><Link to="/build-with-us">BUILD WITH US <ArrowRight aria-hidden="true" /></Link></Button>
         <p className="final-cta-proof">
           <span>{credibilityFigures.rating}★ Verified</span>
           <span aria-hidden="true"> · </span>

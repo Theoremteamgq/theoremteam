@@ -11,6 +11,8 @@ export const Route = createFileRoute("/terms-and-conditions")({
       { property: "og:title", content: "Terms & Conditions | Theorem Team" },
       { property: "og:description", content: "Read Theorem Team's Terms & Conditions covering Shopify services, payments, projects, intellectual property, liability, client responsibilities, and website use." },
       { property: "og:url", content: url },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: url }],
   }),

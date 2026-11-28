@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as BuildWithUsRouteImport } from './routes/build-with-us'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FindReviewUsRouteImport } from './routes/find-review-us'
@@ -34,6 +35,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuildWithUsRoute = BuildWithUsRouteImport.update({
+  id: '/build-with-us',
+  path: '/build-with-us',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -115,6 +121,7 @@ const CaseStudiesSlugRoute = CaseStudiesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/build-with-us': typeof BuildWithUsRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/find-review-us': typeof FindReviewUsRoute
@@ -133,6 +140,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/build-with-us': typeof BuildWithUsRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/find-review-us': typeof FindReviewUsRoute
@@ -152,6 +160,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/build-with-us': typeof BuildWithUsRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/find-review-us': typeof FindReviewUsRoute
@@ -172,6 +181,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/build-with-us'
     | '/contact'
     | '/faq'
     | '/find-review-us'
@@ -190,6 +200,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/build-with-us'
     | '/contact'
     | '/faq'
     | '/find-review-us'
@@ -208,6 +219,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/build-with-us'
     | '/contact'
     | '/faq'
     | '/find-review-us'
@@ -227,6 +239,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  BuildWithUsRoute: typeof BuildWithUsRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
   FindReviewUsRoute: typeof FindReviewUsRoute
@@ -257,6 +270,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/build-with-us': {
+      id: '/build-with-us'
+      path: '/build-with-us'
+      fullPath: '/build-with-us'
+      preLoaderRoute: typeof BuildWithUsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -363,6 +383,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  BuildWithUsRoute: BuildWithUsRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
   FindReviewUsRoute: FindReviewUsRoute,

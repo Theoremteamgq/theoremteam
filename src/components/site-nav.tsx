@@ -114,7 +114,7 @@ export function SiteNav() {
             </div>
           </li>
         </ul>
-        <Link to="/contact" className="nav-cta">BUILD WITH US <ArrowRight aria-hidden="true" /></Link>
+        <Link to="/build-with-us" className="nav-cta">BUILD WITH US <ArrowRight aria-hidden="true" /></Link>
         <button type="button" className="nav-menu-btn" aria-expanded={mobile} aria-controls="mobile-menu" aria-label={mobile ? "Close menu" : "Open menu"} onClick={() => setMobile((m) => !m)}>{mobile ? <X /> : <Menu />}</button>
       </nav>
 
@@ -138,7 +138,7 @@ export function SiteNav() {
               )}
             </li>
           </ul>
-          <Link to="/contact" className="nav-cta mobile-cta" onClick={() => setMobile(false)}>BUILD WITH US <ArrowRight aria-hidden="true" /></Link>
+          <Link to="/build-with-us" className="nav-cta mobile-cta" onClick={() => setMobile(false)}>BUILD WITH US <ArrowRight aria-hidden="true" /></Link>
         </div>
       )}
     </header>

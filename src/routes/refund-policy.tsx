@@ -11,6 +11,8 @@ export const Route = createFileRoute("/refund-policy")({
       { property: "og:title", content: "Refund Policy | Theorem Team" },
       { property: "og:description", content: "Read Theorem Team's refund policy covering Shopify services, project payments, deposits, cancellations, third-party costs, and refund requests." },
       { property: "og:url", content: url },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: url }],
   }),

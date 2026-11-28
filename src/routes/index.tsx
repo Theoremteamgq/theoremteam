@@ -51,7 +51,7 @@ function Index() {
               <p className="hero-disciplines">DESIGN. SPEED. CONVERSION. RETENTION.</p>
               <p className="hero-copy">We design, build, and optimize high-performing Shopify experiences engineered to increase conversions, improve customer retention, and help ambitious ecommerce brands scale.</p>
               <div className="hero-actions">
-                <Button asChild variant="project" className="hero-cta"><Link to="/contact" aria-label="BUILD WITH US →">BUILD WITH US <ArrowRight aria-hidden="true" /></Link></Button>
+                <Button asChild variant="project" className="hero-cta"><Link to="/build-with-us" aria-label="BUILD WITH US →">BUILD WITH US <ArrowRight aria-hidden="true" /></Link></Button>
                 <DialogTrigger asChild><Button variant="audit" className="hero-cta">FREE AUDIT</Button></DialogTrigger>
               </div>
             </div>
