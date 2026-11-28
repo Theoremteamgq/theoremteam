@@ -9,12 +9,12 @@ import lovablePartner from "@/assets/lovable-partner-mono.svg.asset.json";
 import klaviyoPartner from "@/assets/klaviyo-partner-mono.png.asset.json";
 import { socialProfiles } from "@/components/social-profiles-data";
 
-type FooterItem = { label: string; anchor?: string; page?: "/case-studies" | "/about" | "/terms-and-conditions" | "/privacy-policy" | "/refund-policy" | "/contact" | "/faq" | "/roi-calculator" | "/partners" | "/find-review-us" | "/awards" | "/pre-built-store" | "/shopify-build" | "/landing-pages"; enquiry?: boolean };
+type FooterItem = { label: string; anchor?: string; page?: "/case-studies" | "/about" | "/terms-and-conditions" | "/privacy-policy" | "/refund-policy" | "/contact" | "/faq" | "/roi-calculator" | "/partners" | "/find-review-us" | "/awards" | "/pre-built-store" | "/shopify-build" | "/landing-pages" | "/ai-ecom"; enquiry?: boolean };
 export const groups: { heading: string; items: FooterItem[] }[] = [
   { heading: "SERVICES", items: [
     { label: "Shopify Build", page: "/shopify-build" },
     { label: "Landing Pages", page: "/landing-pages" },
-    { label: "AI Ecom", anchor: "services-heading" },
+    { label: "AI Ecom", page: "/ai-ecom" },
     { label: "Retention", anchor: "services-heading" },
     { label: "CRO", anchor: "services-heading" },
     { label: "Pre-Built Store", page: "/pre-built-store" },
