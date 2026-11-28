@@ -167,3 +167,7 @@
 ## AI Ecom hero video update
 - [x] Replace the panel illustration with the supplied animation recolored lime, retaining hero copy and actions.
 - [x] Verify video playback, proportions and desktop/mobile layouts.
+
+## AI Ecom hero composition
+- [x] Contain and lower the video, with a compact horizontal tool-logo strip below the buttons.
+- [x] Verify desktop/mobile bounds, playback, continuous logo movement and existing actions.

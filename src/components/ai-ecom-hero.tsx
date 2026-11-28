@@ -5,6 +5,12 @@ import { Button } from "@/components/ui/button";
 import characterVideo from "@/assets/hatch-lime.mp4.asset.json";
 import characterPoster from "@/assets/hatch-lime-poster.png.asset.json";
 import lovableLogo from "@/assets/lovable-certified-full-on-light.svg.asset.json";
+import shopify from "@/assets/platform-shopify.webp.asset.json";
+import figma from "@/assets/platform-figma.svg.asset.json";
+import replo from "@/assets/platform-replo.svg.asset.json";
+import lovable from "@/assets/platform-lovable.svg.asset.json";
+import chatGPT from "@/assets/platform-chatgpt.svg.asset.json";
+import claude from "@/assets/platform-claude.svg.asset.json";
 
 export const aiEcomHeroLinks = {
   lovable: "https://lovable.dev/",
@@ -13,6 +19,14 @@ export const aiEcomHeroLinks = {
 export const aiEcomExploreDestination: string | null = null;
 
 const capabilities = ["AGENTIC COMMERCE", "CHATGPT ADS", "CUSTOM AI WORKFLOWS", "AI PAGE DESIGN"];
+const heroTools = [
+  { name: "Shopify", asset: shopify },
+  { name: "Figma", asset: figma },
+  { name: "Replo", asset: replo },
+  { name: "Lovable", asset: lovable },
+  { name: "ChatGPT", asset: chatGPT },
+  { name: "Claude", asset: claude },
+];
 export function AiEcomHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -63,6 +77,7 @@ export function AiEcomHero() {
         </div>
 
         <div className="aie-visual" id="ai-ecom-visual">
+          <div className="aie-video-frame">
           <video
             ref={videoRef}
             className="aie-character-video"
@@ -77,6 +92,18 @@ export function AiEcomHero() {
             disablePictureInPicture
             aria-label="Lime AI ecommerce character working on a laptop"
           />
+          </div>
+        </div>
+        <div className="aie-tools" role="group" aria-label="Ecommerce and AI tools">
+          <div className="aie-tools-track">
+            {[0, 1].map((sequence) => (
+              <ul className="aie-tools-sequence" key={sequence} aria-hidden={sequence === 1 ? true : undefined}>
+                {heroTools.map(({ name, asset }) => (
+                  <li key={name}><img src={asset.url} alt={sequence === 0 ? name : ""} width={100} height={30} /></li>
+                ))}
+              </ul>
+            ))}
+          </div>
         </div>
       </div>
     </section>
