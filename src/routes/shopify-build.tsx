@@ -3,6 +3,7 @@ import { SiteNav } from "@/components/site-nav";
 import { ShopifyBuildHero } from "@/components/shopify-build-hero";
 import { BrandLogosSection } from "@/components/brand-logos-section";
 import { ShopifyBuildPainPoints } from "@/components/shopify-build-pain-points";
+import { ShopifyBuildProcess } from "@/components/shopify-build-process";
 import { SiteFooter } from "@/components/site-footer";
 
 export const Route = createFileRoute("/shopify-build")({
@@ -22,7 +23,7 @@ function ShopifyBuildPage() {
   return (
     <div className="theorem-page">
       <SiteNav />
-      <main><ShopifyBuildHero /><BrandLogosSection /><ShopifyBuildPainPoints /></main>
+      <main><ShopifyBuildHero /><BrandLogosSection /><ShopifyBuildPainPoints /><ShopifyBuildProcess /></main>
       <SiteFooter />
     </div>
   );
