@@ -216,3 +216,7 @@
 ## AI Ecom footer
 - [x] Render the shared site footer on the AI Ecom page like every other page.
 - [x] Verify footer visibility and desktop/phone containment.
+
+## AI Ecom closing panel wording
+- [x] Reword the GET STARTED heading and intro for AI Ecom while leaving the shared Shopify wording for every other page.
+- [x] Verify the AI Ecom wording on desktop and phone and the unchanged homepage panel.
