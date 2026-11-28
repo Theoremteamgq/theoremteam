@@ -55,6 +55,7 @@ function StoreGallery() {
         </blockquote>
         <p className="prebuilt-review-endorsement"><Check aria-hidden="true" />Endorsed by client</p>
       </figure>
+      <TrustStrip />
     </div>
   );
 }
@@ -149,7 +150,6 @@ export function PrebuiltStoreExperience() {
       </section>
 
       <RecognitionSection />
-      <TrustStrip />
 
       <section className="prebuilt-included" aria-labelledby="prebuilt-included-heading">
         <div className="prebuilt-section-heading">

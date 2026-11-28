@@ -1471,6 +1471,17 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .prebuilt-client-review blockquote p { margin: 0; }
 .prebuilt-review-endorsement { display: flex; align-items: center; gap: 8px; margin: 22px 0 0; font-size: 12px; }
 .prebuilt-review-endorsement svg { width: 16px; height: 16px; color: var(--primary); }
+.prebuilt-gallery .trust-strip { padding: 0; background: var(--background); }
+.prebuilt-gallery .trust-strip-list { padding: 22px 0; }
+.prebuilt-gallery .trust-item { padding: 8px; }
+.prebuilt-gallery .trust-logo { height: 22px; }
+.prebuilt-gallery .trust-logo-techbehemoths { height: 34px; }
+.prebuilt-gallery .trust-label { font-size: 10px; line-height: 1.5; }
+.prebuilt-gallery .trust-stars svg { width: 10px; height: 10px; }
+@media (max-width: 767px) {
+  .prebuilt-gallery .trust-item { padding: 18px 8px; }
+  .prebuilt-gallery .trust-label { font-size: 12px; }
+}
 .prebuilt-eyebrow { margin: 0 0 18px; font-size: 11px; font-weight: 750; line-height: 1.4; letter-spacing: .14em; }
 .prebuilt-product-info > .prebuilt-eyebrow { display: inline-flex; padding: 8px 12px; border: 1px solid color-mix(in oklab, var(--foreground) 30%, transparent); border-radius: 999px; background: var(--card); }
 .prebuilt-product-info h1 { max-width: 680px; margin: 0; font-size: clamp(42px, 4.2vw, 62px); font-weight: 800; line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
