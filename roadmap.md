@@ -232,3 +232,8 @@
 ## Retention hero artwork
 - [x] Replace the coded hero visual with the owner-supplied workflow artwork, background removed.
 - [x] Verify the artwork renders cleanly on desktop and phone with reduced motion respected.
+
+## Retention Problem section
+- [x] Add the supplied centered heading, introduction, three problem cards and closing statement after the trust strip.
+- [x] Create minimal acquisition, lifecycle segmentation and repeat-purchase journey illustrations using the existing brand system.
+- [x] Verify the supplied content, desktop three-card layout, phone stacking and page containment.

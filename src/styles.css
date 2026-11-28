@@ -2221,3 +2221,53 @@ html:has(.aie-page) { scroll-behavior: smooth; }
 @media (max-width: 900px) { .ret-hero-inner { grid-template-areas: "copy" "video" "tools"; } .ret-visual { aspect-ratio: auto; max-height: none; } .ret-workflow { max-height: none; } }
 @media (prefers-reduced-motion: reduce) { .ret-workflow { animation: none; } }
 .ret-partner img { width: 150px; }
+
+/* Retention: the acquisition and repeat-purchase problem */
+.ret-problem { background-color: var(--background); background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 52px 52px; border-top: 1px solid var(--border); color: var(--cta-ink); padding: clamp(72px, 8vw, 120px) clamp(20px, 3.3vw, 52px) clamp(76px, 8vw, 124px); }
+.ret-problem-inner { width: 100%; max-width: 1240px; margin: 0 auto; }
+.ret-problem-head { max-width: 980px; margin: 0 auto clamp(44px, 5vw, 68px); text-align: center; }
+.ret-problem-eyebrow { margin: 0 0 20px; color: var(--muted-foreground); font-size: 11px; font-weight: 800; letter-spacing: .14em; }
+.ret-problem-head h2 { margin: 0; font-size: clamp(36px, 4.4vw, 60px); font-weight: 800; line-height: 1.02; letter-spacing: -.035em; }
+.ret-problem-head h2 span, .ret-problem-statement span { display: block; }
+.ret-problem-intro { max-width: 700px; margin: 26px auto 0; color: var(--muted-foreground); font-size: clamp(15px, 1.3vw, 17px); line-height: 1.65; }
+.ret-problem-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; counter-reset: ret-problem; }
+.ret-problem-card { min-width: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--card); border: 1px solid var(--cta-ink); border-radius: 20px; }
+.ret-problem-visual { display: grid; place-items: center; min-height: 224px; margin: 14px 14px 0; overflow: hidden; background: var(--background); border: 1px solid var(--border); border-radius: 12px; }
+.ret-problem-svg { display: block; width: 100%; height: auto; color: var(--cta-ink); font-family: var(--font-sans); }
+.ret-problem-card-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 22px 24px 28px; }
+.ret-problem-number { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; min-height: 24px; margin-bottom: 16px; padding: 3px 9px; background: var(--primary); border-radius: 99px; color: var(--primary-foreground); font-size: 10px; font-weight: 800; letter-spacing: .06em; }
+.ret-problem-card h3 { margin: 0; font-size: clamp(18px, 1.55vw, 22px); font-weight: 800; line-height: 1.12; letter-spacing: -.02em; }
+.ret-problem-card-copy > p { margin: 18px 0 0; color: var(--muted-foreground); font-size: 14px; line-height: 1.65; }
+.ret-problem-statement { position: relative; max-width: 980px; margin: clamp(58px, 6vw, 86px) auto 0; padding-top: 34px; font-size: clamp(25px, 3vw, 40px); font-weight: 800; line-height: 1.08; letter-spacing: -.025em; text-align: center; }
+.ret-problem-statement::before { content: ""; position: absolute; top: 0; left: 50%; width: 56px; height: 5px; background: var(--primary); transform: translateX(-50%); }
+.retp-line { fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+.retp-muted { color: var(--muted-foreground); stroke: var(--muted-foreground); }
+.retp-lime { stroke: var(--primary); stroke-width: 2; }
+.retp-dash { stroke-dasharray: 4 5; }
+.retp-lime-fill { fill: var(--primary); stroke: none; }
+.retp-muted-fill { fill: var(--muted-foreground); }
+.retp-open { fill: var(--card); stroke: currentColor; stroke-width: 1.35; }
+.retp-panel { fill: var(--card); stroke: currentColor; stroke-width: 1.2; }
+.retp-opportunity { fill: var(--background); stroke: var(--muted-foreground); stroke-width: 1.2; stroke-dasharray: 4 5; }
+.retp-label { fill: currentColor; font-size: 9px; font-weight: 800; letter-spacing: .055em; }
+.retp-small { font-size: 7.5px; letter-spacing: .025em; }
+.retp-text-muted { fill: var(--muted-foreground); }
+@media (max-width: 1020px) {
+  .ret-problem-grid { max-width: 680px; margin-inline: auto; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .ret-problem-visual { min-height: 0; }
+  .ret-problem-svg { max-height: 280px; }
+}
+@media (max-width: 640px) {
+  .ret-problem { padding: 64px 18px 72px; background-size: 42px 42px; }
+  .ret-problem-head { margin-bottom: 38px; }
+  .ret-problem-eyebrow { margin-bottom: 16px; }
+  .ret-problem-head h2 { font-size: 35px; line-height: 1.04; }
+  .ret-problem-intro { margin-top: 22px; font-size: 15px; }
+  .ret-problem-card-copy { padding: 20px 20px 24px; }
+  .ret-problem-card h3 { font-size: 21px; }
+  .ret-problem-statement { margin-top: 54px; padding-top: 28px; font-size: 28px; }
+}
+@media (max-width: 360px) {
+  .ret-problem-head h2 { font-size: 31px; }
+  .ret-problem-statement { font-size: 25px; }
+}

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteNav } from "@/components/site-nav";
 import { RetentionHero } from "@/components/retention-hero";
 import { TrustStrip } from "@/components/trust-strip";
+import { RetentionProblemSection } from "@/components/retention-problem-section";
 import { SiteFooter } from "@/components/site-footer";
 
 const title = "Retention Marketing — Theorem Team";
@@ -26,7 +27,12 @@ function RetentionPage() {
   return (
     <div className="theorem-page">
       <SiteNav />
-      <main className="aie-page"><RetentionHero /><TrustStrip /></main><SiteFooter />
+      <main className="aie-page">
+        <RetentionHero />
+        <TrustStrip />
+        <RetentionProblemSection />
+      </main>
+      <SiteFooter />
     </div>
   );
 }
