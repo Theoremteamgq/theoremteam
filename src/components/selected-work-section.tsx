@@ -18,7 +18,7 @@ export function SelectedWorkSection() {
           {selectedWork.map((project) => (
             <li key={project.id}>
               <Button asChild variant="ghost" className="selected-work-row">
-                <Link to="/case-studies" aria-label={`View case studies: ${project.name}`}>
+                <Link to="/case-studies/$slug" params={{ slug: project.id }} aria-label={`View case study: ${project.name}`}>
                   <span className={`work-thumbnail work-thumbnail-${project.id}`}><img src={project.image} alt="" width={64} height={64} loading="lazy" decoding="async" /></span>
                   <span className="work-information">
                     <span className="work-client">{project.name}</span>

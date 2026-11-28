@@ -11,8 +11,8 @@ const services = [
   { title: "RETENTION", icon: RefreshCcw, text: "Systems designed to increase repeat purchases and customer value." },
   { title: "CRO", icon: MousePointerClick, text: "Find friction, fix conversion leaks, and improve revenue from existing traffic." },
 ];
-const resources: { title: string; text: string; page?: "/roi-calculator" }[] = [
-  { title: "CASE STUDIES", text: "Real project breakdowns and results." },
+const resources: { title: string; text: string; page?: "/roi-calculator" | "/case-studies" }[] = [
+  { title: "CASE STUDIES", text: "Real project breakdowns and results.", page: "/case-studies" },
   { title: "BLOG", text: "Shopify, ecommerce, CRO and growth insights." },
   { title: "ROI CALCULATOR", text: "Estimate the potential impact of conversion improvements.", page: "/roi-calculator" },
 ];

@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { selectedWork } from "@/components/selected-work-data";
+import { caseStudies } from "@/components/case-studies-data";
+
+describe("Selected work links", () => {
+  it("points every row at a published individual case study page", () => {
+    const slugs = caseStudies.map((c) => c.slug);
+    expect(selectedWork.map((p) => p.id)).toEqual(slugs);
+    selectedWork.forEach((p) => expect(slugs).toContain(p.id));
+  });
+});
 
 describe("Owner-supplied project results", () => {
   it("preserves Bath Savvy Naturals' 25% sales increase", () => {
