@@ -361,6 +361,7 @@
 .featured-card:hover img { transform: scale(1.03); }
 .featured-meta { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-top: 1px solid color-mix(in oklab, var(--cta-ink) 10%, transparent); font-size: 12.5px; font-weight: 600; }
 .featured-meta em { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .12em; color: var(--muted-foreground); }
+.featured-meta strong { font-size: 13px; font-weight: 700; }
 .featured-meta span { display: inline-flex; align-items: center; gap: 6px; }
 .featured-meta svg { width: 13px; height: 13px; transition: transform .15s ease; }
 .featured-card:hover .featured-meta svg { transform: translateX(3px); }

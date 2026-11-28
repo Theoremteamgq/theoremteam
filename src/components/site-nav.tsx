@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Bot, ChevronDown, LayoutTemplate, Menu, MousePointerClick, RefreshCcw, ShoppingBag, X } from "lucide-react";
 import logoAsset from "@/assets/theorem-team-logo.png.asset.json";
-import { projectScreenshots } from "@/components/project-screenshots";
+import { featuredWork } from "@/components/featured-work-data";
 
 const services = [
   { title: "SHOPIFY BUILD", icon: ShoppingBag, text: "Design and development of high-performing Shopify stores." },
@@ -16,8 +16,7 @@ const resources: { title: string; text: string; page?: "/roi-calculator" }[] = [
   { title: "BLOG", text: "Shopify, ecommerce, CRO and growth insights." },
   { title: "ROI CALCULATOR", text: "Estimate the potential impact of conversion improvements.", page: "/roi-calculator" },
 ];
-// Replace with real case-study entries when they exist.
-const featured = projectScreenshots.slice(0, 2);
+const featured = featuredWork;
 
 type MenuId = "services" | "resources" | "store" | null;
 
@@ -82,10 +81,10 @@ export function SiteNav() {
                 <p className="nav-panel-label">FEATURED WORK</p>
                 <div className="featured-grid">
                   {featured.map((p) => (
-                    <a className="featured-card" href="/#hero-heading" onClick={close} key={p.id}>
-                      <img src={p.src} alt={p.alt} loading="lazy" />
-                      <span className="featured-meta"><em>SHOPIFY BUILD</em><span>View case study <ArrowRight aria-hidden="true" /></span></span>
-                    </a>
+                    <Link className="featured-card" to="/case-studies/$slug" params={{ slug: p.slug }} onClick={close} key={p.slug}>
+                      <img src={p.image} alt={p.name} loading="lazy" />
+                      <span className="featured-meta"><em>{p.serviceLabel}</em><strong>{p.result}</strong><span>View case study <ArrowRight aria-hidden="true" /></span></span>
+                    </Link>
                   ))}
                 </div>
               </div>
