@@ -722,7 +722,7 @@
 .footer-signup .button-project { width: 100%; height: 42px; min-height: 42px; padding: .5rem .75rem; font-size: .75rem; border-radius: 4px; box-shadow: none; }
 .footer-signup small { color: var(--muted-foreground); font-size: .7rem; }
 .footer-socials { display: flex; gap: .5rem; margin-top: 1rem; }
-.footer-socials button { border-radius: 50%; width: 30px; height: 30px; color: var(--background); border-color: var(--foreground); background: var(--foreground); opacity: 1; }
+.footer-socials :is(button, a) { border-radius: 50%; width: 30px; height: 30px; color: var(--background); border-color: var(--foreground); background: var(--foreground); opacity: 1; }
 .footer-socials > span:nth-child(1) { order: 1; }
 .footer-socials > span:nth-child(2) { order: 2; }
 .footer-social-x { order: 3; }

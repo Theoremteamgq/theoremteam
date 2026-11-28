@@ -7,6 +7,7 @@ import { ShopifyPartnerBadge } from "@/components/shopify-partner-badge";
 import logo from "@/assets/theorem-team-logo.png.asset.json";
 import lovablePartner from "@/assets/lovable-partner-mono.svg.asset.json";
 import klaviyoPartner from "@/assets/klaviyo-partner-mono.png.asset.json";
+import { socialProfiles } from "@/components/social-profiles-data";
 
 type FooterItem = { label: string; anchor?: string; page?: "/case-studies" | "/about" | "/terms-and-conditions" | "/privacy-policy" | "/refund-policy" | "/contact" | "/faq" | "/roi-calculator" | "/partners" | "/find-review-us" | "/awards"; enquiry?: boolean };
 const groups: { heading: string; items: FooterItem[] }[] = [
@@ -57,12 +58,12 @@ export function SiteFooter() {
             </div>
             <div className="footer-socials" aria-label="Social profiles">
               {[
-                { name: "Instagram", icon: Instagram }, { name: "Facebook", icon: Facebook },
-                { name: "YouTube", icon: Youtube }, { name: "LinkedIn", icon: Linkedin },
-              ].map(({ name, icon: Icon }) => (
-                <span key={name} title={`${name} profile coming soon`}><Button variant="outline" size="icon" disabled aria-label={name}><Icon aria-hidden="true" /></Button></span>
+                { name: "Instagram", icon: Instagram, href: socialProfiles.Instagram }, { name: "Facebook", icon: Facebook, href: null },
+                { name: "YouTube", icon: Youtube, href: socialProfiles.YouTube }, { name: "LinkedIn", icon: Linkedin, href: socialProfiles.LinkedIn },
+              ].map(({ name, icon: Icon, href }) => (
+                <span key={name} title={href ? name : `${name} profile coming soon`}>{href ? <Button asChild variant="outline" size="icon"><a href={href} target="_blank" rel="noopener noreferrer" aria-label={name}><Icon aria-hidden="true" /></a></Button> : <Button variant="outline" size="icon" disabled aria-label={name}><Icon aria-hidden="true" /></Button>}</span>
               ))}
-              <span title="X profile coming soon" className="footer-social-x"><Button variant="outline" size="icon" disabled aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22H17l-4.9-7.4L5.6 22H2.4l8.2-9.5L.8 2h6.4l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.2 4H4.4l13.4 16Z" fill="currentColor" /></svg></Button></span>
+              <span title="X" className="footer-social-x"><Button asChild variant="outline" size="icon"><a href={socialProfiles.X} target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22H17l-4.9-7.4L5.6 22H2.4l8.2-9.5L.8 2h6.4l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.2 4H4.4l13.4 16Z" fill="currentColor" /></svg></a></Button></span>
             </div>
           </div>
           <div className="footer-right">
