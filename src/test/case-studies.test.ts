@@ -31,12 +31,16 @@ describe("case study pages", () => {
   });
 });
 
-describe("2 kids candy store tooling", () => {
-  it("shows the owner-supplied Replo logo and keeps it off the other projects", () => {
-    const candy = caseStudies.find((c) => c.slug === "2-kids-candy-store");
-    expect(candy?.tools?.map((t) => t.name)).toEqual(["Replo"]);
-    expect(candy?.tools?.[0]?.src.startsWith("/__l5e/assets-v1/")).toBe(true);
-    expect(caseStudies.filter((c) => c.slug !== "2-kids-candy-store").every((c) => !c.tools)).toBe(true);
+describe("case study tooling", () => {
+  it("shows only the owner-supplied tool logos on the projects that used them", () => {
+    const toolsBySlug = Object.fromEntries(caseStudies.map((c) => [c.slug, c.tools?.map((t) => t.name) ?? []]));
+    expect(toolsBySlug).toEqual({
+      "bath-savvy-naturals": ["Klaviyo"],
+      "2-kids-candy-store": ["Replo"],
+      "3-krazy-kats-diamond-art": [],
+      styleineveryspace: [],
+    });
+    expect(caseStudies.flatMap((c) => c.tools ?? []).every((t) => t.src.startsWith("/__l5e/assets-v1/"))).toBe(true);
   });
 });
 
