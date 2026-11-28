@@ -8,7 +8,7 @@ import logo from "@/assets/theorem-team-logo.png.asset.json";
 import lovablePartner from "@/assets/lovable-partner-mono.svg.asset.json";
 import klaviyoPartner from "@/assets/klaviyo-partner-mono.png.asset.json";
 
-type FooterItem = { label: string; anchor?: string; page?: "/case-studies" | "/about" | "/terms-and-conditions" | "/privacy-policy" | "/refund-policy" | "/contact" | "/faq"; enquiry?: boolean };
+type FooterItem = { label: string; anchor?: string; page?: "/case-studies" | "/about" | "/terms-and-conditions" | "/privacy-policy" | "/refund-policy" | "/contact" | "/faq" | "/roi-calculator"; enquiry?: boolean };
 const groups: { heading: string; items: FooterItem[] }[] = [
   { heading: "SERVICES", items: [
     { label: "Shopify Build", anchor: "services-heading" },
@@ -26,7 +26,7 @@ const groups: { heading: string; items: FooterItem[] }[] = [
   ] },
   { heading: "RESOURCES", items: [
     { label: "Blog" }, { label: "Case Studies", page: "/case-studies" },
-    { label: "ROI Calculator" }, { label: "Partner", anchor: "hero-heading" },
+    { label: "ROI Calculator", page: "/roi-calculator" }, { label: "Partner", anchor: "hero-heading" },
     { label: "Find & Review Us", anchor: "reviews-heading" },
   ] },
   { heading: "LEGAL", items: [

@@ -57,3 +57,4 @@ use the editor.
 - Legal pages render owner-supplied markdown from src/content/legal/*.md through src/components/legal-page.tsx; old legal URLs 301-redirect via beforeLoad routes, so wording stays verbatim and editable in one place.
 - Contact page lives at /contact (cards in src/components/contact-data.ts) and uses only info@theoremteam.net; BUILD WITH US buttons and footer Contact link there, while FREE AUDIT and service cards keep the enquiry dialog.
 - Keep the full FAQ at /faq with owner-supplied answers in faq-page-data.ts and a single shared accordion state; this preserves the homepage preview and closes the previous answer across categories.
+- Keep ROI math in src/lib/roi-calculator.ts with numeric tests; Resources menus link to /roi-calculator.

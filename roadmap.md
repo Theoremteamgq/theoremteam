@@ -86,3 +86,8 @@
 ## Dedicated FAQ page
 - [x] Add all 30 supplied answers in seven categories and the supplied closing CTA.
 - [x] Connect the footer FAQ link to /faq and verify desktop and phone navigation.
+
+## ROI Calculator
+- [x] Build the supplied interactive calculator with exact formulas, validation, currencies and quick-select targets.
+- [x] Connect the Resources menus and footer to /roi-calculator, and add the page to the sitemap.
+- [x] Test calculation rules and verify the complete flow on desktop and phone.

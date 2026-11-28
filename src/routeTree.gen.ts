@@ -18,6 +18,7 @@ import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PrivacyPolicyDataAgreementForSuperiorSolutionsRouteImport } from './routes/privacy-policy-data-agreement-for-superior-solutions'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRouteImport } from './routes/refund-policy-non-refundable-services-and-conditions-theorem-team'
+import { Route as RoiCalculatorRouteImport } from './routes/roi-calculator'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
 import { Route as TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRouteImport } from './routes/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
@@ -69,6 +70,11 @@ const RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute =
     path: '/refund-policy-non-refundable-services-and-conditions-theorem-team',
     getParentRoute: () => rootRouteImport,
   } as any)
+const RoiCalculatorRoute = RoiCalculatorRouteImport.update({
+  id: '/roi-calculator',
+  path: '/roi-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -98,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/privacy-policy-data-agreement-for-superior-solutions': typeof PrivacyPolicyDataAgreementForSuperiorSolutionsRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/refund-policy-non-refundable-services-and-conditions-theorem-team': typeof RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute
+  '/roi-calculator': typeof RoiCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
@@ -112,6 +119,7 @@ export interface FileRoutesByTo {
   '/privacy-policy-data-agreement-for-superior-solutions': typeof PrivacyPolicyDataAgreementForSuperiorSolutionsRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/refund-policy-non-refundable-services-and-conditions-theorem-team': typeof RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute
+  '/roi-calculator': typeof RoiCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
@@ -127,6 +135,7 @@ export interface FileRoutesById {
   '/privacy-policy-data-agreement-for-superior-solutions': typeof PrivacyPolicyDataAgreementForSuperiorSolutionsRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/refund-policy-non-refundable-services-and-conditions-theorem-team': typeof RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute
+  '/roi-calculator': typeof RoiCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
@@ -143,6 +152,7 @@ export interface FileRouteTypes {
     | '/privacy-policy-data-agreement-for-superior-solutions'
     | '/refund-policy'
     | '/refund-policy-non-refundable-services-and-conditions-theorem-team'
+    | '/roi-calculator'
     | '/sitemap.xml'
     | '/terms-and-conditions'
     | '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
@@ -157,6 +167,7 @@ export interface FileRouteTypes {
     | '/privacy-policy-data-agreement-for-superior-solutions'
     | '/refund-policy'
     | '/refund-policy-non-refundable-services-and-conditions-theorem-team'
+    | '/roi-calculator'
     | '/sitemap.xml'
     | '/terms-and-conditions'
     | '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
@@ -171,6 +182,7 @@ export interface FileRouteTypes {
     | '/privacy-policy-data-agreement-for-superior-solutions'
     | '/refund-policy'
     | '/refund-policy-non-refundable-services-and-conditions-theorem-team'
+    | '/roi-calculator'
     | '/sitemap.xml'
     | '/terms-and-conditions'
     | '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
@@ -186,6 +198,7 @@ export interface RootRouteChildren {
   PrivacyPolicyDataAgreementForSuperiorSolutionsRoute: typeof PrivacyPolicyDataAgreementForSuperiorSolutionsRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
   RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute: typeof RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute
+  RoiCalculatorRoute: typeof RoiCalculatorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute: typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
@@ -256,6 +269,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/roi-calculator': {
+      id: '/roi-calculator'
+      path: '/roi-calculator'
+      fullPath: '/roi-calculator'
+      preLoaderRoute: typeof RoiCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -292,6 +312,7 @@ const rootRouteChildren: RootRouteChildren = {
   RefundPolicyRoute: RefundPolicyRoute,
   RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute:
     RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute,
+  RoiCalculatorRoute: RoiCalculatorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsAndConditionsRoute: TermsAndConditionsRoute,
   TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute:

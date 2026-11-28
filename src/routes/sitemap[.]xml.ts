@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 const base = "https://theoremteam.lovable.app";
-const paths = ["/", "/about", "/contact", "/faq", "/terms-and-conditions", "/privacy-policy", "/refund-policy"];
+const paths = ["/", "/about", "/contact", "/faq", "/roi-calculator", "/terms-and-conditions", "/privacy-policy", "/refund-policy"];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

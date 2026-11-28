@@ -1000,3 +1000,110 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 @media (max-width: 900px) { .faq-page-hero h1 { font-size: 52px; } .faq-page-layout { grid-template-columns: 1fr; gap: 48px; } .faq-category-nav { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; } }
 @media (max-width: 600px) { .faq-page-hero { padding: 128px 20px 48px; } .faq-page-hero h1 { font-size: 36px; } .faq-page-hero > p:not(.faq-page-eyebrow) { font-size: 16px; } .faq-page-layout { padding: 40px 20px; } .faq-category-nav { grid-template-columns: 1fr; } .faq-page-question { font-size: 16px; gap: 8px; } .faq-page-answer { padding-left: 36px; padding-right: 0; } }
 @media (prefers-reduced-motion: reduce) { .faq-page-item * { animation: none; transition: none; } }
+
+/* Shopify ROI Calculator */
+.roi-page { background: var(--background); color: var(--foreground); }
+.roi-hero { padding: clamp(140px, 14vw, 180px) 24px clamp(64px, 7vw, 88px); text-align: center; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 52px 52px; }
+.roi-hero .about-hero-eyebrow { margin-bottom: 22px; }
+.roi-hero h1 { max-width: 1120px; margin: 0 auto 26px; font-size: clamp(44px, 6.6vw, 92px); font-weight: 800; line-height: .96; letter-spacing: -.04em; }
+.roi-hero-copy { max-width: 720px; margin: 0 auto; color: var(--muted-foreground); font-size: clamp(16px, 1.5vw, 19px); line-height: 1.65; }
+.roi-benchmarks { max-width: 900px; margin: clamp(44px, 5vw, 64px) auto 0; padding: 28px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--foreground); border-radius: 18px; background: var(--background); }
+.roi-benchmarks > div { display: flex; flex-direction: column-reverse; gap: 8px; padding: 0 20px; border-left: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent); }
+.roi-benchmarks > div:first-child { border-left: 0; }
+.roi-benchmarks dd { margin: 0; font-size: clamp(30px, 3.3vw, 44px); font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.roi-benchmarks dt { color: var(--muted-foreground); font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .08em; }
+.roi-disclaimer { margin: 18px auto 0; color: var(--muted-foreground); font-size: 12px; line-height: 1.5; }
+.roi-calculator-section { padding: 0 20px clamp(80px, 10vw, 128px); }
+.roi-calculator-shell { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; border: 1px solid var(--foreground); border-radius: 24px; background: var(--background); }
+.roi-inputs, .roi-results { min-width: 0; padding: clamp(28px, 3.5vw, 46px); }
+.roi-inputs { display: flex; flex-direction: column; gap: 28px; }
+.roi-results { display: flex; flex-direction: column; border-left: 1px solid var(--foreground); background: var(--card); }
+.roi-panel-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.roi-inputs h2, .roi-results > h2 { margin: 0; font-size: 12px; font-weight: 800; line-height: 1.4; letter-spacing: .08em; }
+.roi-currency { display: inline-flex; align-items: center; gap: 8px; color: var(--muted-foreground); font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+.roi-currency select { min-height: 40px; padding: 0 30px 0 13px; border: 1px solid var(--foreground); border-radius: 999px; background: var(--card); color: var(--foreground); font: inherit; font-weight: 700; cursor: pointer; }
+.roi-currency select:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.roi-field > label { display: block; margin-bottom: 10px; color: var(--muted-foreground); font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .05em; }
+.roi-input-shell { display: flex; align-items: center; min-width: 0; border: 1px solid color-mix(in oklab, var(--foreground) 65%, transparent); border-radius: 10px; background: var(--card); transition: border-color .2s ease, box-shadow .2s ease; }
+.roi-input-shell:focus-within { border-color: var(--foreground); box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 45%, transparent); }
+.roi-input-shell input { width: 100%; min-width: 0; height: 54px; padding: 0 16px; border: 0; outline: 0; background: transparent; color: var(--foreground); font: inherit; font-size: 18px; font-weight: 650; }
+.roi-input-shell input::placeholder { color: color-mix(in oklab, var(--muted-foreground) 60%, transparent); }
+.roi-input-affix { flex-shrink: 0; padding: 0 16px; color: var(--muted-foreground); font-size: 15px; font-weight: 600; }
+.roi-input-affix:first-child { padding-right: 0; }
+.roi-input-affix:last-child { padding-left: 0; }
+.roi-target-block { display: grid; gap: 26px; padding-top: 32px; border-top: 1px solid color-mix(in oklab, var(--foreground) 20%, transparent); }
+.roi-target-block > h2 { margin-bottom: -6px; }
+.roi-quick-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin-top: 10px; }
+.roi-quick-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.roi-quick-options button { min-width: 54px; min-height: 44px; padding: 0 12px; border: 1px solid color-mix(in oklab, var(--foreground) 45%, transparent); border-radius: 999px; background: transparent; color: var(--foreground); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: background-color .2s ease, border-color .2s ease; }
+.roi-quick-options button:hover { border-color: var(--foreground); background: var(--soft-lime); }
+.roi-quick-options button:disabled { opacity: .45; cursor: not-allowed; }
+.roi-manual { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--muted-foreground); font: inherit; font-size: 11px; cursor: pointer; }
+.roi-manual svg { width: 13px; height: 13px; }
+.roi-quick-options button:focus-visible, .roi-manual:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.roi-results > h2 { margin-bottom: 28px; }
+.roi-empty { min-height: 330px; display: grid; place-items: center; padding: 32px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); text-align: center; }
+.roi-empty p { max-width: 300px; margin: 0; color: var(--muted-foreground); font-size: 16px; line-height: 1.6; }
+.roi-empty.is-validation p { color: var(--foreground); font-weight: 600; }
+.roi-result-list { margin: 0; }
+.roi-result-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 17px 0; border-bottom: 1px solid var(--border); }
+.roi-result-row:first-child { border-top: 1px solid var(--border); }
+.roi-result-row dt { color: var(--muted-foreground); font-size: 10px; font-weight: 700; line-height: 1.45; letter-spacing: .04em; }
+.roi-result-row dd { margin: 0; text-align: right; font-size: clamp(18px, 1.8vw, 23px); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+.roi-result-row dd.is-positive { color: color-mix(in oklab, var(--primary) 70%, var(--foreground)); }
+.roi-potential { margin-top: 28px; padding: 22px; border: 1px solid var(--foreground); border-radius: 16px; background: var(--soft-lime); }
+.roi-potential > p { margin: 0 0 10px; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+.roi-potential > strong { display: block; margin-bottom: 12px; font-size: clamp(26px, 2.8vw, 38px); font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.roi-potential > span { display: block; color: var(--muted-foreground); font-size: 13px; line-height: 1.55; }
+.roi-potential > small { display: block; margin-top: 8px; font-size: 12px; font-weight: 650; line-height: 1.5; }
+.roi-results-cta { margin-top: auto; padding-top: 32px; }
+.roi-results-cta > p { margin: 0 0 18px; font-size: 11px; font-weight: 800; line-height: 1.5; letter-spacing: .04em; }
+.roi-results-cta .button-project { width: 100%; }
+.roi-context { padding: clamp(72px, 9vw, 120px) 24px; border-top: 1px solid var(--border); text-align: center; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 52px 52px; }
+.roi-context .about-hero-eyebrow { margin-bottom: 20px; }
+.roi-context > h2 { max-width: 1000px; margin: 0 auto 24px; font-size: clamp(38px, 5.4vw, 72px); font-weight: 800; line-height: .98; letter-spacing: -.035em; }
+.roi-context-copy { max-width: 720px; margin: 0 auto; color: var(--muted-foreground); font-size: 17px; line-height: 1.65; }
+.roi-context ul { max-width: 1120px; margin: clamp(44px, 5vw, 64px) auto 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; overflow: hidden; border: 1px solid var(--foreground); border-radius: 20px; background: var(--background); text-align: left; }
+.roi-context li { padding: clamp(24px, 3vw, 36px); border-left: 1px solid var(--foreground); }
+.roi-context li:first-child { border-left: 0; }
+.roi-context h3 { margin: 0 0 12px; font-size: 13px; font-weight: 800; letter-spacing: .08em; }
+.roi-context li p { margin: 0; color: var(--muted-foreground); font-size: 15px; line-height: 1.6; }
+.roi-cro-cta { max-width: 1160px; margin: 0 auto clamp(80px, 10vw, 128px); padding: clamp(56px, 7vw, 88px) 32px; border: 1px solid var(--foreground); border-radius: 24px; background: var(--soft-lime); text-align: center; }
+.roi-cro-cta .about-hero-eyebrow { margin-bottom: 20px; }
+.roi-cro-cta h2 { max-width: 920px; margin: 0 auto 24px; font-size: clamp(38px, 5.4vw, 72px); font-weight: 800; line-height: .98; letter-spacing: -.035em; }
+.roi-cro-cta > p:not(.about-hero-eyebrow) { max-width: 680px; margin: 0 auto 32px; color: var(--muted-foreground); font-size: 17px; line-height: 1.65; }
+@media (max-width: 1160px) { .roi-cro-cta { margin-left: 20px; margin-right: 20px; } }
+@media (max-width: 900px) {
+  .roi-calculator-shell { max-width: 680px; grid-template-columns: minmax(0, 1fr); }
+  .roi-results { border-top: 1px solid var(--foreground); border-left: 0; }
+  .roi-results-cta { margin-top: 32px; }
+}
+@media (max-width: 600px) {
+  .roi-hero { padding: 128px 20px 56px; }
+  .roi-hero h1 { font-size: clamp(38px, 11vw, 52px); }
+  .roi-benchmarks { grid-template-columns: minmax(0, 1fr); padding: 0; }
+  .roi-benchmarks > div { padding: 22px 16px; border-top: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent); border-left: 0; }
+  .roi-benchmarks > div:first-child { border-top: 0; }
+  .roi-calculator-section { padding: 0 16px 72px; }
+  .roi-calculator-shell { border-radius: 18px; }
+  .roi-inputs, .roi-results { padding: 26px 20px; }
+  .roi-panel-heading { align-items: flex-start; }
+  .roi-quick-row { align-items: flex-start; }
+  .roi-result-row { gap: 10px; }
+  .roi-result-row dt { font-size: 9px; }
+  .roi-result-row dd { font-size: 18px; }
+  .roi-potential { padding: 20px 16px; }
+  .roi-context { padding: 72px 20px; }
+  .roi-context ul { grid-template-columns: minmax(0, 1fr); }
+  .roi-context li { border-top: 1px solid var(--foreground); border-left: 0; }
+  .roi-context li:first-child { border-top: 0; }
+  .roi-cro-cta { margin: 0 16px 72px; padding: 52px 22px; border-radius: 18px; }
+}
+@media (max-width: 380px) {
+  .roi-inputs, .roi-results { padding: 24px 16px; }
+  .roi-result-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .roi-result-row dd { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roi-input-shell, .roi-quick-options button { transition: none; }
+}

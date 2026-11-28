@@ -11,10 +11,10 @@ const services = [
   { title: "RETENTION", icon: RefreshCcw, text: "Systems designed to increase repeat purchases and customer value." },
   { title: "CRO", icon: MousePointerClick, text: "Find friction, fix conversion leaks, and improve revenue from existing traffic." },
 ];
-const resources = [
+const resources: { title: string; text: string; page?: "/roi-calculator" }[] = [
   { title: "CASE STUDIES", text: "Real project breakdowns and results." },
   { title: "BLOG", text: "Shopify, ecommerce, CRO and growth insights." },
-  { title: "ROI CALCULATOR", text: "Estimate the potential impact of conversion improvements." },
+  { title: "ROI CALCULATOR", text: "Estimate the potential impact of conversion improvements.", page: "/roi-calculator" },
 ];
 // Replace with real case-study entries when they exist.
 const featured = projectScreenshots.slice(0, 2);
@@ -41,7 +41,19 @@ export function SiteNav() {
     return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
   }, []);
 
-  useEffect(() => { document.body.style.overflow = mobile ? "hidden" : ""; }, [mobile]);
+  useEffect(() => {
+    if (!mobile) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [mobile]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => { if (desktop.matches) { setMobile(false); setMobileSection(null); } };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
 
   const hover = (id: MenuId) => ({
     onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType !== "mouse") return; window.clearTimeout(closeTimer.current); setOpen((cur) => { if (cur !== id) hoverAt.current = Date.now(); return id; }); },
@@ -93,7 +105,11 @@ export function SiteNav() {
               <p className="nav-panel-label">RESOURCES</p>
               <ul>
                 {resources.map((r) => (
-                  <li key={r.title}><a className="mega-item plain" href="/#hero-heading" onClick={close}><span><strong>{r.title}</strong><small>{r.text}</small></span><ArrowRight className="nav-arrow" aria-hidden="true" /></a></li>
+                  <li key={r.title}>{r.page ? (
+                    <Link className="mega-item plain" to={r.page} onClick={close}><span><strong>{r.title}</strong><small>{r.text}</small></span><ArrowRight className="nav-arrow" aria-hidden="true" /></Link>
+                  ) : (
+                    <a className="mega-item plain" href="/#hero-heading" onClick={close}><span><strong>{r.title}</strong><small>{r.text}</small></span><ArrowRight className="nav-arrow" aria-hidden="true" /></a>
+                  )}</li>
                 ))}
               </ul>
             </div>
@@ -119,7 +135,7 @@ export function SiteNav() {
             <li>
               <button type="button" className="mobile-item" aria-expanded={mobileSection === "resources"} onClick={() => setMobileSection((s) => (s === "resources" ? null : "resources"))}>Resources <ChevronDown aria-hidden="true" /></button>
               {mobileSection === "resources" && (
-                <ul className="mobile-sub">{resources.map((r) => (<li key={r.title}><a href="/#hero-heading" onClick={close}>{r.title}</a></li>))}</ul>
+                <ul className="mobile-sub">{resources.map((r) => (<li key={r.title}>{r.page ? <Link to={r.page} onClick={close}>{r.title}</Link> : <a href="/#hero-heading" onClick={close}>{r.title}</a>}</li>))}</ul>
               )}
             </li>
           </ul>
