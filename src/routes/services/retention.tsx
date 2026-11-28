@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteNav } from "@/components/site-nav";
 import { RetentionHero } from "@/components/retention-hero";
+import { TrustStrip } from "@/components/trust-strip";
 import { SiteFooter } from "@/components/site-footer";
 
 const title = "Retention Marketing — Theorem Team";
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/services/retention")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://theoremteam.lovable.app/services/retention" }],
   }),
@@ -24,7 +26,7 @@ function RetentionPage() {
   return (
     <div className="theorem-page">
       <SiteNav />
-      <main className="aie-page"><RetentionHero /></main><SiteFooter />
+      <main className="aie-page"><RetentionHero /><TrustStrip /></main><SiteFooter />
     </div>
   );
 }
