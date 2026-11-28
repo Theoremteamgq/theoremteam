@@ -24,6 +24,7 @@ import { Route as PrivacyPolicyDataAgreementForSuperiorSolutionsRouteImport } fr
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRouteImport } from './routes/refund-policy-non-refundable-services-and-conditions-theorem-team'
 import { Route as RoiCalculatorRouteImport } from './routes/roi-calculator'
+import { Route as ShopifyBuildRouteImport } from './routes/shopify-build'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
 import { Route as TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRouteImport } from './routes/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
@@ -107,6 +108,11 @@ const RoiCalculatorRoute = RoiCalculatorRouteImport.update({
   path: '/roi-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopifyBuildRoute = ShopifyBuildRouteImport.update({
+  id: '/shopify-build',
+  path: '/shopify-build',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -152,6 +158,7 @@ export interface FileRoutesByFullPath {
   '/refund-policy': typeof RefundPolicyRoute
   '/refund-policy-non-refundable-services-and-conditions-theorem-team': typeof RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute
   '/roi-calculator': typeof RoiCalculatorRoute
+  '/shopify-build': typeof ShopifyBuildRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
@@ -174,6 +181,7 @@ export interface FileRoutesByTo {
   '/refund-policy': typeof RefundPolicyRoute
   '/refund-policy-non-refundable-services-and-conditions-theorem-team': typeof RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute
   '/roi-calculator': typeof RoiCalculatorRoute
+  '/shopify-build': typeof ShopifyBuildRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
@@ -197,6 +205,7 @@ export interface FileRoutesById {
   '/refund-policy': typeof RefundPolicyRoute
   '/refund-policy-non-refundable-services-and-conditions-theorem-team': typeof RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute
   '/roi-calculator': typeof RoiCalculatorRoute
+  '/shopify-build': typeof ShopifyBuildRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
@@ -221,6 +230,7 @@ export interface FileRouteTypes {
     | '/refund-policy'
     | '/refund-policy-non-refundable-services-and-conditions-theorem-team'
     | '/roi-calculator'
+    | '/shopify-build'
     | '/sitemap.xml'
     | '/terms-and-conditions'
     | '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
@@ -243,6 +253,7 @@ export interface FileRouteTypes {
     | '/refund-policy'
     | '/refund-policy-non-refundable-services-and-conditions-theorem-team'
     | '/roi-calculator'
+    | '/shopify-build'
     | '/sitemap.xml'
     | '/terms-and-conditions'
     | '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
@@ -265,6 +276,7 @@ export interface FileRouteTypes {
     | '/refund-policy'
     | '/refund-policy-non-refundable-services-and-conditions-theorem-team'
     | '/roi-calculator'
+    | '/shopify-build'
     | '/sitemap.xml'
     | '/terms-and-conditions'
     | '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
@@ -288,6 +300,7 @@ export interface RootRouteChildren {
   RefundPolicyRoute: typeof RefundPolicyRoute
   RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute: typeof RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute
   RoiCalculatorRoute: typeof RoiCalculatorRoute
+  ShopifyBuildRoute: typeof ShopifyBuildRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute: typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
@@ -402,6 +415,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoiCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shopify-build': {
+      id: '/shopify-build'
+      path: '/shopify-build'
+      fullPath: '/shopify-build'
+      preLoaderRoute: typeof ShopifyBuildRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -458,6 +478,7 @@ const rootRouteChildren: RootRouteChildren = {
   RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute:
     RefundPolicyNonRefundableServicesAndConditionsTheoremTeamRoute,
   RoiCalculatorRoute: RoiCalculatorRoute,
+  ShopifyBuildRoute: ShopifyBuildRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsAndConditionsRoute: TermsAndConditionsRoute,
   TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute:

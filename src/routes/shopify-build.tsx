@@ -1,0 +1,27 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { SiteNav } from "@/components/site-nav";
+import { ShopifyBuildHero } from "@/components/shopify-build-hero";
+import { SiteFooter } from "@/components/site-footer";
+
+export const Route = createFileRoute("/shopify-build")({
+  head: () => ({
+    meta: [
+      { title: "Shopify Build — Theorem Team" },
+      { name: "description", content: "We design and build Shopify stores, landing pages, and custom features made to perform." },
+      { property: "og:title", content: "Shopify Build — Theorem Team" },
+      { property: "og:description", content: "The Shopify agency that builds to sell." },
+      { property: "og:type", content: "website" },
+    ],
+  }),
+  component: ShopifyBuildPage,
+});
+
+function ShopifyBuildPage() {
+  return (
+    <div className="theorem-page">
+      <SiteNav />
+      <main><ShopifyBuildHero /></main>
+      <SiteFooter />
+    </div>
+  );
+}

@@ -1764,3 +1764,22 @@ html:has(.legal-page) { scroll-behavior: smooth; }
   .prebuilt-faq-item * { animation: none; transition: none; }
 }
 @keyframes prebuilt-image-in { from { opacity: .35; } to { opacity: 1; } }
+
+/* Shopify Build service page hero */
+.sb-hero { background-color: #F7F7F5; background-image: linear-gradient(rgb(17 16 22 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(17 16 22 / 0.045) 1px, transparent 1px); background-size: 52px 52px; background-position: center top; color: #111016; text-align: center; padding: clamp(120px, 14vw, 170px) 24px clamp(80px, 9vw, 120px); display: flex; flex-direction: column; align-items: center; }
+.sb-pill { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 clamp(28px, 3vw, 40px); padding: 8px 16px; background: #FFFFFF; border: 1px solid rgb(17 16 22 / 0.16); border-radius: 999px; font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; }
+.sb-pill img { width: 18px; height: 18px; }
+.sb-pill-divider { width: 1px; height: 14px; background: rgb(17 16 22 / 0.22); }
+.sb-eyebrow { font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: 0.18em; margin: 0 0 clamp(20px, 2vw, 28px); }
+.sb-heading { font-family: var(--font-sans); font-weight: 800; font-size: clamp(44px, 7vw, 112px); line-height: 0.94; letter-spacing: -0.035em; margin: 0 auto clamp(24px, 2.6vw, 34px); max-width: 1240px; }
+.sb-copy { font-family: var(--font-sans); color: #4A4A48; font-size: clamp(15px, 1.35vw, 18px); line-height: 1.6; max-width: 720px; margin: 0 auto clamp(32px, 3.4vw, 44px); }
+.sb-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #8DC63F; color: #111016; font-family: var(--font-sans); font-weight: 800; font-size: 15px; letter-spacing: 0.06em; padding: 18px 30px; border-radius: 12px; text-decoration: none; transition: transform 0.2s ease; }
+.sb-cta:hover { transform: translateY(-2px); }
+.sb-cta-arrow { transition: transform 0.2s ease; }
+.sb-cta:hover .sb-cta-arrow { transform: translateX(4px); }
+.sb-proof { font-family: var(--font-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #4A4A48; margin: clamp(24px, 2.6vw, 32px) 0 0; }
+@media (max-width: 640px) {
+  .sb-heading { font-size: clamp(40px, 11.5vw, 56px); }
+  .sb-cta { width: 100%; max-width: 420px; }
+  .sb-proof { font-size: 11px; letter-spacing: 0.12em; }
+}
