@@ -1,9 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { RoiCalculator } from "@/components/roi-calculator";
-import { Button } from "@/components/ui/button";
+import { FinalCtaSection } from "@/components/final-cta-section";
 
 const title = "Shopify ROI Calculator | Calculate Ecommerce Revenue Potential | Theorem Team";
 const description = "Use Theorem Team's free Shopify ROI Calculator to estimate potential revenue changes from improving conversion rate and average order value.";
@@ -65,12 +64,7 @@ function RoiCalculatorPage() {
           </ul>
         </section>
 
-        <section className="roi-cro-cta" aria-labelledby="roi-cro-heading">
-          <p className="about-hero-eyebrow">READY TO FIND YOUR REAL OPPORTUNITIES?</p>
-          <h2 id="roi-cro-heading">YOUR STORE MIGHT HAVE MORE ROOM TO GROW.</h2>
-          <p>We'll look at your Shopify experience, identify the biggest opportunities, and help you prioritize what to fix first.</p>
-          <Button asChild variant="project"><Link to="/contact">START A CRO SPRINT <ArrowRight aria-hidden="true" /></Link></Button>
-        </section>
+        <FinalCtaSection />
       </main>
       <SiteFooter />
     </div>

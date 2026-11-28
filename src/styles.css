@@ -1068,11 +1068,6 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .roi-context li:first-child { border-left: 0; }
 .roi-context h3 { margin: 0 0 12px; font-size: 13px; font-weight: 800; letter-spacing: .08em; }
 .roi-context li p { margin: 0; color: var(--muted-foreground); font-size: 15px; line-height: 1.6; }
-.roi-cro-cta { max-width: 1160px; margin: 0 auto clamp(80px, 10vw, 128px); padding: clamp(56px, 7vw, 88px) 32px; border: 1px solid var(--foreground); border-radius: 24px; background: var(--soft-lime); text-align: center; }
-.roi-cro-cta .about-hero-eyebrow { margin-bottom: 20px; }
-.roi-cro-cta h2 { max-width: 920px; margin: 0 auto 24px; font-size: clamp(38px, 5.4vw, 72px); font-weight: 800; line-height: .98; letter-spacing: -.035em; }
-.roi-cro-cta > p:not(.about-hero-eyebrow) { max-width: 680px; margin: 0 auto 32px; color: var(--muted-foreground); font-size: 17px; line-height: 1.65; }
-@media (max-width: 1160px) { .roi-cro-cta { margin-left: 20px; margin-right: 20px; } }
 @media (max-width: 900px) {
   .roi-calculator-shell { max-width: 680px; grid-template-columns: minmax(0, 1fr); }
   .roi-results { border-top: 1px solid var(--foreground); border-left: 0; }
@@ -1097,7 +1092,6 @@ html:has(.legal-page) { scroll-behavior: smooth; }
   .roi-context ul { grid-template-columns: minmax(0, 1fr); }
   .roi-context li { border-top: 1px solid var(--foreground); border-left: 0; }
   .roi-context li:first-child { border-top: 0; }
-  .roi-cro-cta { margin: 0 16px 72px; padding: 52px 22px; border-radius: 18px; }
 }
 @media (max-width: 380px) {
   .roi-inputs, .roi-results { padding: 24px 16px; }
