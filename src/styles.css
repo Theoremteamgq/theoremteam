@@ -2168,3 +2168,37 @@ html:has(.legal-page) { scroll-behavior: smooth; }
   .aie-build-item { transition: none; }
   .aie-build-item:hover { transform: none; box-shadow: none; }
 }
+
+/* AI Ecom editorial comparison */
+.aie-compare { --compare-ink: var(--cta-ink); --compare-paper: var(--background); --compare-rule: var(--border); --compare-inverse: var(--card); --compare-dark-rule: color-mix(in oklab, var(--compare-inverse) 18%, var(--compare-ink)); background-color: var(--compare-paper); background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 52px 52px; color: var(--compare-ink); padding: 84px 24px 110px; border-top: 1px solid var(--compare-rule); }
+.aie-compare-inner { max-width: 1180px; margin-inline: auto; }
+.aie-compare-head { max-width: 920px; margin: 0 auto 64px; text-align: center; }
+.aie-compare-eyebrow { margin: 0 0 20px; font-size: 11px; font-weight: 800; letter-spacing: 0; color: var(--muted-foreground); }
+.aie-compare-head h2 { margin: 0; font-size: 52px; line-height: 1.05; font-weight: 800; letter-spacing: 0; }
+.aie-compare-head > p:last-child { max-width: 640px; margin: 24px auto 0; color: var(--muted-foreground); font-size: 16px; line-height: 1.65; }
+.aie-compare-scroll { overflow-x: auto; overscroll-behavior-inline: contain; padding-block: 14px; scrollbar-width: thin; scrollbar-color: var(--primary) var(--compare-rule); }
+.aie-compare-scroll:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+.aie-compare-table { width: 100%; min-width: 960px; border-collapse: separate; border-spacing: 0; table-layout: fixed; text-align: left; font-family: var(--font-sans); }
+.aie-compare-label-col { width: 19%; }
+.aie-compare-theorem-col { width: 31%; }
+.aie-compare-table th, .aie-compare-table td { padding: 22px 18px; background: var(--compare-paper); border-bottom: 1px solid var(--compare-rule); vertical-align: middle; }
+.aie-compare-table thead th, .aie-compare-table thead td { height: 84px; border-top: 1px solid var(--compare-ink); font-size: 15px; font-weight: 800; }
+.aie-compare-table tr > :first-child { border-left: 1px solid var(--compare-ink); }
+.aie-compare-table thead tr > :first-child { border-top-left-radius: 20px; }
+.aie-compare-table tbody tr:last-child > :first-child { border-bottom-left-radius: 20px; }
+.aie-compare-table tbody tr:last-child > * { border-bottom: 1px solid var(--compare-ink); }
+.aie-compare-table tbody th { font-size: 11px; line-height: 1.5; font-weight: 800; letter-spacing: 0; }
+.aie-compare-table tbody td { font-size: 14px; line-height: 1.5; }
+.aie-compare-value { display: flex; gap: 10px; align-items: flex-start; }
+.aie-compare-value svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--muted-foreground); stroke-width: 1.25; }
+.aie-compare-table .aie-compare-us { background: var(--compare-ink); color: var(--compare-inverse); border-color: var(--compare-dark-rule); font-weight: 700; padding-inline: 22px; }
+.aie-compare-table thead .aie-compare-us { border-radius: 20px 20px 0 0; border-top-color: var(--compare-ink); }
+.aie-compare-us img { display: block; width: 128px; height: auto; filter: brightness(0) invert(1); }
+.aie-compare-us .aie-compare-value svg { color: var(--compare-ink); fill: var(--primary); stroke-width: 2; }
+.aie-compare-table tbody tr:last-child .aie-compare-us { border-radius: 0 0 20px 20px; }
+@media (max-width: 767px) {
+  .aie-compare { padding: 62px 18px 72px; }
+  .aie-compare-head { margin-bottom: 36px; }
+  .aie-compare-head h2 { font-size: 32px; }
+  .aie-compare-head > p:last-child { font-size: 15px; }
+}

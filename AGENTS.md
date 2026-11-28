@@ -62,3 +62,4 @@ use the editor.
 - Shopify Build page: /shopify-build, hero in shopify-build-hero.tsx.
 
 - Render the AI Ecom build-section character from its transparent asset pointer with CSS-only looping motion and a reduced-motion stop; this preserves the artwork and keeps motion separate from service copy.
+- Keep the AI Ecom comparison in a separate semantic table component with a horizontally scrollable wrapper; this preserves row-header associations and the highlighted column on mobile.

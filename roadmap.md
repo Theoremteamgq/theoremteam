@@ -189,3 +189,7 @@
 ## AI Ecom playful character
 - [x] Replace the build-section diagram with the transparent lime character and gentle looping motion.
 - [x] Verify image loading, animation, reduced-motion and desktop/phone containment.
+
+## AI Ecom comparison
+- [x] Add only the supplied six-row comparison after What We Build, with the dark branded column and original logo artwork.
+- [x] Verify desktop/phone readability, horizontal table scrolling and page containment.

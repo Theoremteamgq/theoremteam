@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AiEcomHero } from "@/components/ai-ecom-hero";
 import { AiEcomWhatWeBuild } from "@/components/ai-ecom-what-we-build";
+import { AiEcomComparison } from "@/components/ai-ecom-comparison";
 import { SiteNav } from "@/components/site-nav";
 import { TrustStrip } from "@/components/trust-strip";
 
@@ -26,7 +27,7 @@ function AiEcomPage() {
   return (
     <div className="theorem-page">
       <SiteNav />
-      <main className="aie-page"><AiEcomHero /><TrustStrip /><AiEcomWhatWeBuild /></main>
+      <main className="aie-page"><AiEcomHero /><TrustStrip /><AiEcomWhatWeBuild /><AiEcomComparison /></main>
     </div>
   );
 }
