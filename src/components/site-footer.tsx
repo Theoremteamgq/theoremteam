@@ -9,10 +9,10 @@ import lovablePartner from "@/assets/lovable-partner-mono.svg.asset.json";
 import klaviyoPartner from "@/assets/klaviyo-partner-mono.png.asset.json";
 import { socialProfiles } from "@/components/social-profiles-data";
 
-type FooterItem = { label: string; anchor?: string; page?: "/case-studies" | "/about" | "/terms-and-conditions" | "/privacy-policy" | "/refund-policy" | "/contact" | "/faq" | "/roi-calculator" | "/partners" | "/find-review-us" | "/awards" | "/pre-built-store"; enquiry?: boolean };
-const groups: { heading: string; items: FooterItem[] }[] = [
+type FooterItem = { label: string; anchor?: string; page?: "/case-studies" | "/about" | "/terms-and-conditions" | "/privacy-policy" | "/refund-policy" | "/contact" | "/faq" | "/roi-calculator" | "/partners" | "/find-review-us" | "/awards" | "/pre-built-store" | "/shopify-build"; enquiry?: boolean };
+export const groups: { heading: string; items: FooterItem[] }[] = [
   { heading: "SERVICES", items: [
-    { label: "Shopify Build", anchor: "services-heading" },
+    { label: "Shopify Build", page: "/shopify-build" },
     { label: "Landing Pages", anchor: "services-heading" },
     { label: "AI Ecom", anchor: "services-heading" },
     { label: "Retention", anchor: "services-heading" },

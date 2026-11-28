@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Bot, ChevronDown, LayoutTemplate, Menu, MousePointerClick, RefreshCcw, ShoppingBag, X } from "lucide-react";
+import { ArrowRight, Bot, ChevronDown, LayoutTemplate, Menu, MousePointerClick, RefreshCcw, ShoppingBag, X, type LucideIcon } from "lucide-react";
 import logoAsset from "@/assets/theorem-team-logo.png.asset.json";
 import { featuredWork } from "@/components/featured-work-data";
 
-const services = [
-  { title: "SHOPIFY BUILD", icon: ShoppingBag, text: "Design and development of high-performing Shopify stores." },
+type Service = { title: string; icon: LucideIcon; text: string; page?: "/shopify-build" };
+export const services: Service[] = [
+  { title: "SHOPIFY BUILD", icon: ShoppingBag, text: "Design and development of high-performing Shopify stores.", page: "/shopify-build" },
   { title: "LANDING PAGES", icon: LayoutTemplate, text: "Conversion-focused pages built around your offer and traffic." },
   { title: "AI ECOM", icon: Bot, text: "AI-powered systems and automation for ecommerce teams." },
   { title: "RETENTION", icon: RefreshCcw, text: "Systems designed to increase repeat purchases and customer value." },
@@ -72,8 +73,12 @@ export function SiteNav() {
               <div className="mega-list">
                 <p className="nav-panel-label">SERVICES</p>
                 <ul>
-                  {services.map(({ title, icon: Icon, text }) => (
-                    <li key={title}><a className="mega-item" href="/#services-heading" onClick={close}><Icon aria-hidden="true" strokeWidth={1.6} /><span><strong>{title}</strong><small>{text}</small></span><ArrowRight className="nav-arrow" aria-hidden="true" /></a></li>
+                  {services.map(({ title, icon: Icon, text, page }) => (
+                    <li key={title}>{page ? (
+                      <Link className="mega-item" to={page} onClick={close}><Icon aria-hidden="true" strokeWidth={1.6} /><span><strong>{title}</strong><small>{text}</small></span><ArrowRight className="nav-arrow" aria-hidden="true" /></Link>
+                    ) : (
+                      <a className="mega-item" href="/#services-heading" onClick={close}><Icon aria-hidden="true" strokeWidth={1.6} /><span><strong>{title}</strong><small>{text}</small></span><ArrowRight className="nav-arrow" aria-hidden="true" /></a>
+                    )}</li>
                   ))}
                 </ul>
               </div>
@@ -119,7 +124,11 @@ export function SiteNav() {
               <button type="button" className="mobile-item" aria-expanded={mobileSection === "services"} onClick={() => setMobileSection((s) => (s === "services" ? null : "services"))}>Services <ChevronDown aria-hidden="true" /></button>
               {mobileSection === "services" && (
                 <ul className="mobile-sub">
-                  {services.map(({ title, icon: Icon }) => (<li key={title}><a href="/#services-heading" onClick={close}><Icon aria-hidden="true" strokeWidth={1.6} />{title}</a></li>))}
+                  {services.map(({ title, icon: Icon, page }) => (<li key={title}>{page ? (
+                    <Link to={page} onClick={close}><Icon aria-hidden="true" strokeWidth={1.6} />{title}</Link>
+                  ) : (
+                    <a href="/#services-heading" onClick={close}><Icon aria-hidden="true" strokeWidth={1.6} />{title}</a>
+                  )}</li>))}
                 </ul>
               )}
             </li>
