@@ -1930,3 +1930,13 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .sbo-arch .is-link { border: none; font-weight: 700; }
 @media (max-width: 1000px) { .sbo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .sbo-grid { grid-template-columns: 1fr; gap: 16px; } }
+
+/* Shopify Build: store strip */
+.sbs { background: #F7F7F5; padding: clamp(24px, 4vw, 56px) 0 clamp(60px, 7vw, 100px); overflow: hidden; }
+.sbs-track { display: flex; width: max-content; animation: sbs-scroll 60s linear infinite; }
+.sbs:hover .sbs-track { animation-play-state: paused; }
+.sbs-seq { list-style: none; margin: 0; padding: 0 0 0 20px; display: flex; gap: 20px; }
+.sbs-seq li { flex: none; width: clamp(200px, 22vw, 300px); aspect-ratio: 347 / 590; border: 1px solid #111016; border-radius: 18px; overflow: hidden; background: #FFFFFF; }
+.sbs-seq img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+@keyframes sbs-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .sbs { overflow-x: auto; } .sbs-track { animation: none; } .sbs-seq[aria-hidden] { display: none; } }
