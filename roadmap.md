@@ -237,3 +237,8 @@
 - [x] Add the supplied centered heading, introduction, three problem cards and closing statement after the trust strip.
 - [x] Create minimal acquisition, lifecycle segmentation and repeat-purchase journey illustrations using the existing brand system.
 - [x] Verify the supplied content, desktop three-card layout, phone stacking and page containment.
+
+## Retention What We Build
+- [x] Add the six supplied Retention system cards directly after the Problem section.
+- [x] Create compact custom ecommerce UI illustrations and TEST IDEA rows using the existing brand system.
+- [x] Verify desktop 3×2, tablet 2×3 and mobile single-column layouts, content and page containment.

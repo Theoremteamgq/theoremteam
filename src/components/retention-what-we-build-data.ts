@@ -1,0 +1,58 @@
+export const retentionWhatWeBuildContent = {
+  eyebrow: "WHAT WE BUILD",
+  heading: [
+    "RETENTION SYSTEMS THAT TURN",
+    "FIRST PURCHASES INTO REPEAT REVENUE.",
+  ],
+  intro: "We build the systems behind customer retention — from lifecycle journeys and automation to win-back campaigns and repeat-purchase strategies.",
+  cards: [
+    {
+      number: "01",
+      category: "CUSTOMER JOURNEYS",
+      title: "Map The Journey Beyond The First Purchase",
+      description: "We design the customer journey from first order to repeat purchase, identifying where engagement drops and where retention opportunities exist.",
+      testIdea: "A post-purchase journey built around what the customer actually bought.",
+      visual: "journey",
+    },
+    {
+      number: "02",
+      category: "EMAIL & AUTOMATION",
+      title: "Turn Customer Moments Into Automated Flows",
+      description: "We build lifecycle automation that responds to customer behavior, purchase history, and intent instead of sending the same message to everyone.",
+      testIdea: "A behavior-based flow triggered by the customer's last purchase.",
+      visual: "automation",
+    },
+    {
+      number: "03",
+      category: "WIN-BACK",
+      title: "Bring Back Customers Before They're Gone",
+      description: "We identify customers who are drifting away and create targeted win-back experiences designed to give them a reason to return.",
+      testIdea: "A win-back sequence triggered by customer inactivity.",
+      visual: "winback",
+    },
+    {
+      number: "04",
+      category: "REPEAT PURCHASES",
+      title: "Give Customers A Reason To Buy Again",
+      description: "We use purchase timing, product relationships, and customer behavior to create smarter opportunities for the next order.",
+      testIdea: "A product recommendation based on what the customer bought last.",
+      visual: "products",
+    },
+    {
+      number: "05",
+      category: "SEGMENTATION",
+      title: "Stop Treating Every Customer The Same",
+      description: "We create useful customer segments based on purchase behavior, engagement, value, product interest, and lifecycle stage.",
+      testIdea: "A retention campaign built specifically for high-value customers.",
+      visual: "segments",
+    },
+    {
+      number: "06",
+      category: "RETENTION ANALYTICS",
+      title: "Know What's Actually Driving Repeat Revenue",
+      description: "We track the numbers behind retention so you can understand repeat purchase behavior, customer value, flow performance, and revenue contribution.",
+      testIdea: "A retention dashboard focused on revenue, not vanity metrics.",
+      visual: "analytics",
+    },
+  ],
+} as const;
