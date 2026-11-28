@@ -193,3 +193,7 @@
 ## AI Ecom comparison
 - [x] Add only the supplied six-row comparison after What We Build, with the dark branded column and original logo artwork.
 - [x] Verify desktop/phone readability, horizontal table scrolling and page containment.
+
+## AI Ecom recognition
+- [x] Reuse the existing recognition panel and supplied award marquee after the comparison.
+- [x] Verify award loading, continuous motion and desktop/phone containment.

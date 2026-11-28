@@ -2170,6 +2170,8 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 }
 
 /* AI Ecom editorial comparison */
+.aie-page .recognition-section { background-color: var(--background); background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 52px 52px; }
+.aie-page .recognition-editorial h2, .aie-page .recognition-eyebrow { letter-spacing: 0; }
 .aie-compare { --compare-ink: var(--cta-ink); --compare-paper: var(--background); --compare-rule: var(--border); --compare-inverse: var(--card); --compare-dark-rule: color-mix(in oklab, var(--compare-inverse) 18%, var(--compare-ink)); background-color: var(--compare-paper); background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 52px 52px; color: var(--compare-ink); padding: 84px 24px 110px; border-top: 1px solid var(--compare-rule); }
 .aie-compare-inner { max-width: 1180px; margin-inline: auto; }
 .aie-compare-head { max-width: 920px; margin: 0 auto 64px; text-align: center; }
