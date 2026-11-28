@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { RetentionPlatforms } from "@/components/retention-platforms";
 import klaviyoBadge from "@/assets/klaviyo-partner-badge.png.asset.json";
 
 export const retentionHeroLinks = { primary: "/build-with-us", secondary: "/contact" } as const;
@@ -57,6 +58,8 @@ export function RetentionHero() {
             </div>
           </div>
         </div>
+
+        <RetentionPlatforms />
       </div>
     </section>
   );

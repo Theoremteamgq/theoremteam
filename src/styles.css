@@ -2213,8 +2213,9 @@ html:has(.aie-page) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:has(.aie-page) { scroll-behavior: auto; } }
 
 /* Retention hero visual (reuses .aie-hero layout) */
-.ret-hero-inner { grid-template-areas: "copy video"; }
+.ret-hero-inner { grid-template-areas: "copy video" "tools video"; }
 .ret-visual { display: grid; align-items: center; }
+.ret-platforms .aie-tools-sequence img { max-width: 150px; }
 .ret-system { display: grid; gap: 12px; padding: 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); box-shadow: 0 24px 50px -36px color-mix(in oklab, var(--foreground) 40%, transparent); }
 .ret-card { min-width: 0; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--background); }
 .ret-label { margin: 0 0 6px; color: var(--muted-foreground); font-size: 9px; font-weight: 750; letter-spacing: 0; }
@@ -2247,7 +2248,7 @@ html:has(.aie-page) { scroll-behavior: smooth; }
 .ret-spark { display: flex; align-items: flex-end; gap: 5px; height: 36px; }
 .ret-spark i { flex: 1; border-radius: 3px 3px 0 0; background: color-mix(in oklab, var(--foreground) 14%, transparent); }
 .ret-spark i:last-child { background: var(--primary); }
-@media (max-width: 900px) { .ret-hero-inner { grid-template-areas: "copy" "video"; } .ret-visual { aspect-ratio: auto; max-height: none; } }
+@media (max-width: 900px) { .ret-hero-inner { grid-template-areas: "copy" "video" "tools"; } .ret-visual { aspect-ratio: auto; max-height: none; } }
 @media (max-width: 640px) {
   .ret-system { padding: 12px; gap: 10px; }
   .ret-journey li { font-size: 7.5px; }

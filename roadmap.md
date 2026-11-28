@@ -224,3 +224,7 @@
 ## AI Ecom Explore button
 - [x] Point EXPLORE AI ECOM at the What We Build section so it scrolls down the page.
 - [x] Verify the scroll lands on the section on desktop and phone, with reduced motion respected.
+
+## Retention platform marks
+- [x] Add the owner-named platform marks to the Retention hero as a single-ink scrolling row under a divider.
+- [x] Verify all nine marks load and the row reads correctly on desktop and phone, with reduced motion respected.
