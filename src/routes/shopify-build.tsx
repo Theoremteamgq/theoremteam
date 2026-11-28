@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteNav } from "@/components/site-nav";
 import { ShopifyBuildHero } from "@/components/shopify-build-hero";
+import { BrandLogosSection } from "@/components/brand-logos-section";
 import { SiteFooter } from "@/components/site-footer";
 
 export const Route = createFileRoute("/shopify-build")({
@@ -20,7 +21,7 @@ function ShopifyBuildPage() {
   return (
     <div className="theorem-page">
       <SiteNav />
-      <main><ShopifyBuildHero /></main>
+      <main><ShopifyBuildHero /><BrandLogosSection /></main>
       <SiteFooter />
     </div>
   );
