@@ -8,7 +8,7 @@ import { ShopifyBuildOffers } from "@/components/shopify-build-offers";
 import { ShopifyBuildStoreStrip } from "@/components/shopify-build-store-strip";
 import { ShopifyBuildStack } from "@/components/shopify-build-stack";
 import { ShopifyBuildCompare } from "@/components/shopify-build-compare";
-import { ShopifyBuildAwards } from "@/components/shopify-build-awards";
+import { RecognitionSection } from "@/components/recognition-section";
 import { FaqSection } from "@/components/faq-section";
 import { shopifyBuildFaqItems } from "@/components/shopify-build-faq-data";
 import { FinalCtaSection } from "@/components/final-cta-section";
@@ -31,7 +31,7 @@ function ShopifyBuildPage() {
   return (
     <div className="theorem-page">
       <SiteNav />
-      <main><ShopifyBuildHero /><BrandLogosSection /><ShopifyBuildPainPoints /><ShopifyBuildProcess /><ShopifyBuildOffers /><ShopifyBuildStoreStrip /><ShopifyBuildStack /><ShopifyBuildCompare /><ShopifyBuildAwards /><FaqSection items={shopifyBuildFaqItems} contactLink id="shopify-build-faq" /><FinalCtaSection /></main>
+      <main><ShopifyBuildHero /><BrandLogosSection /><ShopifyBuildPainPoints /><ShopifyBuildProcess /><ShopifyBuildOffers /><ShopifyBuildStoreStrip /><ShopifyBuildStack /><ShopifyBuildCompare /><RecognitionSection /><FaqSection items={shopifyBuildFaqItems} contactLink id="shopify-build-faq" /><FinalCtaSection /></main>
       <SiteFooter />
     </div>
   );
