@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Instagram, Linkedin, Youtube } from "lucide-react";
+import { ArrowRight, Instagram, Linkedin, Youtube, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ShopifyPartnerBadge } from "@/components/shopify-partner-badge";
@@ -35,6 +35,12 @@ const groups: { heading: string; items: FooterItem[] }[] = [
   ] },
 ];
 
+const socials: { name: string; icon: LucideIcon; href: string | null }[] = [
+  { name: "Instagram", icon: Instagram, href: socialProfiles.Instagram },
+  { name: "YouTube", icon: Youtube, href: socialProfiles.YouTube },
+  { name: "LinkedIn", icon: Linkedin, href: socialProfiles.LinkedIn },
+];
+
 export function SiteFooter() {
   const [unavailable, setUnavailable] = useState<string | null>(null);
   function footerLink(item: FooterItem) {
@@ -57,10 +63,7 @@ export function SiteFooter() {
               <small id="newsletter-status">Subscriptions opening soon.</small>
             </div>
             <div className="footer-socials" aria-label="Social profiles">
-              {[
-                { name: "Instagram", icon: Instagram, href: socialProfiles.Instagram },
-                { name: "YouTube", icon: Youtube, href: socialProfiles.YouTube }, { name: "LinkedIn", icon: Linkedin, href: socialProfiles.LinkedIn },
-              ].map(({ name, icon: Icon, href }) => (
+              {socials.map(({ name, icon: Icon, href }) => (
                 <span key={name} title={href ? name : `${name} profile coming soon`}>{href ? <Button asChild variant="outline" size="icon"><a href={href} target="_blank" rel="noopener noreferrer" aria-label={name}><Icon aria-hidden="true" /></a></Button> : <Button variant="outline" size="icon" disabled aria-label={name}><Icon aria-hidden="true" /></Button>}</span>
               ))}
               <span title="X" className="footer-social-x"><Button asChild variant="outline" size="icon"><a href={socialProfiles.X} target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22H17l-4.9-7.4L5.6 22H2.4l8.2-9.5L.8 2h6.4l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.2 4H4.4l13.4 16Z" fill="currentColor" /></svg></a></Button></span>
