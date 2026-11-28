@@ -5,7 +5,6 @@ import { BrandLogosSection } from "@/components/brand-logos-section";
 import { ShopifyBuildPainPoints } from "@/components/shopify-build-pain-points";
 import { ShopifyBuildProcess } from "@/components/shopify-build-process";
 import { ShopifyBuildOffers } from "@/components/shopify-build-offers";
-import { ShopifyBuildStoreStrip } from "@/components/shopify-build-store-strip";
 import { ShopifyBuildStack } from "@/components/shopify-build-stack";
 import { ShopifyBuildCompare } from "@/components/shopify-build-compare";
 import { RecognitionSection } from "@/components/recognition-section";
@@ -38,7 +37,6 @@ function LandingPagesPage() {
         <ShopifyBuildPainPoints content={landingPainPoints} />
         <ShopifyBuildProcess content={landingProcess} />
         <ShopifyBuildOffers content={{ heading: ["SIX KINDS OF LANDING PAGES", "WE BUILD MOST."], eyebrow: "WHAT WE BUILD", intro: "Focused Shopify landing pages built around different traffic sources, offers, and customer journeys.", offers: landingOffers }} />
-        <ShopifyBuildStoreStrip ariaLabel="Shopify landing pages and stores we've designed" />
         <ShopifyBuildStack items={landingStack} intro="We keep the landing-page stack focused so every tool has a purpose — from structuring and designing the experience to building and refining it for Shopify." />
         <ShopifyBuildCompare content={landingComparison} />
         <RecognitionSection />
