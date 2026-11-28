@@ -1,7 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import shopifyAsset from "@/assets/shopify.svg.asset.json";
 import { SiteNav } from "@/components/site-nav";
 import { ShopifyPartnerBadge } from "@/components/shopify-partner-badge";
@@ -52,7 +52,7 @@ function Index() {
               <p className="hero-copy">We design, build, and optimize high-performing Shopify experiences engineered to increase conversions, improve customer retention, and help ambitious ecommerce brands scale.</p>
               <div className="hero-actions">
                 <Button asChild variant="project" className="hero-cta"><Link to="/build-with-us" aria-label="BUILD WITH US →">BUILD WITH US <ArrowRight aria-hidden="true" /></Link></Button>
-                <DialogTrigger asChild><Button variant="audit" className="hero-cta">FREE AUDIT</Button></DialogTrigger>
+                <Button asChild variant="audit" className="hero-cta"><Link to="/free-shopify-audit">FREE AUDIT</Link></Button>
               </div>
             </div>
             <CommerceVisual />

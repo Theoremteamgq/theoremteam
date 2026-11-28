@@ -65,6 +65,57 @@ export type Database = {
         }
         Relationships: []
       }
+      free_audit_requests: {
+        Row: {
+          biggest_problem: string
+          brand_name: string
+          consent: boolean
+          created_at: string
+          email: string
+          help_with: string[]
+          id: string
+          name: string
+          phone: string
+          revenue: string
+          sells: string
+          shopify_url: string
+          traffic: string
+          valuable_outcome: string
+        }
+        Insert: {
+          biggest_problem?: string
+          brand_name: string
+          consent: boolean
+          created_at?: string
+          email: string
+          help_with?: string[]
+          id: string
+          name: string
+          phone?: string
+          revenue?: string
+          sells: string
+          shopify_url: string
+          traffic?: string
+          valuable_outcome?: string
+        }
+        Update: {
+          biggest_problem?: string
+          brand_name?: string
+          consent?: boolean
+          created_at?: string
+          email?: string
+          help_with?: string[]
+          id?: string
+          name?: string
+          phone?: string
+          revenue?: string
+          sells?: string
+          shopify_url?: string
+          traffic?: string
+          valuable_outcome?: string
+        }
+        Relationships: []
+      }
       store_applications: {
         Row: {
           answers: Json

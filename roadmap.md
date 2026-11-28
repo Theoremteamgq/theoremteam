@@ -140,3 +140,8 @@
 - [x] Update package prices to $350 / $550 / $850.
 - [x] Add validated multi-step application, private storage, order review and edit flow before checkout.
 - [x] Verify submission storage, blocked checkout, draft recovery and desktop/mobile layouts.
+
+## Free Shopify Audit
+- [x] Add the dedicated audit page, diagnostic sections and validated private request form.
+- [x] Link homepage FREE AUDIT and include the public page in the sitemap without changing nav/footer.
+- [x] Verify submission, private storage, success state and desktop/mobile layouts.

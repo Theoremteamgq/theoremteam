@@ -58,3 +58,4 @@ use the editor.
 - Contact stays at /contact. BUILD WITH US links to /build-with-us; validated answers save privately via a server function before HubSpot mounts. FREE AUDIT and service cards retain their dialog.
 - Keep the full FAQ at /faq with owner-supplied answers in faq-page-data.ts and a single shared accordion state; this preserves the homepage preview and closes the previous answer across categories.
 - Keep ROI math in src/lib/roi-calculator.ts with numeric tests; Resources menus link to /roi-calculator.
+- Audit forms share validation for safe private saves.

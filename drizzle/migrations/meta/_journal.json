@@ -15,6 +15,13 @@
       "when": 1795857578686,
       "tag": "0001_create_store_applications",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795857984464,
+      "tag": "0002_create_free_audit_requests",
+      "breakpoints": true
     }
   ]
 }

@@ -1447,6 +1447,88 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 @media (max-width: 767px) { .awards-page { padding: 115px 20px 48px; background-size: 60px 60px; } .awards-hero { text-align: left; margin-bottom: 40px; } .awards-hero h1 { font-size: 36px; } .awards-hero > p:last-child { font-size: 15px; } .awards-archive-intro h2 { font-size: 25px; } .awards-year-heading { gap: 12px; padding-bottom: 12px; } .awards-year-heading h3 { font-size: 27px; } .awards-groups { gap: 34px; } .awards-year-group { scroll-margin-top: 105px; } .award-entry { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 24px 20px; } .award-entry-art { width: 155px; height: 165px; } .award-entry-info h3 { font-size: 25px; overflow-wrap: anywhere; } .award-entry-description { font-size: 14px; } .awards-closing h2 { font-size: 30px; } .awards-actions { flex-direction: column; align-items: flex-start; } }
 @media (prefers-reduced-motion: reduce) { .award-entry, .award-entry-link svg { transition: none; transform: none; } .award-entry:hover, .award-entry-link:hover svg { transform: none; } }
 
+/* Free Shopify Audit: an editorial diagnostic request, using the shared site tokens. */
+.audit-page { background: var(--background); color: var(--foreground); }
+.audit-inner { max-width: 1120px; margin: 0 auto; }
+.audit-page .section-eyebrow { margin: 0 0 18px; font-size: 11px; line-height: 1.5; font-weight: 750; letter-spacing: 0; }
+.audit-page h1, .audit-page h2, .audit-page h3 { letter-spacing: 0; }
+.audit-page h2 { margin: 0 0 24px; font-size: 38px; font-weight: 800; line-height: 1.12; }
+.audit-hero { padding: 132px 32px 44px; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 52px 52px; }
+.audit-hero .section-eyebrow { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
+.audit-hero .section-eyebrow img { width: 22px; height: 26px; object-fit: contain; }
+.audit-hero h1 { margin: 0; font-size: 56px; line-height: 1.05; font-weight: 800; }
+.audit-hero-copy { max-width: 850px; margin: 22px 0; font-size: 17px; line-height: 1.6; color: var(--muted-foreground); }
+.audit-hero-action { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.audit-hero-action p { max-width: 280px; margin: 0; font-size: 12px; line-height: 1.6; color: var(--muted-foreground); }
+.audit-request-section { padding: 0 32px 80px; scroll-margin-top: 112px; }
+.audit-form, .audit-success { max-width: 1120px; margin: 0 auto; padding: 42px; border: 1px solid var(--foreground); border-radius: 8px; background: var(--card); }
+.audit-form-header { padding-bottom: 32px; }
+.audit-form-header h2 { font-size: 28px; margin-bottom: 16px; }
+.audit-form-header > p:last-child { max-width: 650px; margin: 0; color: var(--muted-foreground); font-size: 15px; line-height: 1.7; }
+.audit-fieldset { min-width: 0; border: 0; border-top: 1px solid var(--border); margin: 0 0 32px; padding: 24px 0 0; }
+.audit-fieldset legend { display: flex; gap: 14px; align-items: baseline; padding-right: 20px; font-size: 13px; line-height: 1.5; font-weight: 750; }
+.audit-fieldset legend > span { color: var(--muted-foreground); font-size: 12px; }
+.audit-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.audit-field { min-width: 0; }
+.audit-field.is-wide { grid-column: 1 / -1; }
+.audit-field label { display: block; margin: 0 0 10px; font-size: 14px; font-weight: 650; line-height: 1.5; }
+.audit-field input, .audit-field select, .audit-field textarea { display: block; width: 100%; min-width: 0; border: 1px solid var(--border); border-radius: 6px; background: var(--background); color: var(--foreground); padding: 14px 16px; font: inherit; font-size: 16px; }
+.audit-field textarea { resize: vertical; }
+.audit-field :is(input, select, textarea):focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.audit-field [aria-invalid="true"] { border-color: var(--destructive); }
+.audit-error { color: var(--destructive); font-size: 13px; line-height: 1.5; margin: 10px 0 0; }
+.audit-focus-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.audit-focus-option { display: flex; align-items: center; gap: 10px; padding: 14px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; line-height: 1.5; cursor: pointer; }
+.audit-focus-option:has(input:checked) { border-color: var(--primary); background: var(--soft-lime); }
+.audit-focus-option input { width: 16px; height: 16px; flex-shrink: 0; accent-color: var(--primary); }
+.audit-submit { width: 100%; }
+.audit-consent { margin: 18px 0 0; text-align: center; color: var(--muted-foreground); font-size: 12px; line-height: 1.7; }
+.audit-success { padding: 56px 42px; }
+.audit-success-mark { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); margin-bottom: 24px; }
+.audit-success > p { max-width: 620px; margin: 0 0 28px; font-size: 17px; line-height: 1.7; color: var(--muted-foreground); }
+.audit-review-section { padding: 64px 32px 80px; border-top: 1px solid var(--border); }
+.audit-review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 36px 0 0; padding: 0; list-style: none; }
+.audit-review-grid li { border: 1px solid var(--foreground); border-radius: 8px; padding: 26px; }
+.audit-item-number { display: block; font-size: 12px; margin-bottom: 24px; color: var(--muted-foreground); }
+.audit-review-grid h3 { font-size: 16px; line-height: 1.4; font-weight: 800; margin: 0 0 14px; }
+.audit-review-grid p { font-size: 14px; line-height: 1.7; color: var(--muted-foreground); margin: 0; }
+.audit-outcomes-section { padding: 64px 32px; border-top: 1px solid var(--foreground); border-bottom: 1px solid var(--foreground); background: var(--soft-lime); }
+.audit-outcomes-section em { font-family: var(--font-editorial); font-weight: 400; }
+.audit-outcomes-section .audit-inner > p { max-width: 670px; line-height: 1.7; font-size: 16px; }
+.audit-outcomes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 36px 0 0; }
+.audit-outcomes > div { border-top: 1px solid var(--foreground); padding-top: 20px; }
+.audit-outcomes dt { font-weight: 750; font-size: 14px; line-height: 1.5; margin-bottom: 12px; }
+.audit-outcomes dd { font-size: 14px; line-height: 1.7; margin: 0; }
+.audit-trust-section { padding: 64px 32px; }
+.audit-trust-copy > p:last-child { max-width: 760px; color: var(--muted-foreground); font-size: 16px; line-height: 1.7; }
+.audit-awards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; padding: 28px 0 0; margin: 0; list-style: none; }
+.audit-awards li { display: grid; place-items: center; height: 115px; }
+.audit-awards img { width: 100%; height: 100%; max-width: 130px; max-height: 115px; object-fit: contain; }
+.audit-final-section { padding: 60px 32px 72px; border-top: 1px solid var(--border); }
+.audit-final-section .audit-inner > p:not(.section-eyebrow) { max-width: 680px; margin: 0 0 26px; font-size: 16px; line-height: 1.7; color: var(--muted-foreground); }
+@media (max-width: 767px) {
+  .audit-hero { padding: 120px 20px 36px; }
+  .audit-hero h1 { font-size: 36px; }
+  .audit-hero-copy { font-size: 16px; }
+  .audit-hero-action { gap: 16px; }
+  .audit-hero-action .button-project { width: 100%; }
+  .audit-request-section { padding: 0 20px 48px; }
+  .audit-form, .audit-success { padding: 28px 20px; }
+  .audit-page h2 { font-size: 28px; }
+  .audit-form-header h2 { font-size: 24px; }
+  .audit-fields { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .audit-focus-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .audit-focus-option { padding: 12px 10px; font-size: 12px; }
+  .audit-fieldset legend { font-size: 12px; padding-right: 8px; gap: 10px; }
+  .audit-submit { padding-left: 12px; padding-right: 12px; font-size: 12px; }
+  .audit-review-section, .audit-outcomes-section, .audit-trust-section, .audit-final-section { padding: 44px 20px; }
+  .audit-review-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .audit-review-grid li { padding: 24px; }
+  .audit-outcomes { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .audit-awards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .audit-awards li, .audit-awards img { height: 90px; }
+}
+
 /* Pre-built Shopify Store: editorial product configuration with real supplied imagery. */
 .prebuilt-page { background: var(--background); color: var(--foreground); }
 /* Credibility band on the store page: keep it on the same column as the rest of the page. */
