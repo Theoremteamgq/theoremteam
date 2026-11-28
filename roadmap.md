@@ -124,3 +124,12 @@
 ## Awards archive sorted by year
 - [x] Group the eleven supplied recognitions under year headings, newest first, with the undated African Excellence entry last.
 - [x] Verify group order, counts, badge coverage, and that each heading clears the floating navigation on desktop and phone.
+
+## Pre-Built Shopify Store page
+- [x] Build the responsive product hero, gallery state, package and niche selectors, and editable central content.
+- [x] Add inclusions, three-step process, editorial benefits, real preview showcase, FAQs, final CTA and SEO.
+- [x] Keep checkout claims honest and the purchase CTA disabled with a coming-soon note.
+- [x] Add regression tests, sitemap entry, and verify desktop/tablet/mobile interactions.
+- [x] Use the owner-supplied Pre-built Shopify Dropshipping Store PNG as three real gallery and showcase views.
+- [x] Use the confirmed prices: $350 for one product, $499 for 25 products and $799 for 100 products.
+- [ ] Connect GET YOUR STORE to secure checkout when the owner supplies the real checkout URL.

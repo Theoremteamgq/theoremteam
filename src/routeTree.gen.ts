@@ -17,6 +17,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FindReviewUsRouteImport } from './routes/find-review-us'
 import { Route as PartnersRouteImport } from './routes/partners'
+import { Route as PreBuiltStoreRouteImport } from './routes/pre-built-store'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PrivacyPolicyDataAgreementForSuperiorSolutionsRouteImport } from './routes/privacy-policy-data-agreement-for-superior-solutions'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
@@ -66,6 +67,11 @@ const FindReviewUsRoute = FindReviewUsRouteImport.update({
 const PartnersRoute = PartnersRouteImport.update({
   id: '/partners',
   path: '/partners',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreBuiltStoreRoute = PreBuiltStoreRouteImport.update({
+  id: '/pre-built-store',
+  path: '/pre-built-store',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
@@ -133,6 +139,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/find-review-us': typeof FindReviewUsRoute
   '/partners': typeof PartnersRoute
+  '/pre-built-store': typeof PreBuiltStoreRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/privacy-policy-data-agreement-for-superior-solutions': typeof PrivacyPolicyDataAgreementForSuperiorSolutionsRoute
   '/refund-policy': typeof RefundPolicyRoute
@@ -153,6 +160,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/find-review-us': typeof FindReviewUsRoute
   '/partners': typeof PartnersRoute
+  '/pre-built-store': typeof PreBuiltStoreRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/privacy-policy-data-agreement-for-superior-solutions': typeof PrivacyPolicyDataAgreementForSuperiorSolutionsRoute
   '/refund-policy': typeof RefundPolicyRoute
@@ -174,6 +182,7 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/find-review-us': typeof FindReviewUsRoute
   '/partners': typeof PartnersRoute
+  '/pre-built-store': typeof PreBuiltStoreRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/privacy-policy-data-agreement-for-superior-solutions': typeof PrivacyPolicyDataAgreementForSuperiorSolutionsRoute
   '/refund-policy': typeof RefundPolicyRoute
@@ -196,6 +205,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/find-review-us'
     | '/partners'
+    | '/pre-built-store'
     | '/privacy-policy'
     | '/privacy-policy-data-agreement-for-superior-solutions'
     | '/refund-policy'
@@ -216,6 +226,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/find-review-us'
     | '/partners'
+    | '/pre-built-store'
     | '/privacy-policy'
     | '/privacy-policy-data-agreement-for-superior-solutions'
     | '/refund-policy'
@@ -236,6 +247,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/find-review-us'
     | '/partners'
+    | '/pre-built-store'
     | '/privacy-policy'
     | '/privacy-policy-data-agreement-for-superior-solutions'
     | '/refund-policy'
@@ -257,6 +269,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   FindReviewUsRoute: typeof FindReviewUsRoute
   PartnersRoute: typeof PartnersRoute
+  PreBuiltStoreRoute: typeof PreBuiltStoreRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   PrivacyPolicyDataAgreementForSuperiorSolutionsRoute: typeof PrivacyPolicyDataAgreementForSuperiorSolutionsRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
@@ -325,6 +338,13 @@ declare module '@tanstack/react-router' {
       path: '/partners'
       fullPath: '/partners'
       preLoaderRoute: typeof PartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pre-built-store': {
+      id: '/pre-built-store'
+      path: '/pre-built-store'
+      fullPath: '/pre-built-store'
+      preLoaderRoute: typeof PreBuiltStoreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -409,6 +429,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   FindReviewUsRoute: FindReviewUsRoute,
   PartnersRoute: PartnersRoute,
+  PreBuiltStoreRoute: PreBuiltStoreRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   PrivacyPolicyDataAgreementForSuperiorSolutionsRoute:
     PrivacyPolicyDataAgreementForSuperiorSolutionsRoute,
