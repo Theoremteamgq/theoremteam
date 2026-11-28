@@ -103,3 +103,8 @@
 - [x] Connect the existing footer Find & Review Us link and add the page to the sitemap.
 - [x] Verify every supplied destination, logo, review action and 375/390px layout without inventing ratings or profile URLs.
 - [x] Use the owner-confirmed Google review URL for both Google actions.
+
+## Navigation featured work
+- [x] Remove the two placeholder showcase cards from the Services menu.
+- [x] Feature the two published case studies the owner picked: Bath Savvy Naturals and 3 Krazy Kats Diamond Art.
+- [x] Verify the cards open the real case study pages on desktop and phone.
