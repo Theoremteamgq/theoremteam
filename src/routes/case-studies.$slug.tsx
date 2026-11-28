@@ -54,7 +54,7 @@ function CaseStudyPage() {
             <h1>{c.title}</h1>
             <p className="csd-summary">{c.summary}</p>
             <div className="csd-metrics-panel">
-              {c.metrics.map((m) => (<div key={m.label}><strong>{m.value}</strong><span>{m.label}</span></div>))}
+              {c.metrics.map((m) => (<div key={m.label}>{m.badges ? <span className="csd-badges">{m.badges.map((b) => (<img key={b.alt} src={b.src} alt={b.alt} />))}</span> : <strong>{m.value}</strong>}<span>{m.label}</span></div>))}
             </div>
             <div className="csd-hero-row">
               <Link className="csd-btn" to="/contact">START YOUR PROJECT <ArrowRight aria-hidden="true" /></Link>
@@ -96,7 +96,7 @@ function CaseStudyPage() {
           <p className="about-hero-eyebrow">THE RESULTS</p>
           <h2 id="csd-results-heading">WHAT MOVED.</h2>
           <div className={`csd-results-grid${c.metrics.length === 1 ? " is-single" : ""}`}>
-            {c.metrics.map((m) => (<div key={m.label} className="csd-result-card"><strong>{m.value}</strong><span>{m.label}</span></div>))}
+            {c.metrics.map((m) => (<div key={m.label} className="csd-result-card">{m.badges ? <span className="csd-badges">{m.badges.map((b) => (<img key={b.alt} src={b.src} alt={b.alt} />))}</span> : <strong>{m.value}</strong>}<span>{m.label}</span></div>))}
           </div>
           <p className="csd-result-text">{c.resultText}</p>
         </section>

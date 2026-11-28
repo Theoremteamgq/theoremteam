@@ -24,6 +24,21 @@ describe("case study pages", () => {
     expect(first?.previous).toBeUndefined();
     expect(getCaseStudy("styleineveryspace")?.next).toBeUndefined();
     expect(first?.next?.slug).toBe("2-kids-candy-store");
+  });
+  it("rejects unknown slugs", async () => {
+    const { getCaseStudy } = await import("@/components/case-studies-data");
     expect(getCaseStudy("rest")).toBeUndefined();
+  });
+});
+
+describe("styleineveryspace store availability", () => {
+  it("shows the monochrome App Store and Google Play badges", () => {
+    const metric = caseStudies.find((c) => c.slug === "styleineveryspace")?.metrics[1];
+    expect(metric?.label).toBe("Available on both platforms");
+    expect(metric?.badges?.map((b) => b.alt)).toEqual([
+      "Download on the App Store",
+      "Get it on Google Play",
+    ]);
+    expect(metric?.badges?.every((b) => b.src.startsWith("/__l5e/assets-v1/"))).toBe(true);
   });
 });
