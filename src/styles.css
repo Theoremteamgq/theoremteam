@@ -2321,3 +2321,18 @@ html:has(.aie-page) { scroll-behavior: smooth; }
 @media (max-width: 360px) {
   .ret-build-head h2 { font-size: 30px; }
 }
+
+/* Retention: focused platform stack */
+.ret-stack { border-top: 1px solid var(--border); }
+.ret-stack .sbk-inner { max-width: 1240px; }
+.ret-stack .sbk-head h2 span { display: block; }
+.ret-stack .sbk-card { height: 100%; }
+.ret-stack .sbk-top > div { min-width: 0; }
+.ret-stack .sbk-cat { line-height: 1.35; }
+@media (max-width: 1100px) {
+  .ret-stack .sbk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .ret-stack .sbk-grid { grid-template-columns: minmax(0, 1fr); }
+  .ret-stack .sbk-card { padding: 20px; }
+}

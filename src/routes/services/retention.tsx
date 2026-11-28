@@ -4,6 +4,7 @@ import { RetentionHero } from "@/components/retention-hero";
 import { TrustStrip } from "@/components/trust-strip";
 import { RetentionProblemSection } from "@/components/retention-problem-section";
 import { RetentionWhatWeBuild } from "@/components/retention-what-we-build";
+import { RetentionStack } from "@/components/retention-stack";
 import { SiteFooter } from "@/components/site-footer";
 
 const title = "Retention Marketing — Theorem Team";
@@ -33,6 +34,7 @@ function RetentionPage() {
         <TrustStrip />
         <RetentionProblemSection />
         <RetentionWhatWeBuild />
+        <RetentionStack />
       </main>
       <SiteFooter />
     </div>

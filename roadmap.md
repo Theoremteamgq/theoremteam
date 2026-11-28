@@ -242,3 +242,8 @@
 - [x] Add the six supplied Retention system cards directly after the Problem section.
 - [x] Create compact custom ecommerce UI illustrations and TEST IDEA rows using the existing brand system.
 - [x] Verify desktop 3×2, tablet 2×3 and mobile single-column layouts, content and page containment.
+
+## Retention focused platform stack
+- [x] Add only the ten supplied platform cards directly after What We Build, using official stored artwork.
+- [x] Preserve the existing Theorem Team card, badge, divider and typography treatment.
+- [x] Verify desktop three-column, tablet two-column and mobile single-column layouts, logo loading and page containment.
