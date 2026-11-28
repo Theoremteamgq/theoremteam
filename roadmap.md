@@ -158,3 +158,8 @@
 - [x] Mirror the Shopify Build page structure with the supplied landing-page copy, real project imagery, existing awards and shared components.
 - [x] Add all 15 landing-page FAQs, working hero and closing actions, metadata and sitemap entry.
 - [x] Add regression tests and verify desktop, tablet and phone layouts and interactions.
+
+## AI Ecom service page hero
+- [x] Build only the supplied hero with the approved Lovable artwork, exact messaging, working CTAs and four-panel AI commerce visual.
+- [x] Verify the route, destinations, animation, reduced-motion behavior and desktop/tablet/mobile containment.
+- [x] Keep EXPLORE AI ECOM inactive until later sections exist, as the owner chose.

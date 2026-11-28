@@ -1,0 +1,30 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { AiEcomHero } from "@/components/ai-ecom-hero";
+import { SiteNav } from "@/components/site-nav";
+
+const title = "AI Ecommerce Systems — Theorem Team";
+const description = "Practical AI systems for ecommerce brands, from agentic commerce and AI-powered advertising to custom workflows and AI-built storefront experiences.";
+
+export const Route = createFileRoute("/ai-ecom")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "https://theoremteam.lovable.app/ai-ecom" }],
+  }),
+  component: AiEcomPage,
+});
+
+function AiEcomPage() {
+  return (
+    <div className="theorem-page">
+      <SiteNav />
+      <main><AiEcomHero /></main>
+    </div>
+  );
+}
