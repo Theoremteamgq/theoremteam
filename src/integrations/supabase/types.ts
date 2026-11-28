@@ -65,6 +65,51 @@ export type Database = {
         }
         Relationships: []
       }
+      store_applications: {
+        Row: {
+          answers: Json
+          brand_name: string
+          country: string
+          created_at: string
+          email: string
+          id: string
+          name: string
+          niche: string
+          package_id: string
+          price_usd: number
+          token_hash: string
+          whatsapp: string
+        }
+        Insert: {
+          answers: Json
+          brand_name: string
+          country: string
+          created_at?: string
+          email: string
+          id: string
+          name: string
+          niche: string
+          package_id: string
+          price_usd: number
+          token_hash: string
+          whatsapp: string
+        }
+        Update: {
+          answers?: Json
+          brand_name?: string
+          country?: string
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          niche?: string
+          package_id?: string
+          price_usd?: number
+          token_hash?: string
+          whatsapp?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

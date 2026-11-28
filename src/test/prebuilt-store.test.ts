@@ -6,12 +6,12 @@ describe("Pre-built store offers", () => {
     expect(prebuiltPackages.find((item) => item.id === "one-product")?.price).toBe(350);
   });
 
-  it("prices the 25 Product Store at $499", () => {
-    expect(prebuiltPackages.find((item) => item.id === "twenty-five-products")?.price).toBe(499);
+  it("prices the 25 Product Store at $550", () => {
+    expect(prebuiltPackages.find((item) => item.id === "twenty-five-products")?.price).toBe(550);
   });
 
-  it("prices the 100 Product Store at $799", () => {
-    expect(prebuiltPackages.find((item) => item.id === "hundred-products")?.price).toBe(799);
+  it("prices the 100 Product Store at $850", () => {
+    expect(prebuiltPackages.find((item) => item.id === "hundred-products")?.price).toBe(850);
   });
 
   it("does not show the unconfirmed $399 comparison price", () => {
@@ -22,8 +22,8 @@ describe("Pre-built store offers", () => {
     expect(prebuiltCheckout.url).toBeNull();
   });
 
-  it("offers all nine supplied niche choices", () => {
-    expect(prebuiltNiches).toHaveLength(9);
+  it("offers all ten supplied niche choices", () => {
+    expect(prebuiltNiches).toHaveLength(10);
     expect(prebuiltNiches).toContain("Beauty & Skincare");
     expect(prebuiltNiches).toContain("Other");
   });

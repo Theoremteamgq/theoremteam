@@ -5,9 +5,9 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { RecognitionSection } from "@/components/recognition-section";
 import { TrustStrip } from "@/components/trust-strip";
+import { StoreApplicationForm } from "@/components/store-application-form";
 import {
   formatPrebuiltPrice,
-  prebuiltCheckout,
   prebuiltFaqs,
   prebuiltHero,
   prebuiltIncluded,
@@ -64,7 +64,6 @@ export function PrebuiltStoreExperience() {
   const [selectedPackageId, setSelectedPackageId] = useState(prebuiltPackages[0].id);
   const [selectedNiche, setSelectedNiche] = useState<string>(prebuiltNiches[0]);
   const selectedPackage = prebuiltPackages.find((item) => item.id === selectedPackageId) ?? prebuiltPackages[0];
-  const checkoutUrl = prebuiltCheckout.url;
 
   return (
     <>
@@ -127,16 +126,8 @@ export function PrebuiltStoreExperience() {
                 <strong>{formatPrebuiltPrice(selectedPackage.price)} USD</strong>
               </p>
 
-              {checkoutUrl ? (
-                <Button asChild variant="project" className="prebuilt-buy-button">
-                  <a href={checkoutUrl} target="_blank" rel="noopener noreferrer">{prebuiltCheckout.label} <ArrowRight aria-hidden="true" /></a>
-                </Button>
-              ) : (
-                <Button type="button" variant="project" className="prebuilt-buy-button" disabled aria-describedby="prebuilt-checkout-note">
-                  {prebuiltCheckout.label} <ArrowRight aria-hidden="true" />
-                </Button>
-              )}
-              <p className="prebuilt-checkout-note" id="prebuilt-checkout-note">{prebuiltCheckout.note}</p>
+              <StoreApplicationForm key={selectedPackage.id} selectedPackage={selectedPackage} niche={selectedNiche} />
+              <p className="prebuilt-checkout-note" id="prebuilt-checkout-note">Complete your store application first. Checkout is coming soon; no payment is taken yet.</p>
               <p className="prebuilt-buy-caption">{prebuiltSections.labels.buyCaption}</p>
               <ul className="prebuilt-security-row" aria-label="Purchase information">
                 <li><LockKeyhole aria-hidden="true" />{prebuiltSections.labels.secureCheckout}</li>

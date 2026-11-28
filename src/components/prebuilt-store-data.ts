@@ -67,7 +67,7 @@ export const prebuiltPackages: [PrebuiltPackage, ...PrebuiltPackage[]] = [
     id: "twenty-five-products",
     name: "25 PRODUCT STORE",
     description: "For brands launching a larger catalog.",
-    price: 499,
+    price: 550,
     previousPrice: null,
     features: ["Shopify storefront", "Up to 25 products", "Homepage", "Collection structure", "Product page templates", "Mobile optimization", "Conversion-focused UX"],
   },
@@ -75,7 +75,7 @@ export const prebuiltPackages: [PrebuiltPackage, ...PrebuiltPackage[]] = [
     id: "hundred-products",
     name: "100 PRODUCT STORE",
     description: "For larger catalogs.",
-    price: 799,
+    price: 850,
     previousPrice: null,
     features: ["Shopify storefront", "Up to 100 products", "Homepage", "Collection structure", "Product page templates", "Mobile optimization", "Conversion-focused UX"],
   },
@@ -90,6 +90,7 @@ export const prebuiltNiches = [
   "Food & Beverage",
   "Fitness",
   "Pet",
+  "Electronics",
   "Other",
 ] as const;
 
@@ -112,8 +113,9 @@ export const prebuiltIncluded = [
 
 export const prebuiltSteps = [
   { number: "01", title: "CHOOSE YOUR STORE", description: "Select the store package and niche that fits your business." },
-  { number: "02", title: "CUSTOMIZE YOUR BRAND", description: "We adapt the store around your branding, products, content, and visual direction." },
-  { number: "03", title: "LAUNCH & SELL", description: "Your Shopify store is prepared for launch so you can start selling." },
+  { number: "02", title: "TELL US ABOUT YOUR BRAND", description: "Complete your store application so we understand what you're building." },
+  { number: "03", title: "REVIEW YOUR ORDER", description: "Check your package and submitted information before proceeding." },
+  { number: "04", title: "CHECKOUT", description: "Checkout follows a successfully completed application. Payment will be available once checkout is connected." },
 ] as const;
 
 export const prebuiltReasons = [
@@ -153,7 +155,7 @@ export const prebuiltFaqs: [PrebuiltFaq, ...PrebuiltFaq[]] = [
 
 export const prebuiltSections = {
   included: { eyebrow: "WHAT YOU GET", title: "Everything You Need To Start Selling." },
-  how: { eyebrow: "HOW IT WORKS", title: "From Store Template To Live Store In Three Steps." },
+  how: { eyebrow: "HOW IT WORKS", title: "Your Store Starts With Four Clear Steps." },
   why: {
     eyebrow: "WHY PRE-BUILT",
     title: "Why Spend Weeks Building What You Can Start With?",

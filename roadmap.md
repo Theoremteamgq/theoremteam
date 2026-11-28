@@ -128,10 +128,15 @@
 ## Pre-Built Shopify Store page
 - [x] Build the responsive product hero, gallery state, package and niche selectors, and editable central content.
 - [x] Add inclusions, three-step process, editorial benefits, real preview showcase, FAQs, final CTA and SEO.
-- [x] Keep checkout claims honest and the purchase CTA disabled with a coming-soon note.
+- [x] Keep payment unavailable with a coming-soon note; GET YOUR STORE opens the required application.
 - [x] Add regression tests, sitemap entry, and verify desktop/tablet/mobile interactions.
 - [x] Use the owner-supplied Pre-built Shopify Dropshipping Store PNG as three real gallery and showcase views.
-- [x] Use the confirmed prices: $350 for one product, $499 for 25 products and $799 for 100 products.
+- [x] Use the confirmed prices: $350 for one product, $550 for 25 products and $850 for 100 products.
 - [x] Remove the three preview cards under the storefront image, keeping the large preview and its arrows.
 - [x] Fill the space below the store preview with the supplied client review and verify desktop/mobile layouts.
 - [ ] Connect GET YOUR STORE to secure checkout when the owner supplies the real checkout URL.
+
+## Mandatory store application
+- [x] Update package prices to $350 / $550 / $850.
+- [x] Add validated multi-step application, private storage, order review and edit flow before checkout.
+- [x] Verify submission storage, blocked checkout, draft recovery and desktop/mobile layouts.
