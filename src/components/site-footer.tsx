@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
+import { ArrowRight, Instagram, Linkedin, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ShopifyPartnerBadge } from "@/components/shopify-partner-badge";
@@ -58,7 +58,7 @@ export function SiteFooter() {
             </div>
             <div className="footer-socials" aria-label="Social profiles">
               {[
-                { name: "Instagram", icon: Instagram, href: socialProfiles.Instagram }, { name: "Facebook", icon: Facebook, href: null },
+                { name: "Instagram", icon: Instagram, href: socialProfiles.Instagram },
                 { name: "YouTube", icon: Youtube, href: socialProfiles.YouTube }, { name: "LinkedIn", icon: Linkedin, href: socialProfiles.LinkedIn },
               ].map(({ name, icon: Icon, href }) => (
                 <span key={name} title={href ? name : `${name} profile coming soon`}>{href ? <Button asChild variant="outline" size="icon"><a href={href} target="_blank" rel="noopener noreferrer" aria-label={name}><Icon aria-hidden="true" /></a></Button> : <Button variant="outline" size="icon" disabled aria-label={name}><Icon aria-hidden="true" /></Button>}</span>
