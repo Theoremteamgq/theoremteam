@@ -306,7 +306,7 @@
 .service-card ul { margin: 0 0 20px; padding: 0; list-style: none; display: grid; gap: 7px; }
 .service-card li { display: flex; align-items: center; gap: 9px; font-size: 14px; color: var(--cta-ink); }
 .service-card li svg { width: 15px; height: 15px; flex: 0 0 auto; color: var(--primary); stroke-width: 3; }
-.service-cta { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--cta-ink); border-radius: 10px; background: var(--primary); color: var(--cta-ink); font-family: var(--font-sans); font-size: 13px; font-weight: 800; cursor: pointer; }
+.service-cta { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--cta-ink); border-radius: 10px; background: var(--primary); color: var(--cta-ink); font-family: var(--font-sans); font-size: 13px; font-weight: 800; text-decoration: none; cursor: pointer; }
 .service-cta::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
 .service-cta svg { width: 15px; height: 15px; transition: transform .25s ease; }
 .service-card:hover .service-cta svg { transform: translateX(4px); }

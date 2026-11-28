@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { services } from "@/components/site-nav";
 import { groups } from "@/components/site-footer";
+import { serviceCards } from "@/components/services-section";
 
 describe("Shopify Build navigation links", () => {
   it("points the Shopify Build service menu item at the Shopify Build page", () => {
@@ -16,6 +17,17 @@ describe("Shopify Build navigation links", () => {
 
   it("leaves the other service menu items pointing at the homepage services list", () => {
     const others = services.filter((s) => s.title !== "SHOPIFY BUILD");
+    expect(others).toHaveLength(4);
+    for (const s of others) expect(s.page).toBeUndefined();
+  });
+
+  it("links the homepage Shopify Build card to the Shopify Build page", () => {
+    const card = serviceCards.find((s) => s.title === "SHOPIFY BUILD");
+    expect(card?.page).toBe("/shopify-build");
+  });
+
+  it("leaves the other homepage service cards opening the enquiry dialog", () => {
+    const others = serviceCards.filter((s) => s.title !== "SHOPIFY BUILD");
     expect(others).toHaveLength(4);
     for (const s of others) expect(s.page).toBeUndefined();
   });
