@@ -197,3 +197,7 @@
 ## AI Ecom recognition
 - [x] Reuse the existing recognition panel and supplied award marquee after the comparison.
 - [x] Verify award loading, continuous motion and desktop/phone containment.
+
+## AI Ecom Common Questions
+- [x] Add the six supplied questions after recognition, reusing the approved landing-page answers and the Contact destination.
+- [x] Verify question order, answer wording, accordion behavior, and desktop/phone containment.

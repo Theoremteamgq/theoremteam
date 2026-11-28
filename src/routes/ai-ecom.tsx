@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AiEcomHero } from "@/components/ai-ecom-hero";
 import { AiEcomWhatWeBuild } from "@/components/ai-ecom-what-we-build";
 import { AiEcomComparison } from "@/components/ai-ecom-comparison";
+import { FaqSection } from "@/components/faq-section";
+import { aiEcomFaqItems } from "@/components/ai-ecom-faq-data";
 import { SiteNav } from "@/components/site-nav";
 import { TrustStrip } from "@/components/trust-strip";
 import { RecognitionSection } from "@/components/recognition-section";
@@ -28,7 +30,7 @@ function AiEcomPage() {
   return (
     <div className="theorem-page">
       <SiteNav />
-      <main className="aie-page"><AiEcomHero /><TrustStrip /><AiEcomWhatWeBuild /><AiEcomComparison /><RecognitionSection /></main>
+      <main className="aie-page"><AiEcomHero /><TrustStrip /><AiEcomWhatWeBuild /><AiEcomComparison /><RecognitionSection /><div className="aie-faq"><FaqSection items={aiEcomFaqItems} contactLink id="ai-ecom-faq" /></div></main>
     </div>
   );
 }
