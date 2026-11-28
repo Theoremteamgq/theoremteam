@@ -180,3 +180,8 @@
 - [x] Replace the strip with the owner-supplied names, then drop Instinct at the owner's instruction: Muse, Grok, ChatGPT, Gemini, Comet, Copilot, Alexa, Claude Duet, Manus, Shopify Sidekick.
 - [x] Put real logo artwork in the strip: the owner's Muse file, official marks for Grok, ChatGPT, Gemini, Comet, Copilot, Alexa, Claude and Manus, and the Shopify bag for Shopify Sidekick.
 - [x] Verify every mark renders, the strip still scrolls on its own, and desktop/preview/phone layouts hold with no page overflow.
+
+## AI Ecom What We Build section
+- [x] Add the two-column section below the trust strip: visual left, supplied heading, intro and four numbered cards right.
+- [x] Keep the four supplied systems only, with decorative arrows until the owner supplies destinations.
+- [x] Verify desktop/tablet/phone stacking, no overflow, and reduced-motion behavior.
