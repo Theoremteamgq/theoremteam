@@ -749,6 +749,7 @@
 .footer-company { grid-column: 1; grid-row: 2; border-right: 1px solid var(--foreground); padding: 2rem; align-self: stretch; display: flex; flex-direction: column; justify-content: end; gap: .75rem; }
 .footer-company img { width: 120px; height: auto; }
 .footer-company p { margin: 0; font-size: .7rem; font-weight: 600; }
+.footer-company-id { display: flex; flex-direction: column; gap: .2rem; }
 .footer-legal-bar { border-top: 1px solid var(--foreground); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .65rem; }
 .footer-legal-bar p { margin: 0; }
 .footer-legal-bar nav { display: flex; align-items: center; gap: .5rem; }

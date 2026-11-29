@@ -83,7 +83,7 @@ export function SiteFooter() {
               </div>
             </div>
           </div>
-          <div className="footer-company"><img src={logo.url} alt="Theorem Team" width={379} height={128} /><p>THEOREM TEAM LTD</p></div>
+          <div className="footer-company"><img src={logo.url} alt="Theorem Team" width={379} height={128} /><div className="footer-company-id"><p>THEOREM TEAM LTD</p><p>RC - 8227250</p></div></div>
         </div>
         <div className="footer-legal-bar">
           <p>© 2026 Theorem Team. All rights reserved.</p>
