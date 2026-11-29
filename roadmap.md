@@ -292,3 +292,7 @@
 - [x] Add the supplied centered header and three problem cards immediately after the results showcase.
 - [x] Use custom CRO interface concepts with original brand tokens and dashed visual frames.
 - [x] Verify desktop/tablet/phone layouts and the existing CRO page tests.
+
+## CRO closing panel
+- [x] Add the GET STARTED panel after the FAQ with CRO-matched wording and the shared Build With Us destination.
+- [x] Keep the owner-supplied proof figures and verify desktop/mobile containment.

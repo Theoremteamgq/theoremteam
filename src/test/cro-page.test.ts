@@ -5,6 +5,8 @@ import { croHeroLinks } from "@/components/cro-hero";
 import { serviceCards } from "@/components/services-section";
 import { groups } from "@/components/site-footer";
 import { services } from "@/components/site-nav";
+import { croFinalCtaContent } from "@/components/cro-final-cta-data";
+import { credibilityFigures } from "@/components/final-cta-data";
 
 describe("CRO service page", () => {
   it("connects the free CRO audit action to the existing audit page", () => {
@@ -43,5 +45,28 @@ describe("CRO service page", () => {
     const styles = readFileSync(resolve(process.cwd(), "src/styles.css"), "utf8");
     expect(styles).not.toContain(".cro-annotation");
     expect(styles).not.toContain(".cro-flow");
+  });
+
+  it("closes the page with a CRO-worded Build With Us panel", () => {
+    expect(croFinalCtaContent.eyebrow).toBe("GET STARTED");
+    expect(croFinalCtaContent.heading).toBe("Ready To Turn More Of Your Existing Traffic Into Revenue?");
+    expect(croFinalCtaContent.copy).toBe(
+      "We’ll look at your store, identify the biggest conversion opportunities, and show you what we’d fix first.",
+    );
+    expect(croFinalCtaContent.primaryLabel).toBe("BUILD WITH US");
+    expect(croFinalCtaContent.heading).not.toMatch(/retention|AI/i);
+  });
+
+  it("keeps the owner-supplied proof figures on the CRO closing panel", () => {
+    expect(croFinalCtaContent.proof).toBeUndefined();
+    expect(credibilityFigures.rating).toBe(4.9);
+    expect(credibilityFigures.pagesAudited).toBe(150);
+    expect(credibilityFigures.brands).toBe(50);
+  });
+
+  it("renders the closing panel before the footer on the CRO route", () => {
+    const route = readFileSync(resolve(process.cwd(), "src/routes/services/cro.tsx"), "utf8");
+    expect(route).toContain("<FinalCtaSection content={croFinalCtaContent} />");
+    expect(route.indexOf("<FinalCtaSection")).toBeLessThan(route.indexOf("<SiteFooter />"));
   });
 });
