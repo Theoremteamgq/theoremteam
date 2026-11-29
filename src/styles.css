@@ -2444,3 +2444,6 @@ html:has(.aie-page) { scroll-behavior: smooth; }
 .cro-stack-heat-soft { fill: color-mix(in oklab, var(--primary) 18%, transparent); }
 @media (max-width: 680px) { .cro-stack-grid { grid-template-columns: minmax(0, 1fr); } }
 .cro-stack .sbk-head h2 span { display: block; }
+.aie-compare-closing { max-width: 900px; margin: 64px auto 0; text-align: center; font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: 0; }
+.aie-compare-closing span { display: block; }
+@media (max-width: 767px) { .aie-compare-closing { margin-top: 44px; font-size: 26px; } }

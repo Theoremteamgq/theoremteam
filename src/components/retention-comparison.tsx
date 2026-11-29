@@ -2,19 +2,21 @@ import { CircleCheck, CircleX } from "lucide-react";
 import logo from "@/assets/theorem-team-logo.png.asset.json";
 import { retentionComparisonContent } from "@/components/retention-comparison-data";
 
-export function RetentionComparison() {
-  const { eyebrow, heading, intro, columns, rows } = retentionComparisonContent;
+type ComparisonContent = { eyebrow: string; heading: string; intro: string; columns: string[]; rows: { label: string; diy: string; agency: string; theorem: string }[]; closing?: string[] };
+
+export function RetentionComparison({ content = retentionComparisonContent, id = "ret-compare", label = "Retention approach comparison" }: { content?: ComparisonContent; id?: string; label?: string } = {}) {
+  const { eyebrow, heading, intro, columns, rows, closing } = content;
 
   return (
-    <section className="aie-compare ret-compare" aria-labelledby="ret-compare-heading">
+    <section className="aie-compare ret-compare" aria-labelledby={`${id}-heading`}>
       <div className="aie-compare-inner">
         <header className="aie-compare-head">
           <p className="aie-compare-eyebrow">{eyebrow}</p>
-          <h2 id="ret-compare-heading">{heading}</h2>
+          <h2 id={`${id}-heading`}>{heading}</h2>
           <p>{intro}</p>
         </header>
 
-        <div className="aie-compare-scroll" tabIndex={0} role="region" aria-label="Retention approach comparison">
+        <div className="aie-compare-scroll" tabIndex={0} role="region" aria-label={label}>
           <table className="aie-compare-table">
             <colgroup>
               <col className="aie-compare-label-col" />
@@ -50,6 +52,9 @@ export function RetentionComparison() {
             </tbody>
           </table>
         </div>
+        {closing && (
+          <p className="aie-compare-closing">{closing.map((line) => <span key={line}>{line}</span>)}</p>
+        )}
       </div>
     </section>
   );
