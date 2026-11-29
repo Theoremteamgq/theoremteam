@@ -8,8 +8,11 @@ const title = "Blog — Ideas For Building Better Ecommerce | Theorem Team";
 const description = "Practical insights on Shopify, CRO, retention, AI ecommerce, and the systems behind high-performing online stores.";
 export const Route = createFileRoute("/blog")({
   head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }], links: [{ rel: "canonical", href: "https://theoremteam.lovable.app/blog" }] }),
+  validateSearch: (search: Record<string, unknown>): { topic?: string } => (typeof search["topic"] === "string" && search["topic"] !== "all" ? { topic: search["topic"] } : {}),
   component: BlogPage,
 });
 function BlogPage() {
-  return <div className="theorem-page"><SiteNav /><main><BlogHero /><BlogListing /></main><SiteFooter /></div>;
+  const { topic } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  return <div className="theorem-page"><SiteNav /><main><BlogHero /><BlogListing topic={topic ?? "all"} onTopic={(id) => navigate({ to: ".", search: id === "all" ? {} : { topic: id }, replace: true, resetScroll: false })} /></main><SiteFooter /></div>;
 }

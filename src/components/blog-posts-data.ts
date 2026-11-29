@@ -43,3 +43,17 @@ export const blogPosts: readonly BlogPost[] = [
   { category: "SHOPIFY DTC", title: "Why Theorem Team Is One of the Best Global Shopify Agencies for DTC Brands", hint: "Discover how Theorem Team helps DTC brands grow through Shopify, conversion, and tailored ecommerce strategy.", href: BASE + "why-theorem-team-is-one-of-the-best-global-shopify-agencies-for-dtc-brands", visual: { kind: "logos", logos: [S, T] } },
   { category: "AWARDS", title: "Theorem Team Recognized by Clutch With Three New 2026 Awards", hint: "Theorem Team earns three 2026 Clutch awards recognizing Shopify, ecommerce, and web development expertise.", href: BASE + "theorem-team-recognized-by-clutch-with-three-new-2026-awards", visual: { kind: "award", badges: [{ src: clutchShopify.url, alt: "Clutch Top Shopify Company 2026" }, { src: clutch.url, alt: "Clutch" }] } },
 ];
+
+export const blogFilters = [
+  { id: "all", label: "All", categories: [] as string[] },
+  { id: "shopify", label: "Shopify", categories: ["SHOPIFY", "SHOPIFY APPS", "SHOPIFY NIGERIA", "SHOPIFY AFRICA", "SHOPIFY DTC", "REPLO", "OBSERVA", "LANDING PAGES"] },
+  { id: "growth", label: "Marketing & CRO", categories: ["SEO", "GOOGLE ADS", "TIKTOK ADS", "CRO & GROWTH"] },
+  { id: "ecommerce", label: "Ecommerce", categories: ["ECOMMERCE", "DROPSHIPPING", "FAIRE"] },
+  { id: "awards", label: "Awards", categories: ["AWARDS"] },
+] as const;
+export type BlogFilterId = (typeof blogFilters)[number]["id"];
+export function filterBlogPosts(id: string): readonly BlogPost[] {
+  const f = blogFilters.find(x => x.id === id);
+  if (!f || f.id === "all") return blogPosts;
+  return blogPosts.filter(p => (f.categories as readonly string[]).includes(p.category));
+}

@@ -1,5 +1,5 @@
 import { ArrowRight, AppWindow, Globe2, KeyRound, LineChart, Map, MapPin, Search, Store, Trophy, Truck, Video } from "lucide-react";
-import { blogPosts, type BlogPost, type BlogTopicIcon } from "./blog-posts-data";
+import { blogFilters, filterBlogPosts, type BlogPost, type BlogTopicIcon } from "./blog-posts-data";
 
 const icons: Record<BlogTopicIcon, typeof Store> = { store: Store, truck: Truck, search: Search, pin: MapPin, key: KeyRound, apps: AppWindow, video: Video, globe: Globe2, chart: LineChart, trophy: Trophy, map: Map };
 
@@ -12,10 +12,15 @@ function Visual({ visual }: { visual: BlogPost["visual"] }) {
   </div>;
 }
 
-export function BlogListing() {
+export function BlogListing({ topic, onTopic }: { topic: string; onTopic: (id: string) => void }) {
+  const posts = filterBlogPosts(topic);
+  const active = blogFilters.some(f => f.id === topic) ? topic : "all";
   return <section className="blog-listing" aria-labelledby="blog-listing-title">
     <h2 id="blog-listing-title" className="sr-only">All articles</h2>
-    <ul className="blog-grid">{blogPosts.map(p => <li key={p.href}>
+    <div className="blog-filters" role="group" aria-label="Filter articles by topic">
+      {blogFilters.map(f => <button key={f.id} type="button" className="blog-filter" aria-pressed={active === f.id} onClick={() => onTopic(f.id)}>{f.label}<span className="blog-filter-count">{filterBlogPosts(f.id).length}</span></button>)}
+    </div>
+    <ul className="blog-grid">{posts.map(p => <li key={p.href}>
       <a className="blog-card" href={p.href}>
         <Visual visual={p.visual} />
         <div className="blog-card-body">
