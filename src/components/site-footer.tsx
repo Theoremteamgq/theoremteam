@@ -9,7 +9,7 @@ import lovablePartner from "@/assets/lovable-partner-mono.svg.asset.json";
 import klaviyoPartner from "@/assets/klaviyo-partner-mono.png.asset.json";
 import { socialProfiles } from "@/components/social-profiles-data";
 
-type FooterItem = { label: string; anchor?: string; page?: "/case-studies" | "/about" | "/terms-and-conditions" | "/privacy-policy" | "/refund-policy" | "/contact" | "/faq" | "/roi-calculator" | "/partners" | "/find-review-us" | "/awards" | "/pre-built-store" | "/shopify-build" | "/landing-pages" | "/ai-ecom" | "/services/retention" | "/services/cro"; enquiry?: boolean };
+type FooterItem = { label: string; anchor?: string; page?: "/case-studies" | "/blog" | "/about" | "/terms-and-conditions" | "/privacy-policy" | "/refund-policy" | "/contact" | "/faq" | "/roi-calculator" | "/partners" | "/find-review-us" | "/awards" | "/pre-built-store" | "/shopify-build" | "/landing-pages" | "/ai-ecom" | "/services/retention" | "/services/cro"; enquiry?: boolean };
 export const groups: { heading: string; items: FooterItem[] }[] = [
   { heading: "SERVICES", items: [
     { label: "Shopify Build", page: "/shopify-build" },
@@ -26,7 +26,7 @@ export const groups: { heading: string; items: FooterItem[] }[] = [
     { label: "FAQ", page: "/faq" },
   ] },
   { heading: "RESOURCES", items: [
-    { label: "Blog" }, { label: "Case Studies", page: "/case-studies" },
+    { label: "Blog", page: "/blog" }, { label: "Case Studies", page: "/case-studies" },
     { label: "ROI Calculator", page: "/roi-calculator" }, { label: "Partner", page: "/partners" },
     { label: "Find & Review Us", page: "/find-review-us" },
   ] },

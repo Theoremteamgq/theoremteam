@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiEcomRouteImport } from './routes/ai-ecom'
 import { Route as AwardsRouteImport } from './routes/awards'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BuildWithUsRouteImport } from './routes/build-with-us'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -53,6 +54,11 @@ const AiEcomRoute = AiEcomRouteImport.update({
 const AwardsRoute = AwardsRouteImport.update({
   id: '/awards',
   path: '/awards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuildWithUsRoute = BuildWithUsRouteImport.update({
@@ -171,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/ai-ecom': typeof AiEcomRoute
   '/awards': typeof AwardsRoute
+  '/blog': typeof BlogRoute
   '/build-with-us': typeof BuildWithUsRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
@@ -198,6 +205,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/ai-ecom': typeof AiEcomRoute
   '/awards': typeof AwardsRoute
+  '/blog': typeof BlogRoute
   '/build-with-us': typeof BuildWithUsRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
@@ -226,6 +234,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/ai-ecom': typeof AiEcomRoute
   '/awards': typeof AwardsRoute
+  '/blog': typeof BlogRoute
   '/build-with-us': typeof BuildWithUsRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
@@ -255,6 +264,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/ai-ecom'
     | '/awards'
+    | '/blog'
     | '/build-with-us'
     | '/contact'
     | '/faq'
@@ -282,6 +292,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/ai-ecom'
     | '/awards'
+    | '/blog'
     | '/build-with-us'
     | '/contact'
     | '/faq'
@@ -309,6 +320,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/ai-ecom'
     | '/awards'
+    | '/blog'
     | '/build-with-us'
     | '/contact'
     | '/faq'
@@ -337,6 +349,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AiEcomRoute: typeof AiEcomRoute
   AwardsRoute: typeof AwardsRoute
+  BlogRoute: typeof BlogRoute
   BuildWithUsRoute: typeof BuildWithUsRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
@@ -388,6 +401,13 @@ declare module '@tanstack/react-router' {
       path: '/awards'
       fullPath: '/awards'
       preLoaderRoute: typeof AwardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/build-with-us': {
@@ -545,6 +565,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AiEcomRoute: AiEcomRoute,
   AwardsRoute: AwardsRoute,
+  BlogRoute: BlogRoute,
   BuildWithUsRoute: BuildWithUsRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,

@@ -29,6 +29,13 @@
       "when": 1795953745138,
       "tag": "0003_create_email_send_log",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795955185154,
+      "tag": "0004_create_newsletter_subscribers",
+      "breakpoints": true
     }
   ]
 }

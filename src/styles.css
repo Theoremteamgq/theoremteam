@@ -2446,3 +2446,36 @@ html:has(.aie-page) { scroll-behavior: smooth; }
 
 /* HubSpot chat: launcher never shows unless a "Chat with us" CTA opened it. */
 html:not(.hs-chat-open) #hubspot-messages-iframe-container { display: none !important; }
+
+/* Blog listing hero: editorial copy + founder card on the technical grid. */
+.blog-hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr); gap: 64px; align-items: center; padding: 150px 54px 96px; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 88px 88px; }
+.blog-hero-copy { min-width: 0; max-width: 760px; }
+.blog-hero .section-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .14em; margin: 0 0 22px; }
+.blog-hero h1 { font-size: clamp(44px, 5.6vw, 76px); font-weight: 800; line-height: 1; letter-spacing: -0.035em; margin: 0 0 28px; text-transform: none; }
+.blog-hero h1 em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+.blog-hero-intro { font-size: 18px; line-height: 1.6; max-width: 600px; margin: 0; color: color-mix(in oklab, var(--foreground) 78%, transparent); }
+.blog-hero hr { border: 0; border-top: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent); margin: 36px 0; }
+.blog-signup-label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .1em; margin-bottom: 14px; }
+.blog-signup-label svg { width: 14px; height: 14px; }
+.blog-signup-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+.blog-signup-row input { min-width: 0; height: 54px; padding: 0 18px; border: 1px solid var(--foreground); border-radius: 12px; background: #fff; font: inherit; font-size: 15px; color: var(--foreground); }
+.blog-signup-row input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.blog-signup-row button { height: 54px; white-space: nowrap; }
+.blog-signup-error { color: #b42318; font-size: 13px; margin: 10px 0 0; }
+.blog-signup-done { font-size: 15px; font-weight: 600; padding: 16px 18px; border: 1px solid var(--foreground); border-radius: 12px; background: #fff; margin: 0; }
+.blog-signup-note { font-size: 13px; margin: 14px 0 0; color: color-mix(in oklab, var(--foreground) 65%, transparent); }
+.blog-founder { min-width: 0; border: 1px solid var(--foreground); border-radius: 28px; background: color-mix(in oklab, #fff 55%, transparent); padding: 40px 32px 30px; text-align: center; box-shadow: 0 18px 40px -30px rgb(17 16 22 / .35); }
+.blog-founder-photo { width: min(240px, 70%); aspect-ratio: 1; margin: 0 auto 26px; border-radius: 50%; border: 1px solid var(--foreground); overflow: hidden; background: #f0efea; }
+.blog-founder-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.blog-founder h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px; }
+.blog-founder-role { font-size: 14px; margin: 0 0 20px; color: color-mix(in oklab, var(--foreground) 70%, transparent); }
+.blog-founder-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.blog-founder-tags li { font-size: 11px; font-weight: 700; letter-spacing: .1em; padding: 6px 12px; border: 1px solid color-mix(in oklab, var(--foreground) 22%, transparent); border-radius: 999px; }
+.blog-founder-tags li:first-child { background: var(--primary); border-color: var(--primary); }
+.blog-founder hr { border: 0; border-top: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent); margin: 26px 0 20px; }
+.blog-founder-social { display: flex; justify-content: center; gap: 28px; }
+.blog-founder-social a { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; color: var(--foreground); text-decoration: none; }
+.blog-founder-social a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.blog-founder-social svg { width: 15px; height: 15px; }
+@media (max-width: 1023px) { .blog-hero { gap: 36px; padding: 130px 32px 72px; } .blog-hero-intro { font-size: 16px; } .blog-founder { padding: 32px 22px 24px; } }
+@media (max-width: 767px) { .blog-hero { grid-template-columns: minmax(0, 1fr); padding: 115px 20px 56px; background-size: 60px 60px; } .blog-hero h1 { font-size: 42px; } .blog-signup-row { grid-template-columns: minmax(0, 1fr); } .blog-founder { max-width: 420px; width: 100%; } }
