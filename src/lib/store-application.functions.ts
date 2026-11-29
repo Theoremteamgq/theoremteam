@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { applicationPackage, applicationSubmissionSchema, checkoutProofSchema, hasSavedApplication } from "./store-application";
 import { orderReferenceFor } from "./bachs";
+import { hostedCheckoutOrigin } from "./hosted-checkout";
 
 async function tokenHash(token: string) {
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
@@ -35,12 +36,8 @@ export const storeApplicationCheckout = createServerFn({ method: "POST" })
     const { data: application, error } = await supabaseAdmin.from("store_applications").select("token_hash").eq("id", data.id).maybeSingle();
     if (error || !hasSavedApplication(application, hash)) return { error: "application" };
     try {
-      const { getRequest } = await import("@tanstack/react-start/server");
-      const req = getRequest();
-      const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? new URL(req.url).host;
-      const origin = `https://${host}`;
       const { startCheckout } = await import("./store-order.server");
-      const result = await startCheckout(data.id, origin);
+      const result = await startCheckout(data.id, hostedCheckoutOrigin);
       if ("paid" in result) return { paidCheckoutId: result.checkoutId ?? "" };
       return { url: result.url };
     } catch (err) {

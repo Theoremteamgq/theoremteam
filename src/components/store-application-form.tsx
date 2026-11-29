@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } 
 import { formatPrebuiltPrice, type PrebuiltPackage } from "./prebuilt-store-data";
 import { applicationBaseSchema, applicationFields, applicationSchema, countryCodes, emptyApplication, type ApplicationDraft, type ApplicationField } from "@/lib/store-application";
 import { storeApplicationCheckout, submitStoreApplication } from "@/lib/store-application.functions";
+import { hostedCheckoutOrigin } from "@/lib/hosted-checkout";
 
 const draftKey = "theorem-store-application";
 const orderKey = "theorem-store-order";
@@ -117,7 +118,7 @@ export function StoreApplicationForm({ selectedPackage, niche }: { selectedPacka
     try {
       const result = await checkout({ data: proof.current });
       if (result.url) { window.location.assign(result.url); return; }
-      if (result.paidCheckoutId) { window.location.assign(`/pre-built-store/order?checkout_id=${encodeURIComponent(result.paidCheckoutId)}`); return; }
+      if (result.paidCheckoutId) { window.location.assign(`${hostedCheckoutOrigin}/pre-built-store/order?checkout_id=${encodeURIComponent(result.paidCheckoutId)}`); return; }
       if (result.error === "application") { setError("Complete your store application first."); setSaved(false); setStep(0); return; }
       setError("We couldn't start your payment. Please try again.");
     } catch { setError("We couldn't start your payment. Please try again."); }

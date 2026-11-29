@@ -1,1 +1,2 @@
 - Pre-Built Store payments: Bachs hosted checkout created server-side (src/lib/bachs.server.ts, store-order.server.ts) with app-computed `pricing`; only the signed webhook /api/public/bachs-webhook marks orders paid after re-fetching the session and matching amount+currency, because redirects are untrusted. Key prefix picks live vs sandbox API. No admin UI (owner's choice).
+- Vercel forwards generated server-function RPCs unchanged to Lovable via vercel.json; secrets remain on Lovable and checkout return URLs use hosted-checkout.ts rather than caller-supplied headers.

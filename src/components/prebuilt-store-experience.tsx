@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { hostedStoreUrl } from "@/lib/hosted-checkout";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, ChevronDown } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -61,6 +62,12 @@ function StoreGallery() {
 }
 
 export function PrebuiltStoreExperience() {
+  // SPA navigation does not hit Vercel's HTTP redirects. Move the entire
+  // application to Lovable so its private retry proof stays on one origin.
+  useEffect(() => {
+    const destination = hostedStoreUrl(window.location.href);
+    if (destination) window.location.replace(destination);
+  }, []);
   const [selectedPackageId, setSelectedPackageId] = useState(prebuiltPackages[0].id);
   const [selectedNiche, setSelectedNiche] = useState<string>(prebuiltNiches[0]);
   const selectedPackage = prebuiltPackages.find((item) => item.id === selectedPackageId) ?? prebuiltPackages[0];

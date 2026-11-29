@@ -1,5 +1,10 @@
 # Theorem Team hero
 
+## Vercel forms and Lovable checkout
+- [x] Forward generated form, newsletter, checkout and order-status calls to the hosted Lovable backend.
+- [x] Keep payment return URLs on Lovable and preserve private submission storage and signed payment verification.
+- [x] Verify audit and consultation saves and both customer/team emails, store application save and Bachs checkout-session creation; remove test submissions without charging a payment.
+
 - [x] Implement the supplied hero copy, fonts, brand palette, Shopify bag icon, and subtle commerce details.
 - [x] Match the sketch's eyebrow, first headline line, and bag-led second headline line.
 - [x] Leave the project enquiry destination unconnected, as requested.

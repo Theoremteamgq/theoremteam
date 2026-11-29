@@ -23,6 +23,9 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
 // from cross-site requests.
 const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === "serverFn",
+  // Vercel forwards the same-origin RPC without exposing backend credentials.
+  // Keep normal same-origin checks and trust only the owner's exact Vercel site.
+  origin: (origin, ctx) => origin === new URL(ctx.request.url).origin || origin === "https://theoremteam.vercel.app",
 });
 
 // requestMiddleware runs on every request; functionMiddleware only on server functions, where
