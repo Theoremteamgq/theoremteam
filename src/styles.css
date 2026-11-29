@@ -717,7 +717,7 @@
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-rows: auto auto; max-width: 1440px; margin: auto; }
 .footer-newsletter { grid-column: 1; grid-row: 1; border-right: 1px solid var(--foreground); padding: 2.5rem 2rem 1.5rem; }
 .footer-newsletter h2 { font-size: 1.5rem; font-weight: 800; line-height: 1.15; margin: 0 0 1rem; }
-.footer-newsletter-logo { display: block; width: 210px; max-width: 100%; height: auto; }
+.footer-newsletter-logo { display: block; width: 100px; max-width: 100%; height: auto; }
 .footer-newsletter > p { font-size: .85rem; line-height: 1.65; color: var(--muted-foreground); max-width: 42ch; margin: 0 0 1.25rem; }
 .footer-signup { display: grid; gap: .5rem; }
 .footer-signup input { min-width: 0; width: 100%; height: 42px; border: 1px solid var(--foreground); border-radius: 4px; padding: 0 .85rem; background: var(--card); color: var(--foreground); font: inherit; font-size: .8rem; }
