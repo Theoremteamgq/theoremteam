@@ -12,21 +12,18 @@ import { retentionFaqItems } from "@/components/retention-faq-data";
 import { FinalCtaSection } from "@/components/final-cta-section";
 import { retentionFinalCtaContent } from "@/components/retention-final-cta-data";
 import { SiteFooter } from "@/components/site-footer";
+import { createSeoHead, createServiceSchema } from "@/lib/seo";
 
 const title = "Retention Marketing — Theorem Team";
 const description = "Retention systems that bring customers back, increase repeat purchases, and create more value from the customers you've already acquired.";
 
 export const Route = createFileRoute("/services/retention")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://theoremteam.lovable.app/services/retention" }],
+  head: () => createSeoHead({
+    title,
+    description,
+    path: "/services/retention",
+    breadcrumbs: [{ name: "Home", path: "/" }, { name: "Services", path: "/#services" }, { name: "Retention", path: "/services/retention" }],
+    schemas: [createServiceSchema({ name: "Retention Marketing", description, path: "/services/retention" })],
   }),
   component: RetentionPage,
 });

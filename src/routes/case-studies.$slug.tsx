@@ -4,10 +4,19 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { FinalCtaSection } from "@/components/final-cta-section";
-import { getCaseStudy } from "@/components/case-studies-data";
+import { getCaseStudy, type CaseStudyService } from "@/components/case-studies-data";
 import shopifyLogo from "@/assets/platform-shopify.webp.asset.json";
+import { createCaseStudySchema, createSeoHead } from "@/lib/seo";
+import { getCaseStudyShareImage } from "@/lib/seo-share-images";
+import { imageDimensions } from "@/lib/image-dimensions";
 
-const base = "https://theoremteam.lovable.app";
+const caseStudyServicePaths = {
+  SHOPIFY: "/shopify-build",
+  CRO: "/services/cro",
+  "LANDING PAGES": "/landing-pages",
+  RETENTION: "/services/retention",
+  "APP DEVELOPMENT": "/shopify-build",
+} as const satisfies Record<CaseStudyService, string>;
 
 export const Route = createFileRoute("/case-studies/$slug")({
   loader: ({ params }) => {
@@ -18,24 +27,26 @@ export const Route = createFileRoute("/case-studies/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Case study not found | Theorem Team" }, { name: "robots", content: "noindex" }] };
     const c = loaderData.study;
-    const title = `${c.title} | Theorem Team`;
-    const url = `${base}/case-studies/${c.slug}`;
-    const image = c.image.startsWith("http") ? c.image : `${base}${c.image}`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: c.summary },
-        { property: "og:title", content: title },
-        { property: "og:description", content: c.summary },
-        { property: "og:type", content: "article" },
-        { property: "og:url", content: url },
-        { property: "og:image", content: image },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:image", content: image },
-      ],
-      links: [{ rel: "canonical", href: url }],
-      scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: c.title, image, url, author: { "@type": "Organization", name: "Theorem Team" }, about: { "@type": "Organization", name: c.name } }) }],
-    };
+    const path = `/case-studies/${c.slug}`;
+    const image = getCaseStudyShareImage(c.slug);
+    const servicePath = caseStudyServicePaths[c.service];
+    return createSeoHead({
+      title: `${c.title} | Theorem Team`,
+      description: c.summary,
+      path,
+      ...(image ? { image } : {}),
+      type: "article",
+      breadcrumbs: [{ name: "Home", path: "/" }, { name: "Case Studies", path: "/case-studies" }, { name: c.name, path }],
+      schemas: [createCaseStudySchema({
+        title: c.title,
+        description: c.summary,
+        path,
+        ...(image ? { image } : {}),
+        clientName: c.name,
+        serviceName: c.serviceLabel,
+        servicePath,
+      })],
+    });
   },
   notFoundComponent: () => (
     <div className="theorem-page"><SiteNav /><main className="csd-page"><section className="csd-empty"><h1>CASE STUDY NOT FOUND.</h1><Link className="csd-link" to="/case-studies">VIEW ALL CASE STUDIES <ArrowRight aria-hidden="true" /></Link></section></main><SiteFooter /></div>
@@ -74,20 +85,20 @@ function CaseStudyPage() {
             <h1>{c.title}</h1>
             <p className="csd-summary">{c.summary}</p>
             <div className="csd-metrics-panel">
-              {c.metrics.map((m) => (<div key={m.label}>{m.badges ? <span className="csd-badges">{m.badges.map((b) => (<img key={b.alt} src={b.src} alt={b.alt} />))}</span> : <strong>{m.value}</strong>}<span>{m.label}</span></div>))}
+              {c.metrics.map((m) => (<div key={m.label}>{m.badges ? <span className="csd-badges">{m.badges.map((b) => (<img key={b.alt} src={b.src} alt={b.alt} {...imageDimensions(b.src)} />))}</span> : <strong>{m.value}</strong>}<span>{m.label}</span></div>))}
             </div>
             <div className="csd-hero-row">
               <Link className="csd-btn" to="/contact">START YOUR PROJECT <ArrowRight aria-hidden="true" /></Link>
               <span className="csd-meta">{c.service} · {c.category.toUpperCase()}</span>
             </div>
           </div>
-          <div className="csd-hero-image"><img src={c.image} alt={`${c.name} project`} /></div>
+          <div className="csd-hero-image"><img src={c.image} alt={c.imageAlt} width={c.imageWidth} height={c.imageHeight} loading="eager" fetchPriority="high" decoding="async" /></div>
         </section>
 
         <section className="csd-client" aria-label="Client">
           <p>{c.summary}</p>
           <div className="csd-client-card">
-            <img src={c.logo} alt={`${c.name} logo`} />
+            <img src={c.logo} alt={`${c.name} logo`} width={c.logoWidth} height={c.logoHeight} loading="lazy" decoding="async" />
             <strong>{c.name}</strong>
             <span>Powered by Theorem Team</span>
           </div>
@@ -116,14 +127,14 @@ function CaseStudyPage() {
           <p className="about-hero-eyebrow">THE RESULTS</p>
           <h2 id="csd-results-heading">WHAT MOVED.</h2>
           <div className={`csd-results-grid${c.metrics.length === 1 ? " is-single" : ""}`}>
-            {c.metrics.map((m) => (<div key={m.label} className="csd-result-card">{m.badges ? <span className="csd-badges">{m.badges.map((b) => (<img key={b.alt} src={b.src} alt={b.alt} />))}</span> : <strong>{m.value}</strong>}<span>{m.label}</span></div>))}
+            {c.metrics.map((m) => (<div key={m.label} className="csd-result-card">{m.badges ? <span className="csd-badges">{m.badges.map((b) => (<img key={b.alt} src={b.src} alt={b.alt} {...imageDimensions(b.src)} />))}</span> : <strong>{m.value}</strong>}<span>{m.label}</span></div>))}
           </div>
           <p className="csd-result-text">{c.resultText}</p>
         </section>
 
         <section className={`csd-details${c.tools?.length ? " has-tools" : ""}`} aria-label="Project details">
-          {details.map(([k, v]) => (<div key={k}><span>{k}</span>{k === "PLATFORM" && v.toLowerCase() === "shopify" ? <img className="csd-detail-logo" src={shopifyLogo.url} alt="Shopify" /> : <strong>{v}</strong>}</div>))}
-          {c.tools?.length ? (<div><span>BUILT WITH</span><div className="csd-detail-tools">{c.tools.map((t) => (<img key={t.name} src={t.src} alt={t.name} />))}</div></div>) : null}
+          {details.map(([k, v]) => (<div key={k}><span>{k}</span>{k === "PLATFORM" && v.toLowerCase() === "shopify" ? <img className="csd-detail-logo" src={shopifyLogo.url} alt="Shopify logo" width={800} height={228} /> : k === "SERVICE" ? <strong><Link className="text-foreground no-underline hover:underline" to={caseStudyServicePaths[c.service]}>{v}</Link></strong> : <strong>{v}</strong>}</div>))}
+          {c.tools?.length ? (<div><span>BUILT WITH</span><div className="csd-detail-tools">{c.tools.map((t) => (<img key={t.name} src={t.src} alt={t.name} {...imageDimensions(t.src)} />))}</div></div>) : null}
         </section>
 
         <nav className="csd-nav" aria-label="More case studies">

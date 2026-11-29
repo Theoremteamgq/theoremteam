@@ -1,8 +1,9 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { BlogArticleView } from "@/components/blog-article";
+import { NotFoundPage } from "@/components/not-found-page";
 import { getBlogPost } from "@/components/blog-posts-data";
-
-const base = "https://theoremteam.lovable.app";
+import { blogModifiedDates } from "@/components/blog-seo-data";
+import { createBlogPostingSchema, createSeoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog_/$slug")({
   loader: ({ params }) => {
@@ -13,36 +14,39 @@ export const Route = createFileRoute("/blog_/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Article Unavailable — Theorem Team" }, { name: "robots", content: "noindex" }] };
     const { post } = loaderData;
-    const canonical = `${base}/blog/${post.slug}`;
-    const image = `${base}${post.featuredImage.shareSrc}`;
-    return {
-      meta: [
-        { title: post.seoTitle },
-        { name: "description", content: post.description },
-        { property: "og:title", content: post.seoTitle },
-        { property: "og:description", content: post.description },
-        { property: "og:type", content: "article" },
-        { property: "og:url", content: canonical },
-        { property: "og:image", content: image },
-        { property: "og:image:width", content: "1200" },
-        { property: "og:image:height", content: "630" },
-        { property: "article:published_time", content: post.publishDate },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:image", content: image },
-      ],
-      links: [{ rel: "canonical", href: canonical }],
-      scripts: [{ type: "application/ld+json", children: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline: post.title,
+    const path = `/blog/${post.slug}`;
+    const image = { url: post.featuredImage.shareSrc, width: 1200, height: 630, alt: post.featuredImage.alt };
+    const modifiedDate = blogModifiedDates[post.slug];
+    const wordCount = post.bodyHtml
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&[a-z#0-9]+;/gi, " ")
+      .split(/\s+/)
+      .filter(Boolean)
+      .length;
+    return createSeoHead({
+      title: post.seoTitle,
+      description: post.description,
+      path,
+      image,
+      type: "article",
+      publishedTime: post.publishDate,
+      ...(modifiedDate ? { modifiedTime: modifiedDate } : {}),
+      breadcrumbs: [{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: post.title, path }],
+      schemas: [createBlogPostingSchema({
+        title: post.title,
         description: post.description,
-        datePublished: post.publishDate,
-        author: { "@type": "Organization", name: post.author },
+        path,
         image,
-        mainEntityOfPage: canonical,
-      }) }],
-    };
+        author: post.author,
+        publishedDate: post.publishDate,
+        ...(modifiedDate ? { modifiedDate } : {}),
+        section: post.category,
+        tags: post.tags,
+        wordCount,
+      })],
+    });
   },
+  notFoundComponent: NotFoundPage,
   component: BlogArticleRoute,
 });
 

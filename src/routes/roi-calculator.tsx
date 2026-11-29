@@ -3,23 +3,28 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { RoiCalculator } from "@/components/roi-calculator";
 import { FinalCtaSection } from "@/components/final-cta-section";
+import { createSeoHead, ORGANIZATION_ID, SITE_URL } from "@/lib/seo";
 
 const title = "Shopify ROI Calculator | Calculate Ecommerce Revenue Potential | Theorem Team";
 const description = "Use Theorem Team's free Shopify ROI Calculator to estimate potential revenue changes from improving conversion rate and average order value.";
-const url = "https://theoremteam.lovable.app/roi-calculator";
-
 export const Route = createFileRoute("/roi-calculator")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: url },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: url }],
+  head: () => createSeoHead({
+    title,
+    description,
+    path: "/roi-calculator",
+    breadcrumbs: [{ name: "Home", path: "/" }, { name: "ROI Calculator", path: "/roi-calculator" }],
+    mainEntityId: `${SITE_URL}/roi-calculator#application`,
+    schemas: [{
+      "@type": "WebApplication",
+      "@id": `${SITE_URL}/roi-calculator#application`,
+      "name": "Shopify ROI Calculator",
+      "url": `${SITE_URL}/roi-calculator`,
+      "description": description,
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "provider": { "@id": ORGANIZATION_ID },
+    }],
   }),
   component: RoiCalculatorPage,
 });

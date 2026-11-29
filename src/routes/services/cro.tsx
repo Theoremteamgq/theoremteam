@@ -13,21 +13,18 @@ import { FinalCtaSection } from "@/components/final-cta-section";
 import { croFinalCtaContent } from "@/components/cro-final-cta-data";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
+import { createSeoHead, createServiceSchema } from "@/lib/seo";
 
 const title = "Conversion Rate Optimization — Theorem Team";
 const description = "Find conversion friction, prioritize the biggest opportunities, and turn more of your Shopify store's existing traffic into customers and revenue.";
 
 export const Route = createFileRoute("/services/cro")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://theoremteam.lovable.app/services/cro" }],
+  head: () => createSeoHead({
+    title,
+    description,
+    path: "/services/cro",
+    breadcrumbs: [{ name: "Home", path: "/" }, { name: "Services", path: "/#services" }, { name: "CRO", path: "/services/cro" }],
+    schemas: [createServiceSchema({ name: "Conversion Rate Optimization", description, path: "/services/cro" })],
   }),
   component: CroPage,
 });

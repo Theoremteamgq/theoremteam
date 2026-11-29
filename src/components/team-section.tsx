@@ -1,5 +1,6 @@
 import founderPortrait from "@/assets/remilekun-editorial-halftone.png.asset.json";
 import { teamMembers } from "./team-data";
+import { imageDimensions } from "@/lib/image-dimensions";
 
 const initials = (n: string) => n.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
@@ -15,7 +16,7 @@ export function TeamSection() {
       <div className="team-layout">
         <article className="team-card team-founder">
           <div className="team-photo team-founder-photo">
-            <img src={founderPortrait.url} alt={founder.name} loading="lazy" decoding="async" />
+            <img src={founderPortrait.url} alt={founder.name} {...imageDimensions(founderPortrait.url)} loading="lazy" decoding="async" />
           </div>
           <h3>{founder.name}</h3>
           <p>{founder.role}</p>
@@ -24,7 +25,7 @@ export function TeamSection() {
           {team.map((m) => (
             <li key={m.name} className="team-card">
               <div className="team-photo">
-                {m.photo ? <img src={m.photo} alt={m.name} loading="lazy" decoding="async" /> : <span aria-hidden="true">{initials(m.name)}</span>}
+                {m.photo ? <img src={m.photo} alt={m.name} {...imageDimensions(m.photo)} loading="lazy" decoding="async" /> : <span aria-hidden="true">{initials(m.name)}</span>}
               </div>
               <h3>{m.name}</h3>
               <p>{m.role}</p>

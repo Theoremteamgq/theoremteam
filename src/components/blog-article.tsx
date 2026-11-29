@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { FinalCtaSection } from "@/components/final-cta-section";
 import { BlogCard } from "@/components/blog-card";
 import { BlogNewsletterCard } from "@/components/blog-newsletter-card";
+import { blogFeaturedImages1200 } from "@/components/blog-responsive-images";
 import { BlogShare } from "@/components/blog-share";
 import { Button } from "@/components/ui/button";
 import { blogPosts, relatedBlogPosts, type BlogPost } from "@/components/blog-posts-data";
@@ -57,6 +58,7 @@ function ArticleNavigation({ post }: { post: BlogPost }) {
 export function BlogArticleView({ post }: { post: BlogPost }) {
   const canonical = `https://theoremteam.lovable.app/blog/${post.slug}`;
   const related = relatedBlogPosts(post);
+  const responsiveImage = blogFeaturedImages1200[post.slug];
   return <div className="theorem-page">
     <SiteNav />
     <main className="blog-article-page">
@@ -75,7 +77,7 @@ export function BlogArticleView({ post }: { post: BlogPost }) {
             </div>
           </div>
         </header>
-        <figure className="blog-featured-image"><img src={post.featuredImage.src} alt={post.featuredImage.alt} width={post.featuredImage.width} height={post.featuredImage.height} fetchPriority="high" /></figure>
+        <figure className="blog-featured-image"><img src={post.featuredImage.src} srcSet={responsiveImage ? `${responsiveImage} 1200w, ${post.featuredImage.src} 2400w` : undefined} sizes="(max-width: 1100px) calc(100vw - 48px), 1074px" alt={post.featuredImage.alt} width={2400} height={1400} fetchPriority="high" decoding="async" /></figure>
         <div className={`blog-article-layout${post.headings.length === 0 ? " no-toc" : ""}`}>
           <BlogTableOfContents post={post} />
           <div className="blog-article-content" dangerouslySetInnerHTML={{ __html: post.bodyHtml }} />

@@ -1,4 +1,5 @@
 import { clientReviews, initials } from "./client-reviews-data";
+import { imageDimensions } from "@/lib/image-dimensions";
 
 function ReviewCard({ review }: { review: (typeof clientReviews)[number] }) {
   return (
@@ -7,7 +8,7 @@ function ReviewCard({ review }: { review: (typeof clientReviews)[number] }) {
       <blockquote className="review-quote">“{review.quote}”</blockquote>
       <figcaption className="review-person">
         {review.photo ? (
-          <img className="review-avatar review-avatar-photo" src={review.photo} alt="" aria-hidden="true" loading="eager" />
+          <img className="review-avatar review-avatar-photo" src={review.photo} alt="" {...imageDimensions(review.photo)} aria-hidden="true" loading="eager" decoding="async" />
         ) : (
           <span className="review-avatar" aria-hidden="true">{initials(review.name)}</span>
         )}

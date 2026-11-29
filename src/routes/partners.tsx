@@ -4,23 +4,17 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { FinalCtaSection } from "@/components/final-cta-section";
 import { officialPartners, toolkitTools } from "@/components/partners-data";
+import { createSeoHead } from "@/lib/seo";
+import { imageDimensions } from "@/lib/image-dimensions";
 
 const title = "Shopify Partners & Ecommerce Technology | Theorem Team";
 const description = "Explore the ecommerce, Shopify, design, marketing, analytics, and AI platforms Theorem Team works with to build better digital experiences.";
-const url = "https://theoremteam.lovable.app/partners";
-
 export const Route = createFileRoute("/partners")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: url },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: url }],
+  head: () => createSeoHead({
+    title,
+    description,
+    path: "/partners",
+    breadcrumbs: [{ name: "Home", path: "/" }, { name: "Partners", path: "/partners" }],
   }),
   component: PartnersPage,
 });
@@ -47,7 +41,7 @@ function PartnersPage() {
               <li key={partner.id}>
                 <article className={`partner-card partner-card-${partner.id}`}>
                   <div className="partner-card-visual">
-                    <img className="partner-card-logo" src={partner.logo} alt={`${partner.name} logo`} loading="lazy" decoding="async" />
+                    <img className="partner-card-logo" src={partner.logo} alt={`${partner.name} logo`} {...imageDimensions(partner.logo)} loading="lazy" decoding="async" />
                   </div>
                   <div className="partner-card-body">
                     <p className="partner-category">{partner.category}</p>
@@ -73,7 +67,7 @@ function PartnersPage() {
             {toolkitTools.map((tool) => (
               <li className="toolkit-card" key={tool.id}>
                 <div className={`toolkit-logo-wrap toolkit-logo-${tool.id}`}>
-                  <img src={tool.logo} alt="" loading="lazy" decoding="async" />
+                  <img src={tool.logo} alt="" {...imageDimensions(tool.logo)} loading="lazy" decoding="async" />
                 </div>
                 <div className="toolkit-card-copy">
                   <h3>{tool.name}</h3>

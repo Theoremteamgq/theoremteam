@@ -6,11 +6,17 @@ import { ConsultationForm } from "@/components/consultation-form";
 import { aboutStats } from "@/components/about-hero-data";
 import { credibilityFigures } from "@/components/final-cta-data";
 import portrait from "@/assets/remilekun-editorial-halftone.png.asset.json";
+import { createSeoHead } from "@/lib/seo";
 
 const title = "Build With Us | One-on-One With Remilekun — Theorem Team";
 const description = "Tell us about your Shopify business, review your project details, and book a free discovery call with Remilekun Adeagbo, Founder & Team Lead of Theorem Team.";
 export const Route = createFileRoute("/build-with-us")({
-  head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }], links: [{ rel: "canonical", href: "https://theoremteam.lovable.app/build-with-us" }] }),
+  head: () => createSeoHead({
+    title,
+    description,
+    path: "/build-with-us",
+    breadcrumbs: [{ name: "Home", path: "/" }, { name: "Build With Us", path: "/build-with-us" }],
+  }),
   component: BuildWithUsPage,
 });
 function BuildWithUsPage() {

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { projectScreenshots } from "./project-screenshots";
 import candyLanding from "@/assets/2-kids-candy-landing-page.png.asset.json";
+import { imageDimensions } from "@/lib/image-dimensions";
 
 type Shot = { id: string; src: string; alt: string };
 
@@ -25,7 +26,7 @@ export function LandingPagesHero() {
                 <div className="lph-seq" key={copy}>
                   {col.map((s, i) => (
                     <figure className="lph-shot" key={`${s.id}-${i}`}>
-                      <img src={s.src} alt="" loading={c === 2 || c === 1 || c === 3 ? "eager" : "lazy"} decoding="async" draggable={false} />
+                      <img src={s.src} alt="" {...imageDimensions(s.src)} loading={c === 2 || c === 1 || c === 3 ? "eager" : "lazy"} decoding="async" draggable={false} />
                     </figure>
                   ))}
                 </div>

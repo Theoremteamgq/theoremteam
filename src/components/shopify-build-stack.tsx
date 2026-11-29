@@ -1,6 +1,7 @@
 import shopify from "@/assets/platform-shopify.webp.asset.json";
 import figma from "@/assets/platform-figma.svg.asset.json";
 import replo from "@/assets/platform-replo.svg.asset.json";
+import { imageDimensions } from "@/lib/image-dimensions";
 
 export const shopifyBuildStack = [
   { name: "Shopify", cat: "Ecommerce Platform", src: shopify.url, mark: "wide", body: "The foundation of every store we build — from storefront architecture and theme development to custom functionality and ecommerce experiences." },
@@ -23,7 +24,7 @@ export function ShopifyBuildStack({ items = shopifyBuildStack, intro = "We keep 
           {items.map((t) => (
             <li className="sbk-card" key={t.name}>
               <div className="sbk-top">
-                <span className="sbk-logo"><img className={`sbk-logo-${t.mark}`} src={t.src} alt={`${t.name} logo`} loading="lazy" decoding="async" /></span>
+                <span className="sbk-logo"><img className={`sbk-logo-${t.mark}`} src={t.src} alt={`${t.name} logo`} {...imageDimensions(t.src)} loading="lazy" decoding="async" /></span>
                 <div><h3>{t.name}</h3><p className="sbk-cat">{t.cat}</p></div>
               </div>
               <p className="sbk-body">{t.body}</p>

@@ -1,4 +1,5 @@
 import { clientLogos } from "@/components/client-logos-data";
+import { imageDimensions } from "@/lib/image-dimensions";
 
 /** Owner-supplied client brand marks only. The section stays hidden while the list is empty. */
 export function BrandLogosSection() {
@@ -11,7 +12,7 @@ export function BrandLogosSection() {
         <h2 id="sb-brands-heading" className="sb-brands-heading">TRUSTED BY AMBITIOUS<br />ECOMMERCE BRANDS</h2>
         <ul className="sb-brands-grid">
           {clientLogos.map((logo) => (
-            <li key={logo.name}><img src={logo.src} alt={logo.name} loading="lazy" /></li>
+            <li key={logo.name}><img src={logo.src} alt={logo.name} {...imageDimensions(logo.src)} loading="lazy" decoding="async" /></li>
           ))}
         </ul>
       </div>

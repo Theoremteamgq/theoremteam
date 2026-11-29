@@ -5,23 +5,17 @@ import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
 import { FinalCtaSection } from "@/components/final-cta-section";
 import { googleReviewUrl, reviewPlatforms, trustpilotProfileUrl } from "@/components/review-platforms-data";
+import { createSeoHead } from "@/lib/seo";
+import { imageDimensions } from "@/lib/image-dimensions";
 
 const title = "Find & Review Theorem Team | Shopify Agency";
 const description = "Find Theorem Team on Google, Trustpilot, Clutch, GoodFirms, TechBehemoths, and DesignRush. Explore our profiles, client reviews, and agency information.";
-const url = "https://theoremteam.lovable.app/find-review-us";
-
 export const Route = createFileRoute("/find-review-us")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: url },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: url }],
+  head: () => createSeoHead({
+    title,
+    description,
+    path: "/find-review-us",
+    breadcrumbs: [{ name: "Home", path: "/" }, { name: "Find & Review Us", path: "/find-review-us" }],
   }),
   component: FindReviewUsPage,
 });
@@ -45,7 +39,7 @@ function FindReviewUsPage() {
               <li key={platform.id}>
                 <article className={`review-platform-card review-platform-${platform.id}`}>
                   <div className="review-platform-visual">
-                    <img src={platform.logo} alt={`${platform.name} logo`} loading="lazy" decoding="async" />
+                    <img src={platform.logo} alt={`${platform.name} logo`} {...imageDimensions(platform.logo)} loading="lazy" decoding="async" />
                   </div>
                   <div className="review-platform-body">
                     <p className="review-platform-category">{platform.category}</p>
@@ -90,7 +84,7 @@ function FindReviewUsPage() {
         <nav className="review-logo-strip" aria-label="Find Theorem Team on independent platforms">
           {reviewPlatforms.map((platform) => (
             <a key={platform.id} className={`review-strip-${platform.id}`} href={platform.profileHref} target="_blank" rel="noreferrer" aria-label={`Find Theorem Team on ${platform.name} (opens in a new tab)`}>
-              <img src={platform.logo} alt={platform.name} loading="lazy" decoding="async" />
+              <img src={platform.logo} alt={platform.name} {...imageDimensions(platform.logo)} loading="lazy" decoding="async" />
             </a>
           ))}
         </nav>

@@ -7,20 +7,16 @@ import { FinalCtaSection } from "@/components/final-cta-section";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { faqCategories } from "@/components/faq-page-data";
+import { createSeoHead } from "@/lib/seo";
 
 const description = "Answers to your questions about Theorem Team's Shopify design, development, landing pages, CRO, retention, AI ecommerce, process, timelines and pricing.";
 
 export const Route = createFileRoute("/faq")({
-  head: () => ({
-    meta: [
-      { title: "FAQ | Theorem Team — Shopify & Ecommerce Questions" },
-      { name: "description", content: description },
-      { property: "og:title", content: "FAQ | Theorem Team — Shopify & Ecommerce Questions" },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://theoremteam.lovable.app/faq" }],
+  head: () => createSeoHead({
+    title: "FAQ | Theorem Team — Shopify & Ecommerce Questions",
+    description,
+    path: "/faq",
+    breadcrumbs: [{ name: "Home", path: "/" }, { name: "FAQ", path: "/faq" }],
   }),
   component: FaqPage,
 });

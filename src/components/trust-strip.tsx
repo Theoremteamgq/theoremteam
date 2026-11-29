@@ -4,6 +4,7 @@ import trustpilotAsset from "@/assets/trust-trustpilot.svg.asset.json";
 import clutchAsset from "@/assets/trust-clutch.png.asset.json";
 import shopifyAsset from "@/assets/trust-shopify-lockup.png.asset.json";
 import techBehemothsAsset from "@/assets/trust-techbehemoths-logo.png.asset.json";
+import { imageDimensions } from "@/lib/image-dimensions";
 
 type TrustItem = { id: string; name: string; logo: string; label: string; stars?: boolean };
 
@@ -21,7 +22,7 @@ export function TrustStrip() {
       <ul className="trust-strip-list">
         {items.map((item) => (
           <li key={item.id} className="trust-item">
-            <img className={`trust-logo trust-logo-${item.id}`} src={item.logo} alt={item.name} loading="lazy" />
+            <img className={`trust-logo trust-logo-${item.id}`} src={item.logo} alt={item.name} {...imageDimensions(item.logo)} loading="lazy" decoding="async" />
             <p className="trust-label">
               <span>{item.label}</span>
               {item.stars && (

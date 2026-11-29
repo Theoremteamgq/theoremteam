@@ -11,7 +11,7 @@ export function CommerceVisual() {
       <div className="commerce-orbit commerce-orbit-inner" aria-hidden="true" />
       <span className="visual-coordinate coordinate-top">COMMERCE / CONCEPT 01</span>
       <span className="visual-coordinate coordinate-bottom">DESIGNED FOR THE NEXT CHAPTER ↗</span>
-      <div className="visual-bag"><img src={shopifyAsset.url} alt="" /></div>
+      <div className="visual-bag"><img src={shopifyAsset.url} alt="" width={24} height={24} /></div>
       <div className="performance-float">
         <div className="float-heading"><span>STORE PERFORMANCE</span><ArrowUpRight /></div>
         <div className="performance-caption"><Zap /> Built for speed.</div>

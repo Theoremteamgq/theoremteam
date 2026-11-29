@@ -1,5 +1,6 @@
 import heatmapLogo from "@/assets/platform-heatmap.svg.asset.json";
 import intelligemsLogo from "@/assets/intelligems-logo.png.asset.json";
+import { imageDimensions } from "@/lib/image-dimensions";
 
 const tools = [
   { name: "Heatmap", badge: "BEHAVIOR ANALYTICS", logo: heatmapLogo.url, logoAlt: "Heatmap logo", description: "See how shoppers actually interact with your store — where they click, scroll, engage, and drop off." },
@@ -19,7 +20,7 @@ export function CroStackSection() {
           {tools.map(({ name, badge, logo, logoAlt, description }) => (
             <li className="sbk-card" key={name}>
               <div className="sbk-top">
-                <span className="sbk-logo"><img className="sbk-logo-wide" src={logo} alt={logoAlt} decoding="async" /></span>
+                <span className="sbk-logo"><img className="sbk-logo-wide" src={logo} alt={logoAlt} {...imageDimensions(logo)} loading="lazy" decoding="async" /></span>
                 <div><h3>{name}</h3><p className="sbk-cat">{badge}</p></div>
               </div>
               <p className="sbk-body">{description}</p>

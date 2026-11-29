@@ -7,11 +7,18 @@ import { FreeAuditForm } from "@/components/free-audit-form";
 import { FinalCtaSection } from "@/components/final-cta-section";
 import { auditReviewAreas } from "@/lib/free-audit";
 import shopify from "@/assets/shopify.svg.asset.json";
+import { createSeoHead, createServiceSchema } from "@/lib/seo";
 
 const title = "Free Shopify Audit | Theorem Team";
 const description = "Request a free Shopify audit from Theorem Team. Get a practical look at conversion friction, UX, performance, product pages and your customer journey.";
 export const Route = createFileRoute("/free-shopify-audit")({
-  head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }], links: [{ rel: "canonical", href: "https://theoremteam.lovable.app/free-shopify-audit" }] }),
+  head: () => createSeoHead({
+    title,
+    description,
+    path: "/free-shopify-audit",
+    breadcrumbs: [{ name: "Home", path: "/" }, { name: "Free Shopify Audit", path: "/free-shopify-audit" }],
+    schemas: [createServiceSchema({ name: "Free Shopify Audit", description, path: "/free-shopify-audit" })],
+  }),
   component: FreeShopifyAuditPage,
 });
 function AuditLink() {

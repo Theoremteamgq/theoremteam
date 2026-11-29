@@ -3,6 +3,7 @@ import { Play, X } from "lucide-react";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { clientLogos } from "./client-logos-data";
 import { videoTestimonials, type VideoTestimonial } from "./video-testimonials-data";
+import { imageDimensions } from "@/lib/image-dimensions";
 
 export function VideoTestimonialsSection() {
   const [active, setActive] = useState<VideoTestimonial | null>(null);
@@ -19,7 +20,7 @@ export function VideoTestimonialsSection() {
             onClick={() => setActive(v)}
             aria-label={label(v)}
           >
-            <img className="video-thumb" src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`} alt="" loading="lazy" />
+            <img className="video-thumb" src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`} alt="" {...imageDimensions(`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`)} loading="lazy" decoding="async" />
             <span className="video-play" aria-hidden="true"><Play /></span>
             {v.name && (
               <span className="video-info">
@@ -36,7 +37,7 @@ export function VideoTestimonialsSection() {
           <h2 className="brand-wall-heading">TRUSTED BY AMBITIOUS<br />ECOMMERCE BRANDS</h2>
           <ul className="brand-grid">
             {clientLogos.map((l) => (
-              <li key={l.name}><img src={l.src} alt={l.name} loading="lazy" /></li>
+              <li key={l.name}><img src={l.src} alt={l.name} {...imageDimensions(l.src)} loading="lazy" decoding="async" /></li>
             ))}
           </ul>
         </div>

@@ -18,17 +18,13 @@ import { VideoTestimonialsSection } from "@/components/video-testimonials-sectio
 import { FaqSection } from "@/components/faq-section";
 import { FinalCtaSection } from "@/components/final-cta-section";
 import { SiteFooter } from "@/components/site-footer";
+import { createSeoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Theorem Team — Award-Winning Shopify Experiences" },
-      { name: "description", content: "We design, build, and optimize Shopify experiences engineered for growth. Design. Speed. Conversion. Retention." },
-      { property: "og:title", content: "Theorem Team — Award-Winning Shopify Experiences" },
-      { property: "og:description", content: "A multi-award-winning Shopify agency. We design, build, and optimize Shopify experiences engineered for growth." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
+  head: () => createSeoHead({
+    title: "Theorem Team — Award-Winning Shopify Experiences",
+    description: "We design, build, and optimize Shopify experiences engineered for growth. Design. Speed. Conversion. Retention.",
+    path: "/",
   }),
   component: Index,
 });
@@ -46,7 +42,7 @@ function Index() {
               <div className="eyebrow"><span className="status-dot" /> MULTI-AWARD-WINNING SHOPIFY AGENCY</div>
               <h1 className="hero-heading" id="hero-heading">
                 <span className="headline-line">BUILDING AWARD-WINNING</span>
-                <span className="headline-line headline-shopify"><span className="shopify-letter" aria-hidden="true"><img src={shopifyAsset.url} alt="" /></span><span>SHOPIFY EXPERIENCES.</span></span>
+                <span className="headline-line headline-shopify"><span className="shopify-letter" aria-hidden="true"><img src={shopifyAsset.url} alt="" width={24} height={24} /></span><span>SHOPIFY EXPERIENCES.</span></span>
               </h1>
               <p className="hero-disciplines">DESIGN. SPEED. CONVERSION. RETENTION.</p>
               <p className="hero-copy">We design, build, and optimize high-performing Shopify experiences engineered to increase conversions, improve customer retention, and help ambitious ecommerce brands scale.</p>

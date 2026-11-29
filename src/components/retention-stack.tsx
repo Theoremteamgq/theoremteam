@@ -1,4 +1,5 @@
 import { retentionStackContent } from "@/components/retention-stack-data";
+import { imageDimensions } from "@/lib/image-dimensions";
 
 export function RetentionStack() {
   const { eyebrow, heading, intro, platforms } = retentionStackContent;
@@ -26,6 +27,7 @@ export function RetentionStack() {
                     className="sbk-logo-wide"
                     src={platform.asset.url}
                     alt={`${platform.name} logo`}
+                    {...imageDimensions(platform.asset.url)}
                     loading="lazy"
                     decoding="async"
                   />
@@ -46,6 +48,7 @@ export function RetentionStack() {
                   <img
                     src={platform.asset.url}
                     alt={`${platform.name} logo`}
+                    {...imageDimensions(platform.asset.url)}
                     loading="lazy"
                     decoding="async"
                   />

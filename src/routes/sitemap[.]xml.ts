@@ -1,14 +1,45 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { blogArticles } from "../components/blog-articles-data";
+import { caseStudies } from "../components/case-studies-data";
 
 const base = "https://theoremteam.lovable.app";
-const paths = ["/", "/about", "/contact", "/build-with-us", "/free-shopify-audit", "/awards", "/faq", "/roi-calculator", "/blog", ...blogArticles.map((article) => `/blog/${article.slug}`), "/case-studies", "/case-studies/bath-savvy-naturals", "/case-studies/2-kids-candy-store", "/case-studies/3-krazy-kats-diamond-art", "/case-studies/styleineveryspace", "/partners", "/find-review-us", "/pre-built-store", "/shopify-build", "/landing-pages", "/ai-ecom", "/services/retention", "/services/cro", "/terms-and-conditions", "/privacy-policy", "/refund-policy"];
+const staticPaths = [
+  "/", "/about", "/contact", "/build-with-us", "/free-shopify-audit", "/awards", "/faq", "/roi-calculator",
+  "/blog", "/case-studies", "/partners", "/find-review-us", "/pre-built-store", "/shopify-build", "/landing-pages",
+  "/ai-ecom", "/services/retention", "/services/cro", "/terms-and-conditions", "/privacy-policy", "/refund-policy",
+];
+
+const escapeXml = (value: string) => value
+  .replaceAll("&", "&amp;")
+  .replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;")
+  .replaceAll('"', "&quot;")
+  .replaceAll("'", "&apos;");
+
+const absoluteUrl = (path: string) => `${base}${path.startsWith("/") ? path : `/${path}`}`;
+const imageEntry = (image: { url: string; alt: string } | undefined) => image
+  ? `\n    <image:image><image:loc>${escapeXml(absoluteUrl(image.url))}</image:loc><image:caption>${escapeXml(image.alt)}</image:caption></image:image>`
+  : "";
+
+type SitemapEntry = { path: string; image?: { url: string; alt: string } };
+
+const entries: SitemapEntry[] = [
+  ...staticPaths.map((path) => ({ path })),
+  ...blogArticles.map((article) => ({
+    path: `/blog/${article.slug}`,
+    image: { url: article.featuredImage.src, alt: article.featuredImage.alt },
+  })),
+  ...caseStudies.map((study) => ({
+    path: `/case-studies/${study.slug}`,
+    image: { url: study.image, alt: study.imageAlt },
+  })),
+];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: () => new Response(
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p => `  <url><loc>${base}${p}</loc></url>`).join("\n")}\n</urlset>\n`,
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.map(({ path, image }) => `  <url><loc>${escapeXml(absoluteUrl(path))}</loc>${imageEntry(image)}\n  </url>`).join("\n")}\n</urlset>\n`,
         { headers: { "Content-Type": "application/xml" } },
       ),
     },

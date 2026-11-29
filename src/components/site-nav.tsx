@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Bot, ChevronDown, LayoutTemplate, Menu, MousePointerClick, RefreshCcw, ShoppingBag, X, type LucideIcon } from "lucide-react";
 import logoAsset from "@/assets/theorem-team-logo.png.asset.json";
 import { featuredWork } from "@/components/featured-work-data";
+import { imageDimensions } from "@/lib/image-dimensions";
 
 type Service = { title: string; icon: LucideIcon; text: string; page?: "/shopify-build" | "/landing-pages" | "/ai-ecom" | "/services/retention" | "/services/cro" };
 export const services: Service[] = [
@@ -87,7 +88,7 @@ export function SiteNav() {
                 <div className="featured-grid">
                   {featured.map((p) => (
                     <Link className="featured-card" to="/case-studies/$slug" params={{ slug: p.slug }} onClick={close} key={p.slug}>
-                      <img src={p.image} alt={p.name} loading="lazy" />
+                      <img src={p.image} alt={p.name} {...imageDimensions(p.image)} loading="lazy" decoding="async" />
                       <span className="featured-meta"><em>{p.serviceLabel}</em><strong>{p.result}</strong><span>View case study <ArrowRight aria-hidden="true" /></span></span>
                     </Link>
                   ))}

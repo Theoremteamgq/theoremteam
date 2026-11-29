@@ -70,3 +70,4 @@ use the editor.
 - Website emails: Resend via src/lib/email (see src/lib/email/AGENTS.md).
 - "Chat with us" CTAs open the official HubSpot widget via src/lib/hubspot-chat.ts (loadImmediately false, load/open on click, html.hs-chat-open CSS gate + remove on close) so no floating launcher ever shows.
 - Blog architecture and verbatim content rules live in src/components/AGENTS.md.
+- Centralize SEO head/schema generation in src/lib/seo.ts and share renditions in seo-share-images.ts; this keeps metadata consistent without touching locked visible copy.

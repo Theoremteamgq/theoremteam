@@ -5,20 +5,15 @@ import { SiteNav } from "@/components/site-nav";
 import { FinalCtaSection } from "@/components/final-cta-section";
 import { SiteFooter } from "@/components/site-footer";
 import { contactCards, contactEmail } from "@/components/contact-data";
+import { createSeoHead } from "@/lib/seo";
 
-const url = "https://theoremteam.lovable.app/contact";
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact Theorem Team | Shopify Ecommerce Agency" },
-      { name: "description", content: "Talk to Theorem Team about Shopify design, development, CRO, ecommerce growth, retention, and custom ecommerce projects." },
-      { property: "og:title", content: "Contact Theorem Team | Shopify Ecommerce Agency" },
-      { property: "og:description", content: "Talk to Theorem Team about Shopify design, development, CRO, ecommerce growth, retention, and custom ecommerce projects." },
-      { property: "og:url", content: url },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: url }],
+  head: () => createSeoHead({
+    title: "Contact Theorem Team | Shopify Ecommerce Agency",
+    description: "Talk to Theorem Team about Shopify design, development, CRO, ecommerce growth, retention, and custom ecommerce projects.",
+    path: "/contact",
+    webPageType: "ContactPage",
+    breadcrumbs: [{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }],
   }),
   component: ContactPage,
 });

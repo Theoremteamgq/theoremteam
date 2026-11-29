@@ -5,23 +5,17 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { FinalCtaSection } from "@/components/final-cta-section";
 import { caseStudyFilters, filterCaseStudies, type CaseStudyFilter } from "@/components/case-studies-data";
+import { createSeoHead } from "@/lib/seo";
 
 const title = "Shopify Case Studies & Ecommerce Results | Theorem Team";
 const description = "Explore Theorem Team Shopify case studies covering ecommerce design, landing pages, CRO, retention, app development, and measurable business results.";
-const url = "https://theoremteam.lovable.app/case-studies";
-
 export const Route = createFileRoute("/case-studies/")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: url },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: url }],
+  head: () => createSeoHead({
+    title,
+    description,
+    path: "/case-studies",
+    webPageType: "CollectionPage",
+    breadcrumbs: [{ name: "Home", path: "/" }, { name: "Case Studies", path: "/case-studies" }],
   }),
   component: CaseStudiesPage,
 });
@@ -50,10 +44,10 @@ function CaseStudiesPage() {
                 <li key={c.slug}>
                   <Link to="/case-studies/$slug" params={{ slug: c.slug }} className="cs-card" aria-label={`${c.title} — learn more`}>
                         <span className="cs-card-head">
-                          <img className="cs-logo" src={c.logo} alt={c.name} loading="lazy" />
+                          <img className="cs-logo" src={c.logo} alt={`${c.name} logo`} width={c.logoWidth} height={c.logoHeight} loading="lazy" decoding="async" />
                           <span className="cs-pill">{c.service}</span>
                         </span>
-                        <span className="cs-image"><img src={c.image} alt={`${c.name} project`} loading="lazy" /></span>
+                        <span className="cs-image"><img src={c.image} alt={c.imageAlt} width={c.imageWidth} height={c.imageHeight} loading="lazy" decoding="async" /></span>
                         <span className="cs-category">{c.category}</span>
                         <span className="cs-title">{c.title}</span>
                         <span className="cs-desc">{c.description}</span>

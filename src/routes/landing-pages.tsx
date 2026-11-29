@@ -12,17 +12,15 @@ import { FaqSection } from "@/components/faq-section";
 import { FinalCtaSection, defaultFinalCtaContent } from "@/components/final-cta-section";
 import { SiteFooter } from "@/components/site-footer";
 import { landingComparison, landingFaqItems, landingOffers, landingPainPoints, landingProcess, landingStack } from "@/components/landing-pages-data";
+import { createSeoHead, createServiceSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/landing-pages")({
-  head: () => ({
-    meta: [
-      { title: "Shopify Landing Pages — Theorem Team" },
-      { name: "description", content: "Shopify landing pages designed around your offer, audience, and conversion goal — built to turn campaign traffic into sales." },
-      { property: "og:title", content: "Shopify Landing Pages — Theorem Team" },
-      { property: "og:description", content: "The landing page agency built to turn traffic into sales." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
+  head: () => createSeoHead({
+    title: "Shopify Landing Pages — Theorem Team",
+    description: "Shopify landing pages designed around your offer, audience, and conversion goal — built to turn campaign traffic into sales.",
+    path: "/landing-pages",
+    breadcrumbs: [{ name: "Home", path: "/" }, { name: "Services", path: "/#services" }, { name: "Landing Pages", path: "/landing-pages" }],
+    schemas: [createServiceSchema({ name: "Shopify Landing Pages", description: "Shopify landing pages designed around your offer, audience, and conversion goal — built to turn campaign traffic into sales.", path: "/landing-pages" })],
   }),
   component: LandingPagesPage,
 });

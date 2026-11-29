@@ -13,17 +13,15 @@ import { FaqSection } from "@/components/faq-section";
 import { shopifyBuildFaqItems } from "@/components/shopify-build-faq-data";
 import { FinalCtaSection } from "@/components/final-cta-section";
 import { SiteFooter } from "@/components/site-footer";
+import { createSeoHead, createServiceSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/shopify-build")({
-  head: () => ({
-    meta: [
-      { title: "Shopify Build — Theorem Team" },
-      { name: "description", content: "We design and build Shopify stores, landing pages, and custom features made to perform." },
-      { property: "og:title", content: "Shopify Build — Theorem Team" },
-      { property: "og:description", content: "The Shopify agency that builds to sell." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
+  head: () => createSeoHead({
+    title: "Shopify Build — Theorem Team",
+    description: "We design and build Shopify stores, landing pages, and custom features made to perform.",
+    path: "/shopify-build",
+    breadcrumbs: [{ name: "Home", path: "/" }, { name: "Services", path: "/#services" }, { name: "Shopify Build", path: "/shopify-build" }],
+    schemas: [createServiceSchema({ name: "Shopify Build", description: "We design and build Shopify stores, landing pages, and custom features made to perform.", path: "/shopify-build" })],
   }),
   component: ShopifyBuildPage,
 });

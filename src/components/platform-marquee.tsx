@@ -8,6 +8,7 @@ import claude from "@/assets/platform-claude.svg.asset.json";
 import figma from "@/assets/platform-figma.svg.asset.json";
 import chatGPT from "@/assets/platform-chatgpt.svg.asset.json";
 import lovable from "@/assets/platform-lovable.svg.asset.json";
+import { imageDimensions } from "@/lib/image-dimensions";
 
 const rows = [
   [
@@ -40,7 +41,7 @@ export function PlatformMarquee() {
                     {[0, 1].map((repeat) => (
                       <div className={`platform-sequence${repeat === 1 ? " platform-repeat" : ""}`} key={repeat} aria-hidden={repeat === 1 ? true : undefined}>
                         {logos.map((logo) => (
-                          <img className={`platform-logo platform-logo-${logo.mark}`} src={logo.src} alt={copy === 0 && repeat === 0 ? logo.name : ""} title={logo.name} key={logo.name} decoding="async" />
+                          <img className={`platform-logo platform-logo-${logo.mark}`} src={logo.src} alt={copy === 0 && repeat === 0 ? logo.name : ""} {...imageDimensions(logo.src)} title={logo.name} key={logo.name} decoding="async" />
                         ))}
                       </div>
                     ))}

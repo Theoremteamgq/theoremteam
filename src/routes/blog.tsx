@@ -3,11 +3,18 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { BlogHero } from "@/components/blog-hero";
 import { BlogListing } from "@/components/blog-listing";
+import { createSeoHead } from "@/lib/seo";
 
 const title = "Blog — Ideas For Building Better Ecommerce | Theorem Team";
 const description = "Practical insights on Shopify, CRO, retention, AI ecommerce, and the systems behind high-performing online stores.";
 export const Route = createFileRoute("/blog")({
-  head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }], links: [{ rel: "canonical", href: "https://theoremteam.lovable.app/blog" }] }),
+  head: () => createSeoHead({
+    title,
+    description,
+    path: "/blog",
+    webPageType: "CollectionPage",
+    breadcrumbs: [{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }],
+  }),
   validateSearch: (search: Record<string, unknown>): { topic?: string } => (typeof search["topic"] === "string" && search["topic"] !== "all" ? { topic: search["topic"] } : {}),
   component: BlogPage,
 });
