@@ -4,9 +4,10 @@ import type { Rendered } from "./templates";
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/resend";
 
 export function emailConfig() {
-  const siteUrl = process.env["SITE_URL"] || "https://theoremteam.lovable.app";
+  const siteUrl = process.env["WEBSITE_URL"] || "https://theoremteam.net";
+  const assetBaseUrl = process.env["SITE_URL"] || "https://theoremteam.lovable.app";
   const internal = process.env["INTERNAL_NOTIFICATION_EMAIL"] || "";
-  return { siteUrl, contactEmail: internal, internal, from: process.env["EMAIL_FROM"] || "" };
+  return { siteUrl, assetBaseUrl, contactEmail: internal, internal, from: process.env["EMAIL_FROM"] || "" };
 }
 
 type Job = { submissionType: string; submissionId: string; template: string; to: string; email: Rendered; replyTo?: string | undefined };

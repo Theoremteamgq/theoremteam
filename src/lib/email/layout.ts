@@ -4,6 +4,8 @@ import logoAsset from "@/assets/theorem-team-logo.png.asset.json";
 export type EmailRow = { label: string; value: string };
 export type EmailContent = {
   siteUrl: string;
+  /** Host serving the logo image; defaults to siteUrl. */
+  assetBaseUrl?: string;
   preview: string;
   eyebrow: string;
   intro: string[];
@@ -21,7 +23,7 @@ const font = "'Bricolage Grotesque', Helvetica, Arial, sans-serif";
 
 export function renderEmail(c: EmailContent) {
   const site = c.siteUrl.replace(/\/$/, "");
-  const logo = logoAsset.url.startsWith("http") ? logoAsset.url : `${site}${logoAsset.url}`;
+  const logo = logoAsset.url.startsWith("http") ? logoAsset.url : `${(c.assetBaseUrl || site).replace(/\/$/, "")}${logoAsset.url}`;
   const p = (t: string) => `<p style="margin:0 0 14px;font-size:16px;line-height:1.6;color:#111016;">${escapeHtml(t)}</p>`;
   const rows = c.rows?.length
     ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:10px 0 24px;border:1px solid #e6e6e1;border-radius:12px;border-collapse:separate;">${c.rows.map((r, i) =>

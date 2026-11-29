@@ -5,7 +5,7 @@ import type { consultationSchema } from "@/lib/consultation";
 import type { z } from "zod";
 import { meetingUrl } from "@/lib/consultation";
 
-export type EmailConfig = { siteUrl: string; contactEmail: string };
+export type EmailConfig = { siteUrl: string; contactEmail: string; assetBaseUrl?: string };
 export type Rendered = { subject: string; html: string };
 const stamp = (d: Date) => d.toUTCString();
 
