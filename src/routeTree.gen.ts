@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiEcomRouteImport } from './routes/ai-ecom'
 import { Route as AwardsRouteImport } from './routes/awards'
 import { Route as BlogRouteImport } from './routes/blog'
+import { Route as BlogandresourcesRouteImport } from './routes/blogandresources'
 import { Route as BuildWithUsRouteImport } from './routes/build-with-us'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -31,6 +32,8 @@ import { Route as ShopifyBuildRouteImport } from './routes/shopify-build'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
 import { Route as TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRouteImport } from './routes/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
+import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
+import { Route as BlogandresourcesSlugRouteImport } from './routes/blogandresources_.$slug'
 import { Route as CaseStudiesIndexRouteImport } from './routes/case-studies.index'
 import { Route as CaseStudiesSlugRouteImport } from './routes/case-studies.$slug'
 import { Route as PreBuiltStoreOrderRouteImport } from './routes/pre-built-store_.order'
@@ -61,6 +64,11 @@ const AwardsRoute = AwardsRouteImport.update({
 const BlogRoute = BlogRouteImport.update({
   id: '/blog',
   path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogandresourcesRoute = BlogandresourcesRouteImport.update({
+  id: '/blogandresources',
+  path: '/blogandresources',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuildWithUsRoute = BuildWithUsRouteImport.update({
@@ -153,6 +161,16 @@ const TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRout
       getParentRoute: () => rootRouteImport,
     } as any,
   )
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog_/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogandresourcesSlugRoute = BlogandresourcesSlugRouteImport.update({
+  id: '/blogandresources_/$slug',
+  path: '/blogandresources/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CaseStudiesIndexRoute = CaseStudiesIndexRouteImport.update({
   id: '/case-studies/',
   path: '/case-studies/',
@@ -190,6 +208,7 @@ export interface FileRoutesByFullPath {
   '/ai-ecom': typeof AiEcomRoute
   '/awards': typeof AwardsRoute
   '/blog': typeof BlogRoute
+  '/blogandresources': typeof BlogandresourcesRoute
   '/build-with-us': typeof BuildWithUsRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
@@ -207,6 +226,8 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blogandresources/$slug': typeof BlogandresourcesSlugRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/pre-built-store/order': typeof PreBuiltStoreOrderRoute
   '/services/cro': typeof ServicesCroRoute
@@ -220,6 +241,7 @@ export interface FileRoutesByTo {
   '/ai-ecom': typeof AiEcomRoute
   '/awards': typeof AwardsRoute
   '/blog': typeof BlogRoute
+  '/blogandresources': typeof BlogandresourcesRoute
   '/build-with-us': typeof BuildWithUsRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
@@ -237,6 +259,8 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blogandresources/$slug': typeof BlogandresourcesSlugRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/pre-built-store/order': typeof PreBuiltStoreOrderRoute
   '/services/cro': typeof ServicesCroRoute
@@ -251,6 +275,7 @@ export interface FileRoutesById {
   '/ai-ecom': typeof AiEcomRoute
   '/awards': typeof AwardsRoute
   '/blog': typeof BlogRoute
+  '/blogandresources': typeof BlogandresourcesRoute
   '/build-with-us': typeof BuildWithUsRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
@@ -268,6 +293,8 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
+  '/blog_/$slug': typeof BlogSlugRoute
+  '/blogandresources_/$slug': typeof BlogandresourcesSlugRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/pre-built-store_/order': typeof PreBuiltStoreOrderRoute
   '/services/cro': typeof ServicesCroRoute
@@ -283,6 +310,7 @@ export interface FileRouteTypes {
     | '/ai-ecom'
     | '/awards'
     | '/blog'
+    | '/blogandresources'
     | '/build-with-us'
     | '/contact'
     | '/faq'
@@ -300,6 +328,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms-and-conditions'
     | '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
+    | '/blog/$slug'
+    | '/blogandresources/$slug'
     | '/case-studies/$slug'
     | '/pre-built-store/order'
     | '/services/cro'
@@ -313,6 +343,7 @@ export interface FileRouteTypes {
     | '/ai-ecom'
     | '/awards'
     | '/blog'
+    | '/blogandresources'
     | '/build-with-us'
     | '/contact'
     | '/faq'
@@ -330,6 +361,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms-and-conditions'
     | '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
+    | '/blog/$slug'
+    | '/blogandresources/$slug'
     | '/case-studies/$slug'
     | '/pre-built-store/order'
     | '/services/cro'
@@ -343,6 +376,7 @@ export interface FileRouteTypes {
     | '/ai-ecom'
     | '/awards'
     | '/blog'
+    | '/blogandresources'
     | '/build-with-us'
     | '/contact'
     | '/faq'
@@ -360,6 +394,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms-and-conditions'
     | '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
+    | '/blog_/$slug'
+    | '/blogandresources_/$slug'
     | '/case-studies/$slug'
     | '/pre-built-store_/order'
     | '/services/cro'
@@ -374,6 +410,7 @@ export interface RootRouteChildren {
   AiEcomRoute: typeof AiEcomRoute
   AwardsRoute: typeof AwardsRoute
   BlogRoute: typeof BlogRoute
+  BlogandresourcesRoute: typeof BlogandresourcesRoute
   BuildWithUsRoute: typeof BuildWithUsRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
@@ -391,6 +428,8 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute: typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  BlogandresourcesSlugRoute: typeof BlogandresourcesSlugRoute
   CaseStudiesSlugRoute: typeof CaseStudiesSlugRoute
   PreBuiltStoreOrderRoute: typeof PreBuiltStoreOrderRoute
   ServicesCroRoute: typeof ServicesCroRoute
@@ -434,6 +473,13 @@ declare module '@tanstack/react-router' {
       path: '/blog'
       fullPath: '/blog'
       preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blogandresources': {
+      id: '/blogandresources'
+      path: '/blogandresources'
+      fullPath: '/blogandresources'
+      preLoaderRoute: typeof BlogandresourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/build-with-us': {
@@ -555,6 +601,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog_/$slug': {
+      id: '/blog_/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blogandresources_/$slug': {
+      id: '/blogandresources_/$slug'
+      path: '/blogandresources/$slug'
+      fullPath: '/blogandresources/$slug'
+      preLoaderRoute: typeof BlogandresourcesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/case-studies/': {
       id: '/case-studies/'
       path: '/case-studies'
@@ -606,6 +666,7 @@ const rootRouteChildren: RootRouteChildren = {
   AiEcomRoute: AiEcomRoute,
   AwardsRoute: AwardsRoute,
   BlogRoute: BlogRoute,
+  BlogandresourcesRoute: BlogandresourcesRoute,
   BuildWithUsRoute: BuildWithUsRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
@@ -626,6 +687,8 @@ const rootRouteChildren: RootRouteChildren = {
   TermsAndConditionsRoute: TermsAndConditionsRoute,
   TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute:
     TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  BlogandresourcesSlugRoute: BlogandresourcesSlugRoute,
   CaseStudiesSlugRoute: CaseStudiesSlugRoute,
   PreBuiltStoreOrderRoute: PreBuiltStoreOrderRoute,
   ServicesCroRoute: ServicesCroRoute,

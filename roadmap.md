@@ -134,7 +134,7 @@
 - [x] Use the confirmed prices: $350 for one product, $550 for 25 products and $850 for 100 products.
 - [x] Remove the three preview cards under the storefront image, keeping the large preview and its arrows.
 - [x] Fill the space below the store preview with the supplied client review and verify desktop/mobile layouts.
-- [ ] Connect GET YOUR STORE to secure checkout when the owner supplies the real checkout URL.
+- [x] Connect GET YOUR STORE to the secure live Bachs hosted checkout with signed payment confirmation.
 
 ## Mandatory store application
 - [x] Update package prices to $350 / $550 / $850.
@@ -207,7 +207,7 @@
 - [x] Re-verify question order, answer wording, Contact destination and desktop/phone containment.
 
 ## AI Ecom FAQ — Chat with us destination
-- [ ] Replace the current Contact destination once the owner supplies what "Chat with us." should open.
+- [x] Open the official HubSpot chat widget from "Chat with us." without showing a floating launcher.
 
 ## AI Ecom final call to action
 - [x] Add the existing GET STARTED panel as the page's last section, with the owner-supplied wording and proof figures.
@@ -296,3 +296,10 @@
 ## CRO closing panel
 - [x] Add the GET STARTED panel after the FAQ with CRO-matched wording and the shared Build With Us destination.
 - [x] Keep the owner-supplied proof figures and verify desktop/mobile containment.
+
+## Complete internal blog migration
+- [x] Audit all 21 HubSpot article records, content elements, links, and images.
+- [x] Import each article's featured artwork and generate faithful article data.
+- [x] Build the reusable editorial article page and internal article routes.
+- [x] Connect listing cards, related articles, old blog URLs, metadata, and sitemap.
+- [x] Validate all 21 articles and test desktop/mobile layouts and interactions.

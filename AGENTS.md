@@ -60,7 +60,6 @@ use the editor.
 - Keep ROI math in src/lib/roi-calculator.ts with numeric tests; Resources menus link to /roi-calculator.
 - Audit forms share validation for safe private saves.
 - Shopify Build page: /shopify-build, hero in shopify-build-hero.tsx.
-- Blog at /blog, hero in blog-hero.tsx; its signup saves to newsletter_subscribers (insert-only server fn), separate from the still-inactive footer signup.
 
 - Render the AI Ecom build-section character from its transparent asset pointer with CSS-only looping motion and a reduced-motion stop; this preserves the artwork and keeps motion separate from service copy.
 - Keep the AI Ecom comparison in a separate semantic table component with a horizontally scrollable wrapper; this preserves row-header associations and the highlighted column on mobile.
@@ -70,4 +69,4 @@ use the editor.
 - Keep the CRO problem section separate from result evidence, with static custom interface illustrations and a 3/2/1-column grid; illustrative metrics describe problems, never client performance.
 - Website emails: Resend via src/lib/email (see src/lib/email/AGENTS.md).
 - "Chat with us" CTAs open the official HubSpot widget via src/lib/hubspot-chat.ts (loadImmediately false, load/open on click, html.hs-chat-open CSS gate + remove on close) so no floating launcher ever shows.
-- Blog listing cards live in src/components/blog-posts-data.ts (tested) and link to the existing live theoremteam.net/blogandresources URLs; brand marks only from supplied assets, otherwise neutral topic icons.
+- Blog architecture and verbatim content rules live in src/components/AGENTS.md.
