@@ -3,6 +3,7 @@ import { ArrowRight, Plus } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { DialogTrigger } from "@/components/ui/dialog";
 import { faqItems } from "./faq-data";
+import { hubspotChatAvailable, openHubSpotChat } from "@/lib/hubspot-chat";
 
 type FaqItem = { q: string; a: string };
 
@@ -16,7 +17,7 @@ export function FaqSection({ items = faqItems, contactLink = false, id = "faq" }
         <h2 className="faq-heading" id={`${id}-heading`}>Common Questions.<br />Straight Answers.</h2>
         <div className="faq-more">
           <p>Have more questions?</p>
-          {contactLink ? <Link to="/contact" className="faq-chat">Chat with us. <ArrowRight aria-hidden="true" /></Link> : <DialogTrigger asChild><button type="button" className="faq-chat">Chat with us. <ArrowRight aria-hidden="true" /></button></DialogTrigger>}
+          {hubspotChatAvailable() ? <button type="button" className="faq-chat" onClick={openHubSpotChat}>Chat with us. <ArrowRight aria-hidden="true" /></button> : contactLink ? <Link to="/contact" className="faq-chat">Chat with us. <ArrowRight aria-hidden="true" /></Link> : <DialogTrigger asChild><button type="button" className="faq-chat">Chat with us. <ArrowRight aria-hidden="true" /></button></DialogTrigger>}
         </div>
       </div>
       <div className="faq-list" onKeyDown={(e) => { if (e.key === "Escape") setOpen(null); }}>
