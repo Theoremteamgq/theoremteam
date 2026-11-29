@@ -2487,11 +2487,12 @@ html:not(.hs-chat-open) #hubspot-messages-iframe-container { display: none !impo
 .blog-card { display: flex; flex-direction: column; width: 100%; background: #fff; color: #111016; border: 1px solid #111016; border-radius: 22px; text-decoration: none; transition: box-shadow .2s ease, transform .2s ease; }
 .blog-card:hover { box-shadow: 0 14px 34px -22px rgb(17 16 22 / .45); transform: translateY(-2px); }
 .blog-card:focus-visible { outline: 3px solid #8DC63F; outline-offset: 3px; }
-.blog-card-visual { display: flex; align-items: center; justify-content: center; gap: 16px; height: 206px; margin: 12px 12px 0; padding: 28px; border-bottom: 1px solid rgb(17 16 22 / .14); border-radius: 14px; background-color: #F7F7F5; background-image: linear-gradient(rgb(17 16 22 / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(17 16 22 / .045) 1px, transparent 1px); background-size: 28px 28px; }
-.blog-card-logos { display: flex; align-items: center; gap: 16px; }
+.blog-card-visual { display: flex; align-items: center; justify-content: center; gap: 12px; height: 206px; margin: 12px 12px 0; padding: 28px 18px; border-bottom: 1px solid rgb(17 16 22 / .14); border-radius: 14px; background-color: #F7F7F5; background-image: linear-gradient(rgb(17 16 22 / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(17 16 22 / .045) 1px, transparent 1px); background-size: 28px 28px; }
+.blog-card-logos { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 12px; }
 .blog-card-visual img { max-height: 46px; max-width: 150px; object-fit: contain; }
+.blog-card-logos img { flex: 1 1 auto; min-width: 0; }
 .blog-card-visual .blog-card-badge { max-height: 150px; max-width: 46%; }
-.blog-card-x { font-size: 22px; color: rgb(17 16 22 / .45); }
+.blog-card-x { flex: none; font-size: 22px; color: rgb(17 16 22 / .45); }
 .blog-card-topic { flex-direction: column; }
 .blog-card-icons { display: flex; align-items: center; gap: 14px; }
 .blog-card-icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: #8DC63F; border: 1.5px solid #111016; color: #111016; }
