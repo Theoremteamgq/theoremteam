@@ -4,9 +4,9 @@ import type { Rendered } from "./templates";
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/resend";
 
 export function emailConfig() {
-  const siteUrl = process.env.SITE_URL || "https://theoremteam.lovable.app";
-  const internal = process.env.INTERNAL_NOTIFICATION_EMAIL || "";
-  return { siteUrl, contactEmail: internal, internal, from: process.env.EMAIL_FROM || "" };
+  const siteUrl = process.env["SITE_URL"] || "https://theoremteam.lovable.app";
+  const internal = process.env["INTERNAL_NOTIFICATION_EMAIL"] || "";
+  return { siteUrl, contactEmail: internal, internal, from: process.env["EMAIL_FROM"] || "" };
 }
 
 type Job = { submissionType: string; submissionId: string; template: string; to: string; email: Rendered; replyTo?: string | undefined };
@@ -21,10 +21,10 @@ export async function deliverEmail(job: Job) {
     supabaseAdmin.from("email_send_log").update({ ...fields, updated_at: new Date().toISOString() }).eq("template", job.template).eq("submission_id", job.submissionId);
   try {
     const { from } = emailConfig();
-    if (!process.env.LOVABLE_API_KEY || !process.env.RESEND_API_KEY || !from || !job.to) throw new Error("Email delivery is not configured.");
+    if (!process.env["LOVABLE_API_KEY"] || !process.env["RESEND_API_KEY"] || !from || !job.to) throw new Error("Email delivery is not configured.");
     const res = await fetch(`${GATEWAY_URL}/emails`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.LOVABLE_API_KEY}`, "X-Connection-Api-Key": process.env.RESEND_API_KEY, "Idempotency-Key": `${job.template}-${job.submissionId}` },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env["LOVABLE_API_KEY"]}`, "X-Connection-Api-Key": process.env["RESEND_API_KEY"], "Idempotency-Key": `${job.template}-${job.submissionId}` },
       body: JSON.stringify({ from, to: [job.to], subject: job.email.subject, html: job.email.html, ...(job.replyTo ? { reply_to: job.replyTo } : {}) }),
     });
     const body = await res.text();
