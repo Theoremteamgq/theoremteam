@@ -33,8 +33,10 @@ import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-condi
 import { Route as TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRouteImport } from './routes/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
 import { Route as CaseStudiesIndexRouteImport } from './routes/case-studies.index'
 import { Route as CaseStudiesSlugRouteImport } from './routes/case-studies.$slug'
+import { Route as PreBuiltStoreOrderRouteImport } from './routes/pre-built-store_.order'
 import { Route as ServicesCroRouteImport } from './routes/services/cro'
 import { Route as ServicesRetentionRouteImport } from './routes/services/retention'
+import { Route as ApiPublicBachsWebhookRouteImport } from './routes/api/public/bachs-webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -161,6 +163,11 @@ const CaseStudiesSlugRoute = CaseStudiesSlugRouteImport.update({
   path: '/case-studies/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PreBuiltStoreOrderRoute = PreBuiltStoreOrderRouteImport.update({
+  id: '/pre-built-store_/order',
+  path: '/pre-built-store/order',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesCroRoute = ServicesCroRouteImport.update({
   id: '/services/cro',
   path: '/services/cro',
@@ -169,6 +176,11 @@ const ServicesCroRoute = ServicesCroRouteImport.update({
 const ServicesRetentionRoute = ServicesRetentionRouteImport.update({
   id: '/services/retention',
   path: '/services/retention',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBachsWebhookRoute = ApiPublicBachsWebhookRouteImport.update({
+  id: '/api/public/bachs-webhook',
+  path: '/api/public/bachs-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -196,9 +208,11 @@ export interface FileRoutesByFullPath {
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
+  '/pre-built-store/order': typeof PreBuiltStoreOrderRoute
   '/services/cro': typeof ServicesCroRoute
   '/services/retention': typeof ServicesRetentionRoute
   '/case-studies/': typeof CaseStudiesIndexRoute
+  '/api/public/bachs-webhook': typeof ApiPublicBachsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -224,9 +238,11 @@ export interface FileRoutesByTo {
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
+  '/pre-built-store/order': typeof PreBuiltStoreOrderRoute
   '/services/cro': typeof ServicesCroRoute
   '/services/retention': typeof ServicesRetentionRoute
   '/case-studies': typeof CaseStudiesIndexRoute
+  '/api/public/bachs-webhook': typeof ApiPublicBachsWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -253,9 +269,11 @@ export interface FileRoutesById {
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
+  '/pre-built-store_/order': typeof PreBuiltStoreOrderRoute
   '/services/cro': typeof ServicesCroRoute
   '/services/retention': typeof ServicesRetentionRoute
   '/case-studies/': typeof CaseStudiesIndexRoute
+  '/api/public/bachs-webhook': typeof ApiPublicBachsWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -283,9 +301,11 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
     | '/case-studies/$slug'
+    | '/pre-built-store/order'
     | '/services/cro'
     | '/services/retention'
     | '/case-studies/'
+    | '/api/public/bachs-webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -311,9 +331,11 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
     | '/case-studies/$slug'
+    | '/pre-built-store/order'
     | '/services/cro'
     | '/services/retention'
     | '/case-studies'
+    | '/api/public/bachs-webhook'
   id:
     | '__root__'
     | '/'
@@ -339,9 +361,11 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
     | '/case-studies/$slug'
+    | '/pre-built-store_/order'
     | '/services/cro'
     | '/services/retention'
     | '/case-studies/'
+    | '/api/public/bachs-webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -368,9 +392,11 @@ export interface RootRouteChildren {
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute: typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
   CaseStudiesSlugRoute: typeof CaseStudiesSlugRoute
+  PreBuiltStoreOrderRoute: typeof PreBuiltStoreOrderRoute
   ServicesCroRoute: typeof ServicesCroRoute
   ServicesRetentionRoute: typeof ServicesRetentionRoute
   CaseStudiesIndexRoute: typeof CaseStudiesIndexRoute
+  ApiPublicBachsWebhookRoute: typeof ApiPublicBachsWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -543,6 +569,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CaseStudiesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pre-built-store_/order': {
+      id: '/pre-built-store_/order'
+      path: '/pre-built-store/order'
+      fullPath: '/pre-built-store/order'
+      preLoaderRoute: typeof PreBuiltStoreOrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/cro': {
       id: '/services/cro'
       path: '/services/cro'
@@ -555,6 +588,13 @@ declare module '@tanstack/react-router' {
       path: '/services/retention'
       fullPath: '/services/retention'
       preLoaderRoute: typeof ServicesRetentionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bachs-webhook': {
+      id: '/api/public/bachs-webhook'
+      path: '/api/public/bachs-webhook'
+      fullPath: '/api/public/bachs-webhook'
+      preLoaderRoute: typeof ApiPublicBachsWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -587,9 +627,11 @@ const rootRouteChildren: RootRouteChildren = {
   TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute:
     TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute,
   CaseStudiesSlugRoute: CaseStudiesSlugRoute,
+  PreBuiltStoreOrderRoute: PreBuiltStoreOrderRoute,
   ServicesCroRoute: ServicesCroRoute,
   ServicesRetentionRoute: ServicesRetentionRoute,
   CaseStudiesIndexRoute: CaseStudiesIndexRoute,
+  ApiPublicBachsWebhookRoute: ApiPublicBachsWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

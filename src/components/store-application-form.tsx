@@ -8,6 +8,7 @@ import { applicationBaseSchema, applicationFields, applicationSchema, countryCod
 import { storeApplicationCheckout, submitStoreApplication } from "@/lib/store-application.functions";
 
 const draftKey = "theorem-store-application";
+const orderKey = "theorem-store-order";
 const steps = ["ABOUT YOU", "YOUR BRAND", "YOUR STORE", "REVIEW"];
 const countries = countryCodes.map(code => ({ code, name: new Intl.DisplayNames(["en"], { type: "region" }).of(code) ?? code })).sort((a, b) => a.name.localeCompare(b.name));
 
@@ -48,6 +49,18 @@ export function StoreApplicationForm({ selectedPackage, niche }: { selectedPacka
     if (!draftLoaded || saved) return;
     try { sessionStorage.setItem(draftKey, JSON.stringify({ ...answers, confirmed: false })); } catch { /* Private browsing can disable storage. */ }
   }, [answers, draftLoaded, saved]);
+  useEffect(() => {
+    // Returning from a cancelled Bachs checkout: reopen the saved order so the customer can retry safely.
+    try {
+      if (new URLSearchParams(window.location.search).get("checkout") !== "cancelled") return;
+      const stored = JSON.parse(sessionStorage.getItem(orderKey) ?? "null") as { id?: string; token?: string; package_id?: string; answers?: ApplicationDraft } | null;
+      if (!stored?.id || !stored.token || stored.package_id !== selectedPackage.id || !stored.answers) return;
+      proof.current = { id: stored.id, token: stored.token };
+      setAnswers({ ...emptyApplication, ...stored.answers, confirmed: true });
+      setSaved(true); setOpen(true);
+      setError("Payment was cancelled. No payment was taken. You can try again.");
+    } catch { /* Storage is optional. */ }
+  }, [selectedPackage.id]);
   useEffect(() => { scrollArea.current?.scrollTo({ top: 0 }); }, [step, saved]);
   useEffect(() => {
     if (!open || saved) return;
@@ -93,6 +106,7 @@ export function StoreApplicationForm({ selectedPackage, niche }: { selectedPacka
       proof.current ??= { id: crypto.randomUUID(), token: crypto.randomUUID() };
       await save({ data: { ...proof.current, package_id: selectedPackage.id, answers: result.data } });
       setSaved(true);
+      try { sessionStorage.setItem(orderKey, JSON.stringify({ ...proof.current, package_id: selectedPackage.id, answers: result.data })); } catch { /* Retry after cancel needs storage. */ }
       try { sessionStorage.removeItem(draftKey); } catch { /* No storage required. */ }
     } catch { setError("Your application could not be saved. Please try again. Checkout remains locked until it is saved."); }
     finally { setSaving(false); }
@@ -102,9 +116,11 @@ export function StoreApplicationForm({ selectedPackage, niche }: { selectedPacka
     setSaving(true); setError("");
     try {
       const result = await checkout({ data: proof.current });
-      if (result.url) window.location.assign(result.url);
-      else setError("Checkout is coming soon. Your application is saved; no payment has been taken.");
-    } catch { setError("Complete your store application first."); setSaved(false); setStep(0); }
+      if (result.url) { window.location.assign(result.url); return; }
+      if (result.paidCheckoutId) { window.location.assign(`/pre-built-store/order?checkout_id=${encodeURIComponent(result.paidCheckoutId)}`); return; }
+      if (result.error === "application") { setError("Complete your store application first."); setSaved(false); setStep(0); return; }
+      setError("We couldn't start your payment. Please try again.");
+    } catch { setError("We couldn't start your payment. Please try again."); }
     finally { setSaving(false); }
   }
   const summary = <dl className="store-application-summary">{applicationFields.flat().filter(field => answers[field.key] && (field.key !== "shopify_url" || answers.has_shopify === "Yes")).map(field => <div key={field.key}><dt>{field.label}</dt><dd>{field.key === "country" ? countries.find(c => c.code === answers.country)?.name : answers[field.key]}</dd></div>)}</dl>;
@@ -130,7 +146,7 @@ export function StoreApplicationForm({ selectedPackage, niche }: { selectedPacka
             {summary}
             {error && <p role="status" className="store-application-error">{error}</p>}
             <div className="store-application-actions"><Button type="button" variant="outline" onClick={edit} disabled={saving}><ArrowLeft aria-hidden="true" />EDIT INFORMATION</Button><Button type="button" variant="project" onClick={proceedCheckout} disabled={saving}>CONTINUE TO CHECKOUT<ArrowRight aria-hidden="true" /></Button></div>
-            <p className="store-application-note">Checkout is coming soon. No payment is taken on this page yet.</p>
+            <p className="store-application-note">You will pay on the secure Bachs checkout. Your order is confirmed only once Bachs confirms payment.</p>
           </> : <form onSubmit={proceed} noValidate>
             {step < 3 ? <div className="store-application-fields" key={step}>{fields.map(field => {
               const id = `store-application-${field.key}`;

@@ -1,3 +1,3 @@
 - Resend (owner's choice): pure branded layout.ts, tested templates.ts, server-only send.server.ts logging each send in email_send_log keyed by template+submission so retries never duplicate and failures stay reviewable.
 - Env: EMAIL_FROM, INTERNAL_NOTIFICATION_EMAIL; links/footer use WEBSITE_URL, SITE_URL hosts the logo image.
-- Pre-built order emails send only after confirmed payment; sendPrebuiltOrderEmails stays unwired until checkout exists.
+- Pre-built order emails send only from the Bachs webhook after verified payment (src/lib/store-order.server.ts); replays retry unsent emails only.

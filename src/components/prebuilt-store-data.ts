@@ -95,9 +95,9 @@ export const prebuiltNiches = [
 ] as const;
 
 export const prebuiltCheckout = {
-  url: null as string | null,
+  provider: "Bachs",
   label: "GET YOUR STORE",
-  note: "Secure checkout is coming soon. No payment is taken on this page yet.",
+  note: "Payment is taken on the secure Bachs checkout after your application is saved.",
 } as const;
 
 export const prebuiltIncluded = [
@@ -115,7 +115,7 @@ export const prebuiltSteps = [
   { number: "01", title: "CHOOSE YOUR STORE", description: "Select the store package and niche that fits your business." },
   { number: "02", title: "TELL US ABOUT YOUR BRAND", description: "Complete your store application so we understand what you're building." },
   { number: "03", title: "REVIEW YOUR ORDER", description: "Check your package and submitted information before proceeding." },
-  { number: "04", title: "CHECKOUT", description: "Checkout follows a successfully completed application. Payment will be available once checkout is connected." },
+  { number: "04", title: "CHECKOUT", description: "Checkout follows a successfully completed application. You then pay securely on the Bachs hosted checkout." },
 ] as const;
 
 export const prebuiltReasons = [

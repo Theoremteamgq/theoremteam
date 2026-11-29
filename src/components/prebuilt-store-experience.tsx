@@ -127,7 +127,7 @@ export function PrebuiltStoreExperience() {
               </p>
 
               <StoreApplicationForm key={selectedPackage.id} selectedPackage={selectedPackage} niche={selectedNiche} />
-              <p className="prebuilt-checkout-note" id="prebuilt-checkout-note">Complete your store application first. Checkout is coming soon; no payment is taken yet.</p>
+              <p className="prebuilt-checkout-note" id="prebuilt-checkout-note">Complete your store application first, then pay securely on the Bachs checkout.</p>
               <p className="prebuilt-buy-caption">{prebuiltSections.labels.buyCaption}</p>
               <ul className="prebuilt-security-row" aria-label="Purchase information">
                 <li><LockKeyhole aria-hidden="true" />{prebuiltSections.labels.secureCheckout}</li>

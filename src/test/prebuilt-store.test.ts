@@ -18,8 +18,8 @@ describe("Pre-built store offers", () => {
     expect(prebuiltPackages.every((item) => item.previousPrice !== 399)).toBe(true);
   });
 
-  it("keeps checkout disabled until a real URL is supplied", () => {
-    expect(prebuiltCheckout.url).toBeNull();
+  it("takes payment through Bachs", () => {
+    expect(prebuiltCheckout.provider).toBe("Bachs");
   });
 
   it("offers all ten supplied niche choices", () => {

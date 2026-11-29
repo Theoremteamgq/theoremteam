@@ -2518,3 +2518,7 @@ html:not(.hs-chat-open) #hubspot-messages-iframe-container { display: none !impo
 .blog-filter-select select:focus-visible { outline: 3px solid #8DC63F; outline-offset: 2px; }
 .blog-filter-select svg { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #111016; }
 @media (max-width: 640px) { .blog-filter-select { display: block; } .blog-filters { display: none; } }
+
+.store-order-status { max-width: 680px; margin: 0 auto; padding: 140px 24px 96px; display: grid; gap: 16px; }
+.store-order-status h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1; letter-spacing: -0.02em; }
+.store-order-back { text-decoration: underline; font-weight: 600; }

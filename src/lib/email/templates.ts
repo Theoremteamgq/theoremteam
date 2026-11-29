@@ -42,18 +42,20 @@ export function buildWithUsEmails(c: z.infer<typeof consultationSchema> & { subm
   return { customer, internal };
 }
 
-export type PrebuiltOrder = { applicationId: string; paymentReference: string; product: string; amountPaid: string; answers: Record<string, string | boolean> };
+export type PrebuiltOrder = { applicationId: string; paymentReference: string; product: string; amountPaid: string; paymentStatus?: string; bachsCheckoutId?: string; bachsChargeId?: string; answers: Record<string, string | boolean> };
 const labels: Record<string, string> = { name: "Name", email: "Email", whatsapp: "WhatsApp", country: "Country", brand_name: "Brand name", has_brand: "Existing brand", sells: "Sells", niche: "Niche", has_logo: "Has logo", has_brand_style: "Has brand colours/fonts", has_shopify: "Has Shopify", shopify_url: "Shopify URL", products_ready: "Products ready", product_count: "Product count", product_images: "Product images", product_descriptions: "Product descriptions", goal: "Store goal", design: "Design preferences", example_url: "Example websites", specific_requests: "Specific requests", timeline: "Launch timeline" };
 
 export function prebuiltOrderEmails(o: PrebuiltOrder, cfg: EmailConfig, at: Date) {
   const a = o.answers; const str = (k: string) => String(a[k] ?? "");
   const order: EmailRow[] = [{ label: "Product", value: o.product }, { label: "Amount paid", value: o.amountPaid }, { label: "Order reference", value: o.paymentReference }];
   const details: EmailRow[] = Object.keys(labels).filter(k => k in a).map(k => ({ label: labels[k]!, value: str(k) }));
+  const payment: EmailRow[] = [{ label: "Payment status", value: o.paymentStatus ?? "PAID" }];
+  const bachs: EmailRow[] = [o.bachsCheckoutId ? { label: "Bachs checkout ID", value: o.bachsCheckoutId } : null, o.bachsChargeId ? { label: "Bachs charge ID", value: o.bachsChargeId } : null].filter((r): r is EmailRow => r !== null);
   const customer: Rendered = { subject: "Your Pre-Built Store Details Are In", html: renderEmail({ ...cfg, preview: "Your purchase and store details are confirmed.",
     eyebrow: "PRE-BUILT STORE DETAILS RECEIVED",
     intro: [`Hi ${str("name")},`, "Thank you for your purchase. Your payment is confirmed and we've received your store details."],
-    rows: [...order, ...details.filter(r => ["Brand name", "Niche", "Store goal", "Design preferences", "Launch timeline"].includes(r.label))],
+    rows: [...order, ...payment, ...details.filter(r => ["Brand name", "Niche", "Store goal", "Design preferences", "Launch timeline"].includes(r.label))],
     nextSteps: ["Our team will review your requirements and contact you by email or WhatsApp to confirm anything we need before we start.", `Keep your order reference for your records. Questions? Write to ${cfg.contactEmail}.`] }) };
-  const internal: Rendered = { subject: "NEW PRE-BUILT STORE ORDER", html: renderEmail({ ...cfg, preview: `${str("brand_name")} — ${o.product}`, eyebrow: "NEW PRE-BUILT STORE ORDER", intro: [`${str("name")} paid for ${o.product} and submitted store details.`], rows: [...order, ...details, { label: "Submitted", value: stamp(at) }, { label: "Application ID", value: o.applicationId }] }) };
+  const internal: Rendered = { subject: "NEW PRE-BUILT STORE ORDER", html: renderEmail({ ...cfg, preview: `${str("brand_name")} — ${o.product}`, eyebrow: "NEW PRE-BUILT STORE ORDER", intro: [`${str("name")} paid for ${o.product} and submitted store details.`], rows: [...order, ...payment, ...bachs, { label: "Customer email", value: str("email") }, ...details, { label: "Submitted", value: stamp(at) }, { label: "Application ID", value: o.applicationId }] }) };
   return { customer, internal };
 }
