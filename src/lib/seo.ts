@@ -4,7 +4,7 @@ import { reviewPlatforms } from "@/components/review-platforms-data";
 import { socialProfiles } from "@/components/social-profiles-data";
 import { getPageShareImage, type ShareImage } from "@/lib/seo-share-images";
 
-export const SITE_URL = "https://theoremteam.lovable.app";
+export const SITE_URL = "https://www.theoremteam.net";
 export const SITE_NAME = "Theorem Team";
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;

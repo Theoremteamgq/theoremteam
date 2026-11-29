@@ -11,6 +11,7 @@ import { BlogShare } from "@/components/blog-share";
 import { Button } from "@/components/ui/button";
 import { blogPosts, relatedBlogPosts, type BlogPost } from "@/components/blog-posts-data";
 import { socialProfiles } from "@/components/social-profiles-data";
+import { SITE_URL } from "@/lib/seo";
 import founderPortrait from "@/assets/remilekun-editorial-halftone.png.asset.json";
 import theoremLogo from "@/assets/theorem-team-logo.png.asset.json";
 
@@ -56,7 +57,7 @@ function ArticleNavigation({ post }: { post: BlogPost }) {
 }
 
 export function BlogArticleView({ post }: { post: BlogPost }) {
-  const canonical = `https://theoremteam.lovable.app/blog/${post.slug}`;
+  const canonical = `${SITE_URL}/blog/${post.slug}`;
   const related = relatedBlogPosts(post);
   const responsiveImage = blogFeaturedImages1200[post.slug];
   return <div className="theorem-page">

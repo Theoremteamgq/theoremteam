@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { blogArticles } from "../components/blog-articles-data";
 import { caseStudies } from "../components/case-studies-data";
+import { SITE_URL } from "../lib/seo";
 
-const base = "https://theoremteam.lovable.app";
-const staticPaths = [
+const base = SITE_URL;
+export const staticPaths = [
   "/", "/about", "/contact", "/build-with-us", "/free-shopify-audit", "/awards", "/faq", "/roi-calculator",
   "/blog", "/case-studies", "/partners", "/find-review-us", "/pre-built-store", "/shopify-build", "/landing-pages",
   "/ai-ecom", "/services/retention", "/services/cro", "/terms-and-conditions", "/privacy-policy", "/refund-policy",
@@ -35,13 +36,16 @@ const entries: SitemapEntry[] = [
   })),
 ];
 
+export function buildSitemapXml(): string {
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.map(({ path, image }) => `  <url><loc>${escapeXml(absoluteUrl(path))}</loc>${imageEntry(image)}\n  </url>`).join("\n")}\n</urlset>\n`;
+}
+
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: () => new Response(
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.map(({ path, image }) => `  <url><loc>${escapeXml(absoluteUrl(path))}</loc>${imageEntry(image)}\n  </url>`).join("\n")}\n</urlset>\n`,
-        { headers: { "Content-Type": "application/xml" } },
-      ),
+      GET: () => new Response(buildSitemapXml(), {
+        headers: { "Content-Type": "application/xml" },
+      }),
     },
   },
 });

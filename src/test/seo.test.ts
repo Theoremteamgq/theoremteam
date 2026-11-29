@@ -15,8 +15,8 @@ describe("SEO metadata architecture", () => {
       image: { url: "/__l5e/assets-v1/example/cro.png", width: 1200, height: 630, alt: "CRO analytics" },
       breadcrumbs: [{ name: "Home", path: "/" }, { name: "Services", path: "/#services" }, { name: "CRO", path: "/services/cro" }],
     });
-    expect(head.links).toEqual([{ rel: "canonical", href: "https://theoremteam.lovable.app/services/cro" }]);
-    expect(head.meta).toContainEqual({ property: "og:url", content: "https://theoremteam.lovable.app/services/cro" });
+    expect(head.links).toEqual([{ rel: "canonical", href: "https://www.theoremteam.net/services/cro" }]);
+    expect(head.meta).toContainEqual({ property: "og:url", content: "https://www.theoremteam.net/services/cro" });
     expect(head.meta).toContainEqual({ name: "twitter:title", content: "Conversion Rate Optimization — Theorem Team" });
     expect(head.meta).toContainEqual({ name: "twitter:description", content: "Turn more existing Shopify traffic into customers and revenue." });
     expect(head.meta).toContainEqual({ property: "og:image:width", content: "1200" });
@@ -31,7 +31,7 @@ describe("SEO metadata architecture", () => {
   it("connects services to Theorem Team without inventing a street address", () => {
     const schema = createServiceSchema({ name: "Retention Marketing", description: "Retention systems for repeat purchases.", path: "/services/retention" });
     expect(schema["provider"]).toEqual({ "@id": ORGANIZATION_ID });
-    expect(schema["url"]).toBe("https://theoremteam.lovable.app/services/retention");
+    expect(schema["url"]).toBe("https://www.theoremteam.net/services/retention");
     expect(schema["address"]).toBeUndefined();
   });
 
