@@ -9,7 +9,7 @@ export function emailConfig() {
   return { siteUrl, contactEmail: internal, internal, from: process.env.EMAIL_FROM || "" };
 }
 
-type Job = { submissionType: string; submissionId: string; template: string; to: string; email: Rendered; replyTo?: string };
+type Job = { submissionType: string; submissionId: string; template: string; to: string; email: Rendered; replyTo?: string | undefined };
 
 export async function deliverEmail(job: Job) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -44,7 +44,7 @@ export async function deliverEmail(job: Job) {
 export async function deliverPair(type: string, id: string, customerTo: string, pair: { customer: Rendered; internal: Rendered }, prefix: string) {
   const { internal } = emailConfig();
   await Promise.all([
-    deliverEmail({ submissionType: type, submissionId: id, template: `${prefix}-customer`, to: customerTo, email: pair.customer, replyTo: internal || undefined }),
+    deliverEmail({ submissionType: type, submissionId: id, template: `${prefix}-customer`, to: customerTo, email: pair.customer, ...(internal ? { replyTo: internal } : {}) }),
     deliverEmail({ submissionType: type, submissionId: id, template: `${prefix}-internal`, to: internal, email: pair.internal, replyTo: customerTo }),
   ]);
 }
