@@ -7,28 +7,9 @@ export const croHeroLinks = {
   sprint: "/build-with-us",
 } as const;
 
-const conversionPath = ["TRAFFIC", "EXPERIENCE", "CONVERSION", "REVENUE"] as const;
-
 export function CroHero() {
   return (
     <section className="cro-hero" aria-labelledby="cro-heading">
-      <div className="cro-annotation cro-annotation-conversion" aria-hidden="true">
-        <span><i />CONVERSION RATE</span>
-        <div className="cro-annotation-bars"><b /><b /><b /><b /><b /></div>
-      </div>
-      <div className="cro-annotation cro-annotation-test" aria-hidden="true">
-        <span>A / B TEST</span>
-        <div className="cro-test-split"><b>A</b><b>B</b></div>
-      </div>
-      <div className="cro-annotation cro-annotation-cart" aria-hidden="true">
-        <span>ADD-TO-CART</span>
-        <div className="cro-heatmap"><i /><i /><i /></div>
-      </div>
-      <div className="cro-annotation cro-annotation-checkout" aria-hidden="true">
-        <span>CHECKOUT</span>
-        <div className="cro-checkout-line"><i /><b /><i /></div>
-      </div>
-
       <div className="cro-hero-inner">
         <p className="cro-eyebrow"><span aria-hidden="true" />CONVERSION RATE OPTIMIZATION &amp; EXPERIMENTATION</p>
         <h1 id="cro-heading" className="cro-heading">
@@ -46,15 +27,6 @@ export function CroHero() {
         </div>
         <p className="cro-proof">SHOPIFY CRO <span aria-hidden="true">·</span> DATA-DRIVEN <span aria-hidden="true">·</span> CONVERSION-FOCUSED</p>
       </div>
-
-      <ol className="cro-flow" aria-label="Conversion optimization path">
-        {conversionPath.map((step, index) => (
-          <li key={step}>
-            <span><i aria-hidden="true" />{step}</span>
-            {index < conversionPath.length - 1 && <ArrowRight aria-hidden="true" />}
-          </li>
-        ))}
-      </ol>
     </section>
   );
 }

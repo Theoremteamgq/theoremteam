@@ -31,4 +31,17 @@ describe("CRO service page", () => {
     expect(route).toContain("<CroHero />");
     expect(route).toContain("<SiteFooter />");
   });
+
+  it("keeps the floating labels and conversion-path row out of the hero", () => {
+    const hero = readFileSync(resolve(process.cwd(), "src/components/cro-hero.tsx"), "utf8");
+    expect(hero).not.toContain("cro-annotation");
+    expect(hero).not.toContain("cro-flow");
+    expect(hero).not.toContain("ADD-TO-CART");
+    expect(hero).not.toContain("CHECKOUT");
+    expect(hero).not.toContain("A / B TEST");
+
+    const styles = readFileSync(resolve(process.cwd(), "src/styles.css"), "utf8");
+    expect(styles).not.toContain(".cro-annotation");
+    expect(styles).not.toContain(".cro-flow");
+  });
 });
