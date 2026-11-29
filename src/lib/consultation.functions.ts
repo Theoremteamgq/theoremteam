@@ -13,5 +13,7 @@ export const submitConsultation = createServerFn({ method: "POST" })
       console.error("Consultation storage failed", error.code);
       throw new Error("Your answers could not be saved. Please try again.");
     }
+    const { sendBuildWithUsEmails } = await import("./email/automations.server");
+    await sendBuildWithUsEmails(data);
     return { saved: true };
   });

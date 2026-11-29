@@ -10,5 +10,7 @@ export const submitFreeAudit = createServerFn({ method: "POST" })
       // A duplicate request ID is a retry, never permission to read someone else's request.
       if (error.code !== "23505") throw new Error("Your audit request could not be saved. Please try again.");
     }
+    const { sendFreeAuditEmails } = await import("./email/automations.server");
+    await sendFreeAuditEmails(data);
     return { saved: true };
   });

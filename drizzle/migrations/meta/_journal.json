@@ -22,6 +22,13 @@
       "when": 1795857984464,
       "tag": "0002_create_free_audit_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795953745138,
+      "tag": "0003_create_email_send_log",
+      "breakpoints": true
     }
   ]
 }

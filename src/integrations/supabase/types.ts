@@ -65,6 +65,48 @@ export type Database = {
         }
         Relationships: []
       }
+      email_send_log: {
+        Row: {
+          attempts: number
+          created_at: string
+          error: string | null
+          id: string
+          provider_id: string | null
+          recipient: string
+          status: string
+          submission_id: string
+          submission_type: string
+          template: string
+          updated_at: string
+        }
+        Insert: {
+          attempts?: number
+          created_at?: string
+          error?: string | null
+          id?: string
+          provider_id?: string | null
+          recipient: string
+          status?: string
+          submission_id: string
+          submission_type: string
+          template: string
+          updated_at?: string
+        }
+        Update: {
+          attempts?: number
+          created_at?: string
+          error?: string | null
+          id?: string
+          provider_id?: string | null
+          recipient?: string
+          status?: string
+          submission_id?: string
+          submission_type?: string
+          template?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       free_audit_requests: {
         Row: {
           biggest_problem: string
