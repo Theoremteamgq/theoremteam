@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, ChevronDown, LockKeyhole, MousePointerClick, Smartphone } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { RecognitionSection } from "@/components/recognition-section";
@@ -127,14 +127,6 @@ export function PrebuiltStoreExperience() {
               </p>
 
               <StoreApplicationForm key={selectedPackage.id} selectedPackage={selectedPackage} niche={selectedNiche} />
-              <p className="prebuilt-checkout-note" id="prebuilt-checkout-note">Complete your store application first, then pay securely on the Bachs checkout.</p>
-              <p className="prebuilt-buy-caption">{prebuiltSections.labels.buyCaption}</p>
-              <ul className="prebuilt-security-row" aria-label="Purchase information">
-                <li><LockKeyhole aria-hidden="true" />{prebuiltSections.labels.secureCheckout}</li>
-                <li><Check aria-hidden="true" />{prebuiltSections.labels.shopifyCompatible}</li>
-                <li><Smartphone aria-hidden="true" />{prebuiltSections.labels.mobileOptimized}</li>
-                <li><MousePointerClick aria-hidden="true" />{prebuiltSections.labels.conversionFocused}</li>
-              </ul>
             </div>
           </div>
         </div>

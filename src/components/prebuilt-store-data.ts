@@ -169,11 +169,6 @@ export const prebuiltSections = {
   labels: {
     chooseStore: "Choose Your Store",
     chooseNiche: "Choose Your Niche",
-    buyCaption: "Shopify-ready · Built for customization",
-    secureCheckout: "Secure checkout coming soon",
-    shopifyCompatible: "Shopify compatible",
-    mobileOptimized: "Mobile optimized",
-    conversionFocused: "Conversion-focused",
   },
 } as const;
 
