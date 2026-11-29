@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ShopifyPartnerBadge } from "@/components/shopify-partner-badge";
 import logo from "@/assets/theorem-team-logo.png.asset.json";
-import conversionCrusaderLogo from "@/assets/conversion-crusader-logo.png.asset.json";
+import conversionCrusaderLogo from "@/assets/conversion-crusader-by-theorem-team.png.asset.json";
 import lovablePartner from "@/assets/lovable-partner-mono.svg.asset.json";
 import klaviyoPartner from "@/assets/klaviyo-partner-mono.png.asset.json";
 import { socialProfiles } from "@/components/social-profiles-data";
@@ -55,7 +55,7 @@ export function SiteFooter() {
       <footer className="site-footer" aria-label="Theorem Team footer">
         <div className="footer-grid">
           <div className="footer-newsletter">
-            <h2><img className="footer-newsletter-logo" src={conversionCrusaderLogo.url} alt="Conversion Crusader by Theorem Team" width={314} height={293} /></h2>
+            <h2><img className="footer-newsletter-logo" src={conversionCrusaderLogo.url} alt="Conversion Crusader by Theorem Team" width={318} height={290} /></h2>
             <p>Weekly ecommerce insights, Shopify strategies, CRO tactics, and practical ideas to help you build a better-performing store.</p>
             <div className="footer-signup" aria-label="Newsletter signup">
               <label className="sr-only" htmlFor="newsletter-email">Enter your email</label>
