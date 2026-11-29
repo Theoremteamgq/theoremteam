@@ -12,4 +12,4 @@ export const sendBuildWithUsEmails = (c: z.infer<typeof consultationSchema> & { 
 
 /** Call only after the payment provider confirms payment AND the store details are saved. */
 export const sendPrebuiltOrderEmails = (o: PrebuiltOrder) =>
-  deliverPair("prebuilt_store", o.applicationId, String(o.answers.email), prebuiltOrderEmails(o, emailConfig(), new Date()), "prebuilt-order");
+  deliverPair("prebuilt_store", o.applicationId, String(o.answers["email"]), prebuiltOrderEmails(o, emailConfig(), new Date()), "prebuilt-order");
