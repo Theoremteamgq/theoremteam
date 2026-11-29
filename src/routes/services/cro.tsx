@@ -7,6 +7,8 @@ import { CroStackSection } from "@/components/cro-stack";
 import { RetentionComparison } from "@/components/retention-comparison";
 import { croComparisonContent } from "@/components/cro-comparison-data";
 import { RecognitionSection } from "@/components/recognition-section";
+import { FaqSection } from "@/components/faq-section";
+import { croFaqItems } from "@/components/cro-faq-data";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 
@@ -40,6 +42,7 @@ function CroPage() {
         <CroStackSection />
         <RetentionComparison content={croComparisonContent} id="cro-compare" label="CRO approach comparison" />
         <RecognitionSection />
+        <div className="ret-faq"><FaqSection items={croFaqItems} contactLink id="cro-faq" /></div>
       </main>
       <SiteFooter />
     </div>
