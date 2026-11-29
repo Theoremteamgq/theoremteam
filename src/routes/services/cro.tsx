@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CroHero } from "@/components/cro-hero";
 import { CroResultsShowcase } from "@/components/cro-results-showcase";
+import { CroProblemSection } from "@/components/cro-problem-section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 
@@ -29,6 +30,7 @@ function CroPage() {
       <main className="aie-page cro-page">
         <CroHero />
         <CroResultsShowcase />
+        <CroProblemSection />
       </main>
       <SiteFooter />
     </div>
