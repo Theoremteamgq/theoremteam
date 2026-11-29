@@ -2,7 +2,6 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight, Linkedin } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import founderPortrait from "@/assets/remilekun-editorial-halftone.png.asset.json";
-import { socialProfiles } from "./social-profiles-data";
 import { newsletterSchema } from "@/lib/newsletter";
 import { subscribeNewsletter } from "@/lib/newsletter.functions";
 import { Button } from "@/components/ui/button";
@@ -48,8 +47,8 @@ export function BlogHero() {
         <ul className="blog-founder-tags" aria-label="Areas of expertise"><li>SHOPIFY</li><li>CRO</li><li>ECOMMERCE</li></ul>
         <hr />
         <div className="blog-founder-social">
-          <a href={socialProfiles.LinkedIn} target="_blank" rel="noopener noreferrer"><Linkedin aria-hidden="true" /> LinkedIn <ArrowRight aria-hidden="true" /></a>
-          <a href={socialProfiles.X} target="_blank" rel="noopener noreferrer"><XMark /> X <ArrowRight aria-hidden="true" /></a>
+          <a href="https://www.linkedin.com/in/captaintheorem/" target="_blank" rel="noopener noreferrer"><Linkedin aria-hidden="true" /> LinkedIn <ArrowRight aria-hidden="true" /></a>
+          <a href="https://x.com/CaptainTheorem" target="_blank" rel="noopener noreferrer"><XMark /> X <ArrowRight aria-hidden="true" /></a>
         </div>
       </aside>
     </section>
