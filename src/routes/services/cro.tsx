@@ -6,6 +6,7 @@ import { CroProgrammeSection } from "@/components/cro-programme-section";
 import { CroStackSection } from "@/components/cro-stack";
 import { RetentionComparison } from "@/components/retention-comparison";
 import { croComparisonContent } from "@/components/cro-comparison-data";
+import { RecognitionSection } from "@/components/recognition-section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 
@@ -38,6 +39,7 @@ function CroPage() {
         <CroProgrammeSection />
         <CroStackSection />
         <RetentionComparison content={croComparisonContent} id="cro-compare" label="CRO approach comparison" />
+        <RecognitionSection />
       </main>
       <SiteFooter />
     </div>
