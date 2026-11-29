@@ -2437,3 +2437,10 @@ html:has(.aie-page) { scroll-behavior: smooth; }
 .cro-prog-grid svg { flex-shrink: 0; margin-top: 2px; color: var(--primary); }
 @media (max-width: 1023px) { .cro-prog-card { padding: 36px; } .cro-prog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-flow: row; } }
 @media (max-width: 767px) { .cro-prog-card { padding: 24px; } .cro-prog-top { grid-template-columns: minmax(0, 1fr); gap: 20px; } .cro-prog-top h3 { font-size: 24px; } .cro-prog-mark { order: -1; width: 96px; } .cro-prog-grid { grid-template-columns: minmax(0, 1fr); } }
+.cro-stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1040px; margin: 0 auto; }
+.cro-stack-visual { aspect-ratio: auto; margin: 0; }
+.cro-stack-svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+.cro-stack-heat { fill: color-mix(in oklab, var(--primary) 30%, transparent); }
+.cro-stack-heat-soft { fill: color-mix(in oklab, var(--primary) 18%, transparent); }
+@media (max-width: 680px) { .cro-stack-grid { grid-template-columns: minmax(0, 1fr); } }
+.cro-stack .sbk-head h2 span { display: block; }
