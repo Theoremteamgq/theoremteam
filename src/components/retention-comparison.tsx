@@ -2,7 +2,7 @@ import { CircleCheck, CircleX } from "lucide-react";
 import logo from "@/assets/theorem-team-logo.png.asset.json";
 import { retentionComparisonContent } from "@/components/retention-comparison-data";
 
-type ComparisonContent = { eyebrow: string; heading: string; intro: string; columns: string[]; rows: { label: string; diy: string; agency: string; theorem: string }[]; closing?: string[] };
+type ComparisonContent = { eyebrow: string; heading: string; intro: string; columns: readonly string[]; rows: readonly { label: string; diy: string; agency: string; theorem: string }[]; closing?: readonly string[] };
 
 export function RetentionComparison({ content = retentionComparisonContent, id = "ret-compare", label = "Retention approach comparison" }: { content?: ComparisonContent; id?: string; label?: string } = {}) {
   const { eyebrow, heading, intro, columns, rows, closing } = content;
