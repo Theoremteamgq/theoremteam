@@ -22,6 +22,7 @@ export const Route = createFileRoute("/shopify-build")({
       { property: "og:title", content: "Shopify Build — Theorem Team" },
       { property: "og:description", content: "The Shopify agency that builds to sell." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ShopifyBuildPage,
