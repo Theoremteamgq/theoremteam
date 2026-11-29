@@ -2510,3 +2510,8 @@ html:not(.hs-chat-open) #hubspot-messages-iframe-container { display: none !impo
 .blog-filter[aria-pressed="true"] { background: #111016; color: #fff; }
 .blog-filter:focus-visible { outline: 3px solid #8DC63F; outline-offset: 2px; }
 .blog-filter-count { min-width: 22px; padding: 2px 7px; border-radius: 99px; background: #8DC63F; color: #111016; font-size: 11px; text-align: center; }
+.blog-filter-select { display: none; position: relative; margin: 0 0 22px; }
+.blog-filter-select select { appearance: none; width: 100%; padding: 14px 44px 14px 18px; border: 1px solid #111016; border-radius: 14px; background: #fff; color: #111016; font: inherit; font-size: 15px; font-weight: 700; }
+.blog-filter-select select:focus-visible { outline: 3px solid #8DC63F; outline-offset: 2px; }
+.blog-filter-select svg { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #111016; }
+@media (max-width: 640px) { .blog-filter-select { display: block; } .blog-filters { display: none; } }
