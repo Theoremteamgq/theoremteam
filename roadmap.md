@@ -282,3 +282,8 @@
 - [x] Connect Free CRO Audit to the existing audit page and Book a CRO Sprint to Build With Us.
 - [x] Link the Services menus, homepage CRO card and footer CRO entry to /services/cro.
 - [x] Verify both hero actions, navigation links and desktop/mobile containment.
+
+## CRO results showcase
+- [x] Add the seven genuine result screenshots directly after the hero; exclude the repeated reference image.
+- [x] Preserve original images in bordered white cards with a seamless right-to-left loop and manual dragging.
+- [x] Verify image loading, desktop/mobile scrolling, seam continuity and reduced motion.
