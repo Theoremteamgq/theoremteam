@@ -70,3 +70,4 @@ use the editor.
 - Keep the CRO problem section separate from result evidence, with static custom interface illustrations and a 3/2/1-column grid; illustrative metrics describe problems, never client performance.
 - Website emails: Resend via src/lib/email (see src/lib/email/AGENTS.md).
 - "Chat with us" CTAs open the official HubSpot widget via src/lib/hubspot-chat.ts (loadImmediately false, load/open on click, html.hs-chat-open CSS gate + remove on close) so no floating launcher ever shows.
+- Blog listing cards live in src/components/blog-posts-data.ts (tested) and link to the existing live theoremteam.net/blogandresources URLs; brand marks only from supplied assets, otherwise neutral topic icons.
