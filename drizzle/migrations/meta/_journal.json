@@ -36,6 +36,13 @@
       "when": 1795955185154,
       "tag": "0004_create_newsletter_subscribers",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795969359112,
+      "tag": "0005_bachs_store_orders",
+      "breakpoints": true
     }
   ]
 }

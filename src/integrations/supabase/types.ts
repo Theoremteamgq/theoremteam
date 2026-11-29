@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      bachs_webhook_events: {
+        Row: {
+          event_created_at: string | null
+          id: string
+          outcome: string | null
+          payload: Json
+          processed_at: string | null
+          received_at: string
+          type: string
+        }
+        Insert: {
+          event_created_at?: string | null
+          id: string
+          outcome?: string | null
+          payload: Json
+          processed_at?: string | null
+          received_at?: string
+          type: string
+        }
+        Update: {
+          event_created_at?: string | null
+          id?: string
+          outcome?: string | null
+          payload?: Json
+          processed_at?: string | null
+          received_at?: string
+          type?: string
+        }
+        Relationships: []
+      }
       consultation_requests: {
         Row: {
           budget: string
@@ -181,46 +211,147 @@ export type Database = {
       }
       store_applications: {
         Row: {
+          amount: number | null
           answers: Json
+          bachs_charge_id: string | null
+          bachs_checkout_id: string | null
+          bachs_checkout_url: string | null
           brand_name: string
+          checkout_attempts: number
           country: string
           created_at: string
+          currency: string
           email: string
           id: string
+          last_payment_error: string | null
           name: string
           niche: string
+          order_reference: string | null
           package_id: string
+          paid_at: string | null
+          payment_status: string
           price_usd: number
+          refunded_at: string | null
           token_hash: string
+          updated_at: string
           whatsapp: string
         }
         Insert: {
+          amount?: number | null
           answers: Json
+          bachs_charge_id?: string | null
+          bachs_checkout_id?: string | null
+          bachs_checkout_url?: string | null
           brand_name: string
+          checkout_attempts?: number
           country: string
           created_at?: string
+          currency?: string
           email: string
           id: string
+          last_payment_error?: string | null
           name: string
           niche: string
+          order_reference?: string | null
           package_id: string
+          paid_at?: string | null
+          payment_status?: string
           price_usd: number
+          refunded_at?: string | null
           token_hash: string
+          updated_at?: string
           whatsapp: string
         }
         Update: {
+          amount?: number | null
           answers?: Json
+          bachs_charge_id?: string | null
+          bachs_checkout_id?: string | null
+          bachs_checkout_url?: string | null
           brand_name?: string
+          checkout_attempts?: number
           country?: string
           created_at?: string
+          currency?: string
           email?: string
           id?: string
+          last_payment_error?: string | null
           name?: string
           niche?: string
+          order_reference?: string | null
           package_id?: string
+          paid_at?: string | null
+          payment_status?: string
           price_usd?: number
+          refunded_at?: string | null
           token_hash?: string
+          updated_at?: string
           whatsapp?: string
+        }
+        Relationships: []
+      }
+      store_order_checkouts: {
+        Row: {
+          amount: number
+          application_id: string
+          checkout_id: string
+          checkout_url: string
+          created_at: string
+          currency: string
+          expires_at: string | null
+          reference: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          application_id: string
+          checkout_id: string
+          checkout_url: string
+          created_at?: string
+          currency: string
+          expires_at?: string | null
+          reference: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          application_id?: string
+          checkout_id?: string
+          checkout_url?: string
+          created_at?: string
+          currency?: string
+          expires_at?: string | null
+          reference?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_order_checkouts_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "store_applications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
         }
         Relationships: []
       }
@@ -229,10 +360,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -359,6 +496,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const
