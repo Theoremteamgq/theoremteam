@@ -4,13 +4,13 @@ import { ArrowRight, Bot, ChevronDown, LayoutTemplate, Menu, MousePointerClick, 
 import logoAsset from "@/assets/theorem-team-logo.png.asset.json";
 import { featuredWork } from "@/components/featured-work-data";
 
-type Service = { title: string; icon: LucideIcon; text: string; page?: "/shopify-build" | "/landing-pages" | "/ai-ecom" | "/services/retention" };
+type Service = { title: string; icon: LucideIcon; text: string; page?: "/shopify-build" | "/landing-pages" | "/ai-ecom" | "/services/retention" | "/services/cro" };
 export const services: Service[] = [
   { title: "SHOPIFY BUILD", icon: ShoppingBag, text: "Design and development of high-performing Shopify stores.", page: "/shopify-build" },
   { title: "LANDING PAGES", icon: LayoutTemplate, text: "Conversion-focused pages built around your offer and traffic.", page: "/landing-pages" },
   { title: "AI ECOM", icon: Bot, text: "AI-powered systems and automation for ecommerce teams.", page: "/ai-ecom" },
   { title: "RETENTION", icon: RefreshCcw, text: "Systems designed to increase repeat purchases and customer value.", page: "/services/retention" },
-  { title: "CRO", icon: MousePointerClick, text: "Find friction, fix conversion leaks, and improve revenue from existing traffic." },
+  { title: "CRO", icon: MousePointerClick, text: "Find friction, fix conversion leaks, and improve revenue from existing traffic.", page: "/services/cro" },
 ];
 const resources: { title: string; text: string; page?: "/roi-calculator" | "/case-studies" }[] = [
   { title: "CASE STUDIES", text: "Real project breakdowns and results.", page: "/case-studies" },

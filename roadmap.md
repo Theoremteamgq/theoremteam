@@ -276,3 +276,9 @@
 - [x] Keep the primary button on Build With Us with a short retention label.
 - [x] Add an explore button that scrolls to the What We Build section.
 - [x] Verify labels, destinations, scroll position and desktop/mobile layout.
+
+## CRO service page
+- [x] Build the supplied centered CRO hero with subtle technical details and real proof wording only.
+- [x] Connect Free CRO Audit to the existing audit page and Book a CRO Sprint to Build With Us.
+- [x] Link the Services menus, homepage CRO card and footer CRO entry to /services/cro.
+- [x] Verify both hero actions, navigation links and desktop/mobile containment.

@@ -15,10 +15,9 @@ describe("Shopify Build navigation links", () => {
     expect(item?.anchor).toBeUndefined();
   });
 
-  it("leaves the remaining service menu items pointing at the homepage services list", () => {
-    const others = services.filter((s) => s.title !== "SHOPIFY BUILD" && s.title !== "LANDING PAGES" && s.title !== "AI ECOM" && s.title !== "RETENTION");
-    expect(others).toHaveLength(1);
-    for (const s of others) expect(s.page).toBeUndefined();
+  it("gives every service menu item a dedicated page", () => {
+    expect(services).toHaveLength(5);
+    for (const service of services) expect(service.page).toBeDefined();
   });
 
   it("links the homepage Shopify Build card to the Shopify Build page", () => {
@@ -26,9 +25,8 @@ describe("Shopify Build navigation links", () => {
     expect(card?.page).toBe("/shopify-build");
   });
 
-  it("leaves the remaining homepage service cards opening the enquiry dialog", () => {
-    const others = serviceCards.filter((s) => s.title !== "SHOPIFY BUILD" && s.title !== "LANDING PAGES" && s.title !== "AI ECOM" && s.title !== "RETENTION");
-    expect(others).toHaveLength(1);
-    for (const s of others) expect(s.page).toBeUndefined();
+  it("gives every homepage service card a dedicated page", () => {
+    expect(serviceCards).toHaveLength(5);
+    for (const service of serviceCards) expect(service.page).toBeDefined();
   });
 });

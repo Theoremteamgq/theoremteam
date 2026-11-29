@@ -1,0 +1,34 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { CroHero } from "@/components/cro-hero";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteNav } from "@/components/site-nav";
+
+const title = "Conversion Rate Optimization — Theorem Team";
+const description = "Find conversion friction, prioritize the biggest opportunities, and turn more of your Shopify store's existing traffic into customers and revenue.";
+
+export const Route = createFileRoute("/services/cro")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "https://theoremteam.lovable.app/services/cro" }],
+  }),
+  component: CroPage,
+});
+
+function CroPage() {
+  return (
+    <div className="theorem-page">
+      <SiteNav />
+      <main className="aie-page cro-page">
+        <CroHero />
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}

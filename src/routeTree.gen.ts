@@ -32,6 +32,7 @@ import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-condi
 import { Route as TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRouteImport } from './routes/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
 import { Route as CaseStudiesIndexRouteImport } from './routes/case-studies.index'
 import { Route as CaseStudiesSlugRouteImport } from './routes/case-studies.$slug'
+import { Route as ServicesCroRouteImport } from './routes/services/cro'
 import { Route as ServicesRetentionRouteImport } from './routes/services/retention'
 
 const IndexRoute = IndexRouteImport.update({
@@ -154,6 +155,11 @@ const CaseStudiesSlugRoute = CaseStudiesSlugRouteImport.update({
   path: '/case-studies/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesCroRoute = ServicesCroRouteImport.update({
+  id: '/services/cro',
+  path: '/services/cro',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesRetentionRoute = ServicesRetentionRouteImport.update({
   id: '/services/retention',
   path: '/services/retention',
@@ -183,6 +189,7 @@ export interface FileRoutesByFullPath {
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
+  '/services/cro': typeof ServicesCroRoute
   '/services/retention': typeof ServicesRetentionRoute
   '/case-studies/': typeof CaseStudiesIndexRoute
 }
@@ -209,6 +216,7 @@ export interface FileRoutesByTo {
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
+  '/services/cro': typeof ServicesCroRoute
   '/services/retention': typeof ServicesRetentionRoute
   '/case-studies': typeof CaseStudiesIndexRoute
 }
@@ -236,6 +244,7 @@ export interface FileRoutesById {
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team': typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
+  '/services/cro': typeof ServicesCroRoute
   '/services/retention': typeof ServicesRetentionRoute
   '/case-studies/': typeof CaseStudiesIndexRoute
 }
@@ -264,6 +273,7 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
     | '/case-studies/$slug'
+    | '/services/cro'
     | '/services/retention'
     | '/case-studies/'
   fileRoutesByTo: FileRoutesByTo
@@ -290,6 +300,7 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
     | '/case-studies/$slug'
+    | '/services/cro'
     | '/services/retention'
     | '/case-studies'
   id:
@@ -316,6 +327,7 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/theorem-team-terms-payment-refunds-intellectual-property-liability-theorem-team'
     | '/case-studies/$slug'
+    | '/services/cro'
     | '/services/retention'
     | '/case-studies/'
   fileRoutesById: FileRoutesById
@@ -343,6 +355,7 @@ export interface RootRouteChildren {
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute: typeof TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute
   CaseStudiesSlugRoute: typeof CaseStudiesSlugRoute
+  ServicesCroRoute: typeof ServicesCroRoute
   ServicesRetentionRoute: typeof ServicesRetentionRoute
   CaseStudiesIndexRoute: typeof CaseStudiesIndexRoute
 }
@@ -510,6 +523,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CaseStudiesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/cro': {
+      id: '/services/cro'
+      path: '/services/cro'
+      fullPath: '/services/cro'
+      preLoaderRoute: typeof ServicesCroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/retention': {
       id: '/services/retention'
       path: '/services/retention'
@@ -546,6 +566,7 @@ const rootRouteChildren: RootRouteChildren = {
   TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute:
     TheoremTeamTermsPaymentRefundsIntellectualPropertyLiabilityTheoremTeamRoute,
   CaseStudiesSlugRoute: CaseStudiesSlugRoute,
+  ServicesCroRoute: ServicesCroRoute,
   ServicesRetentionRoute: ServicesRetentionRoute,
   CaseStudiesIndexRoute: CaseStudiesIndexRoute,
 }
