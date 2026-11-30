@@ -35,7 +35,7 @@ export async function subscribeToConversionCrusaders(email: string, source: News
   const found = (await loops("/contacts/find", { query: { email } })) as { subscribed?: boolean; newsletterSource?: string }[];
   const existing = found[0];
   const body: Record<string, unknown> = { email, mailingLists: { [id]: true }, newsletterLastSource: source };
-  if (!existing) { body.subscribed = true; body.newsletterSource = source; body.source = "website newsletter"; }
-  else if (!existing.newsletterSource) body.newsletterSource = source;
+  if (!existing) { body["subscribed"] = true; body["newsletterSource"] = source; body["source"] = "website newsletter"; }
+  else if (!existing.newsletterSource) body["newsletterSource"] = source;
   await loops("/contacts/update", { method: "PUT", body });
 }
