@@ -1,5 +1,9 @@
 # Theorem Team hero
 
+## Google Analytics
+- [x] Install the supplied GA4 measurement ID directly and track page navigation without duplicate initialization.
+- [x] Verify the Analytics script and page-view commands, then save the change.
+
 ## Vercel forms and Lovable checkout
 - [x] Forward generated form, newsletter, checkout and order-status calls to the hosted Lovable backend.
 - [x] Keep payment return URLs on Lovable and preserve private submission storage and signed payment verification.

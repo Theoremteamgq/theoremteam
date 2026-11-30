@@ -14,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { globalStructuredDataScript } from "../lib/seo";
+import { trackGoogleAnalyticsPage } from "../lib/google-analytics";
 
 function NotFoundComponent() {
   return (
@@ -142,6 +143,14 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+
+  useEffect(() => {
+    trackGoogleAnalyticsPage(router.state.location.pathname);
+    return router.subscribe("onResolved", () => {
+      trackGoogleAnalyticsPage(router.state.location.pathname);
+    });
+  }, [router]);
 
   return (
     <QueryClientProvider client={queryClient}>

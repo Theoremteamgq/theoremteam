@@ -2,3 +2,4 @@
 - Vercel forwards generated server-function RPCs unchanged to Lovable via vercel.json; secrets remain on Lovable and checkout return URLs use hosted-checkout.ts rather than caller-supplied headers.
 - Public site origin is SITE_URL in src/lib/seo.ts (the live domain, whose apex 301-redirects to www). Canonicals, share URLs, structured-data ids, article canonicals and the sitemap all derive from it, so a domain change updates the whole site; hosted checkout (hosted-checkout.ts) and media hosting keep their own explicit addresses.
 - Newsletter: Loops via gateway (loops.server.ts); one list found by name, email upsert, first newsletterSource kept, unsubscribes not overridden; Resend only for transactional mail.
+- Google Analytics initializes only after browser hydration through google-analytics.ts; root router navigation emits page views with query/hash-free locations to avoid sending private URL data. Do not add a second tag installation.
