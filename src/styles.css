@@ -1347,6 +1347,10 @@ html:has(.legal-page) { scroll-behavior: smooth; }
   .csd-page { padding: 112px 20px 56px; }
   .csd-metrics-panel { flex-direction: column; }
   .csd-metrics-panel > div + div { border-left: 0; border-top: 1px solid var(--foreground); }
+  .csd-metrics-panel > div { justify-items: center; text-align: center; }
+  .csd-result-card { justify-items: center; text-align: center; }
+  .csd-result-card .csd-badges { justify-content: center; }
+  .csd-client-card { justify-items: center; text-align: center; }
   .csd-nav { grid-template-columns: minmax(0, 1fr); }
   .csd-nav > a.is-next { justify-content: flex-start; text-align: left; flex-direction: row-reverse; }
   .csd-nav > a { font-size: 17px; }
