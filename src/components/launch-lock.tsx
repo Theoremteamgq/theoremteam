@@ -69,7 +69,7 @@ export function LaunchLock({ serverTime, children }: { serverTime: number; child
     {locked ? <div ref={overlay} tabIndex={-1} className={`tt-launch-lock${stage === "fading" ? " tt-launch-fading" : ""}`} role="dialog" aria-modal="true" aria-labelledby="tt-launch-title">
       <div className="tt-launch-content">
         <span className="tt-launch-rule" aria-hidden="true" />
-        <h1 id="tt-launch-title">THE NEW<br />THEOREM TEAM</h1>
+        <h1 id="tt-launch-title">WE'VE BEEN BUILDING SOMETHING.<br /><br />NOW IT'S YOUR TURN TO SEE IT.</h1>
         <p className="tt-launch-date">LAUNCHING DECEMBER 1, 2026</p>
         <div className="tt-launch-countdown" role="timer" aria-live="off" aria-label={`${remaining.days} days, ${remaining.hours} hours, ${remaining.minutes} minutes, ${remaining.seconds} seconds until launch`}>
           {Object.entries(remaining).map(([label, value]) => <div className="tt-launch-unit" key={label}>
