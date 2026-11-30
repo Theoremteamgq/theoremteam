@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { IdentityIntro } from "@/components/identity-intro";
 import { anchoredServerTime, isBeforeLaunch, launchRemaining } from "@/lib/launch-clock";
 import { getLaunchServerTime } from "@/lib/launch-clock.functions";
-import { meetingUrl } from "@/lib/consultation";
+import { ConsultationForm } from "@/components/consultation-form";
 import cookingGif from "@/assets/launch-cooking.gif.asset.json";
 import cookingStill from "@/assets/launch-cooking-still.png.asset.json";
 
@@ -11,7 +11,6 @@ export function LaunchLock({ serverTime, children }: { serverTime: number; child
   const [stage, setStage] = useState<"locked" | "fading" | "open">(isBeforeLaunch(serverTime) ? "locked" : "open");
   const [remaining, setRemaining] = useState(() => launchRemaining(serverTime));
   const overlay = useRef<HTMLDivElement>(null);
-  const [booking, setBooking] = useState(false);
   const readTime = useServerFn(getLaunchServerTime);
 
   useEffect(() => {
@@ -72,6 +71,7 @@ export function LaunchLock({ serverTime, children }: { serverTime: number; child
     <div className="tt-launch-site" inert={locked} aria-hidden={locked ? true : undefined}>{children}</div>
     {locked ? <div ref={overlay} tabIndex={-1} className={`tt-launch-lock${stage === "fading" ? " tt-launch-fading" : ""}`} role="dialog" aria-modal="true" aria-labelledby="tt-launch-title">
       <div className="tt-launch-content">
+        <div className="tt-launch-reveal">
         <picture className="tt-launch-cooking">
           <source media="(prefers-reduced-motion: reduce)" srcSet={cookingStill.url} />
           <img src={cookingGif.url} alt="A man cooking" width={240} height={246} />
@@ -85,12 +85,12 @@ export function LaunchLock({ serverTime, children }: { serverTime: number; child
           </div>)}
         </div>
         <p className="tt-launch-time">12:00 AM WAT · UTC+1</p>
-        <button type="button" className="tt-launch-talk" aria-expanded={booking} aria-controls="tt-launch-booking" onClick={() => setBooking((v) => !v)}>NEED TO TALK TO US BEFORE LAUNCH? <span aria-hidden="true">→</span></button>
-        {booking ? <section id="tt-launch-booking" className="tt-launch-booking" aria-labelledby="tt-launch-booking-title">
-          <h2 id="tt-launch-booking-title">LET'S TALK.</h2>
-          <p>Have a project in mind? You can still book a conversation with Theorem Team before the new site launches.</p>
-          <iframe src={`${meetingUrl}?embed=true`} title="Book a meeting with Theorem Team" loading="lazy" />
-        </section> : null}
+        </div>
+        <section className="tt-launch-booking" aria-labelledby="tt-launch-booking-title">
+          <h2 id="tt-launch-booking-title">LET'S BUILD SOMETHING.</h2>
+          <p className="tt-launch-booking-copy">Tell us a little about your project. We'll review the details and help you figure out the best next step.</p>
+          <ConsultationForm />
+        </section>
       </div>
     </div> : <IdentityIntro />}
   </>;
