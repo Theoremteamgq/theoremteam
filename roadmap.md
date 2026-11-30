@@ -1,5 +1,9 @@
 # Theorem Team hero
 
+## Google Tag Manager
+- [x] Install the supplied GTM container alongside existing Analytics, sharing the data layer.
+- [x] Verify both scripts initialize once and save the change.
+
 ## Google Analytics
 - [x] Install the supplied GA4 measurement ID directly and track page navigation without duplicate initialization.
 - [x] Verify the Analytics script and page-view commands, then save the change.

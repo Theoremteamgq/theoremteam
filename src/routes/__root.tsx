@@ -14,7 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { globalStructuredDataScript } from "../lib/seo";
-import { trackGoogleAnalyticsPage } from "../lib/google-analytics";
+import { GOOGLE_TAG_MANAGER_ID, initializeGoogleTagManager, trackGoogleAnalyticsPage } from "../lib/google-analytics";
 
 function NotFoundComponent() {
   return (
@@ -134,6 +134,15 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GOOGLE_TAG_MANAGER_ID}`}
+            height="0"
+            width="0"
+            hidden
+            title="Google Tag Manager"
+          />
+        </noscript>
         {children}
         <Scripts />
       </body>
@@ -146,6 +155,7 @@ function RootComponent() {
   const router = useRouter();
 
   useEffect(() => {
+    initializeGoogleTagManager();
     trackGoogleAnalyticsPage(router.state.location.pathname);
     return router.subscribe("onResolved", () => {
       trackGoogleAnalyticsPage(router.state.location.pathname);

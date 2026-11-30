@@ -1,4 +1,5 @@
 export const GOOGLE_ANALYTICS_ID = "G-NHCFSTNP3P";
+export const GOOGLE_TAG_MANAGER_ID = "GTM-5RXQCW2F";
 
 declare global {
   interface Window {
@@ -8,6 +9,20 @@ declare global {
 }
 
 let lastPagePath: string | undefined;
+
+export function initializeGoogleTagManager() {
+  if (typeof window === "undefined") return;
+  if ((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return;
+  if (document.getElementById("theorem-google-tag-manager")) return;
+
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const script = document.createElement("script");
+  script.id = "theorem-google-tag-manager";
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_MANAGER_ID}`;
+  document.head.appendChild(script);
+}
 
 export function trackGoogleAnalyticsPage(pathname: string) {
   if (typeof window === "undefined") return;
