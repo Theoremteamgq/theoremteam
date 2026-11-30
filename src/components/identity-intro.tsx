@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import oldLogo from "@/assets/theorem-team-logo.png.asset.json";
+import oldLogo from "@/assets/theorem-team-previous-icon.png.asset.json";
 import newMark from "@/assets/theorem-team-new-mark.png.asset.json";
 
 export const IDENTITY_INTRO_KEY = "theoremTeamNewIdentitySeen";
@@ -28,7 +28,7 @@ export function IdentityIntro() {
     <div className="tt-intro" role="dialog" aria-label="Theorem Team new identity" aria-live="polite">
       <div className="tt-intro-stage">
         <div className="tt-intro-logos">
-          <img className="tt-intro-old" src={oldLogo.url} alt="Previous Theorem Team logo" width={379} height={128} />
+          <img className="tt-intro-old" src={oldLogo.url} alt="Previous Theorem Team logo" width={750} height={770} />
           <img className="tt-intro-new" src={newMark.url} alt="New Theorem Team logo" width={500} height={500} />
         </div>
         <div className="tt-intro-copy">

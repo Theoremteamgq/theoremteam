@@ -2666,7 +2666,7 @@ html.tt-intro-on .tt-intro { position: fixed; inset: 0; z-index: 2147483000; dis
 .tt-intro-stage { display: flex; flex-direction: column; align-items: center; gap: clamp(18px, 3vh, 28px); padding: 24px; }
 .tt-intro-logos { position: relative; display: grid; place-items: center; width: min(78vw, 300px); height: clamp(120px, 26vw, 170px); }
 .tt-intro-logos img { position: absolute; max-width: 100%; height: auto; }
-.tt-intro-old { width: min(78vw, 300px); animation: tt-old .65s cubic-bezier(.65,0,.35,1) .9s forwards; }
+.tt-intro-old { width: clamp(120px, 26vw, 170px); animation: tt-old .65s cubic-bezier(.65,0,.35,1) .9s forwards; }
 .tt-intro-new { width: clamp(120px, 26vw, 170px); mix-blend-mode: multiply; opacity: 0; transform: scale(1.6); filter: blur(6px); animation: tt-new .7s cubic-bezier(.22,1,.36,1) 1.05s forwards; }
 .tt-intro-copy { text-align: center; opacity: 0; transform: translateY(8px); animation: tt-copy .5s cubic-bezier(.22,1,.36,1) 1.6s forwards; }
 .tt-intro-name { margin: 0; font-size: clamp(22px, 5vw, 34px); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
