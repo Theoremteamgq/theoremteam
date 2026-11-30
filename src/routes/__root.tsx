@@ -1,6 +1,4 @@
-import { identityIntroBootScript } from "@/components/identity-intro";
-import { LaunchLock } from "@/components/launch-lock";
-import { getLaunchServerTime } from "@/lib/launch-clock.functions";
+import { IdentityIntro, identityIntroBootScript } from "@/components/identity-intro";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -92,8 +90,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  loader: () => getLaunchServerTime(),
-  head: ({ loaderData }) => ({
+  head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -108,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Theorem Team" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    scripts: [globalStructuredDataScript, { children: identityIntroBootScript(loaderData ?? 0) }],
+    scripts: [globalStructuredDataScript, { children: identityIntroBootScript() }],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
@@ -154,7 +151,6 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const serverTime = Route.useLoaderData();
   const router = useRouter();
 
   useEffect(() => {
@@ -168,7 +164,8 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <LaunchLock serverTime={serverTime}><Outlet /></LaunchLock>
+      <Outlet />
+      <IdentityIntro />
     </QueryClientProvider>
   );
 }

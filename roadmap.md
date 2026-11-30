@@ -1,5 +1,9 @@
 # Theorem Team hero
 
+## Post-launch access
+- [x] Remove the launch gate, countdown styles and server-clock dependency while retaining the identity intro.
+- [x] Verify direct page access with and without JavaScript, intro behaviour and SEO metadata.
+
 ## December launch lock
 - [x] Add server-timed countdown and lock the mounted website without running the intro.
 - [x] Verify midnight WAT release, existing intro, returning visits and phone layouts.
