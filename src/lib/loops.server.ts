@@ -4,15 +4,15 @@ export const NEWSLETTER_LIST_NAME = "Conversion Crusaders";
 export type NewsletterSource = "blog-hero" | "blog-section" | "footer";
 
 async function loops(path: string, init: { method?: string; body?: unknown; query?: Record<string, string> } = {}) {
-  const lovableKey = process.env.LOVABLE_API_KEY;
-  const loopsKey = process.env.LOOPS_API_KEY;
+  const lovableKey = process.env["LOVABLE_API_KEY"];
+  const loopsKey = process.env["LOOPS_API_KEY"];
   if (!lovableKey || !loopsKey) throw new Error("Loops is not configured");
   const url = new URL(`${GATEWAY_URL}${path}`);
   for (const [k, v] of Object.entries(init.query ?? {})) url.searchParams.set(k, v);
   const res = await fetch(url, {
     method: init.method ?? "GET",
     headers: { Authorization: `Bearer ${lovableKey}`, "X-Connection-Api-Key": loopsKey, "Content-Type": "application/json" },
-    body: init.body === undefined ? undefined : JSON.stringify(init.body),
+    body: init.body === undefined ? null : JSON.stringify(init.body),
   });
   const text = await res.text();
   if (!res.ok) throw new Error(`Loops ${path} failed [${res.status}]: ${text}`);
