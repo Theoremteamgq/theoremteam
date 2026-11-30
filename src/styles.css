@@ -2712,12 +2712,30 @@ html.tt-launch-on #hubspot-messages-iframe-container { display: none !important;
 .tt-launch-content { display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); gap: 48px; align-items: center; width: min(100%, 1440px); }
 .tt-launch-content h1 { font-size: clamp(38px, 3.6vw, 60px); }
 .tt-launch-number { font-size: clamp(40px, 3.8vw, 58px); }
-.tt-launch-booking { max-height: calc(100vh - 48px); overflow-y: auto; overscroll-behavior: contain; padding: 32px 28px; background: #fff; border: 1px solid #111016; border-radius: 16px; text-align: left; }
-.tt-launch-booking > h2 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: 0; color: #111016; }
-.tt-launch-booking-copy { margin: 10px 0 20px; font-size: 15px; line-height: 1.5; color: var(--muted-foreground); }
+.tt-launch-booking { max-height: calc(100vh - 32px); overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px; background: #fff; border: 1px solid #111016; border-radius: 12px; text-align: left; }
+.tt-launch-booking > h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: 0; color: #111016; }
+.tt-launch-booking-copy { margin: 7px 0 12px; font-size: 12.5px; line-height: 1.45; color: var(--muted-foreground); }
+/* Compact the shared Build With Us form inside the launch card so the whole screen fits. */
+.tt-launch-booking .consultation-form { min-height: 0; padding: 0; background: transparent; border: 0; border-radius: 0; }
+.tt-launch-booking .section-eyebrow { margin: 0 0 8px; font-size: 10px; }
+.tt-launch-booking .consultation-qualification > h2 { font-size: 16px; line-height: 1.2; margin: 0; }
+.tt-launch-booking .consultation-qualification > .consultation-copy { display: none; }
+.tt-launch-booking .consultation-progress { padding-bottom: 12px; font-size: 10px; }
+.tt-launch-booking .consultation-fields { gap: 13px; padding: 13px 0 6px; }
+.tt-launch-booking .consultation-question > label { font-size: 13px; margin-bottom: 5px; }
+.tt-launch-booking .consultation-question > input, .tt-launch-booking .consultation-question textarea, .tt-launch-booking .consultation-question select { padding: 8px 10px; font-size: 14px; }
+.tt-launch-booking .consultation-question textarea { min-height: 72px; }
+.tt-launch-booking .consultation-actions { margin-top: 2px; }
+.tt-launch-booking .consultation-actions .button-project { gap: 12px; }
+.tt-launch-booking .consultation-small { margin-top: 9px; font-size: 11px; }
+.tt-launch-booking .consultation-error { font-size: 12px; }
+.tt-launch-booking .consultation-booking > h2 { font-size: 17px; margin: 0 0 4px; }
+.tt-launch-booking .consultation-booking .consultation-copy { margin: 6px 0 12px; font-size: 13px; }
+.tt-launch-booking .consultation-calendar { border-radius: 12px; }
+.tt-launch-booking .consultation-calendar iframe { height: 420px; }
 @media (max-width: 1023px) {
   .tt-launch-content { grid-template-columns: minmax(0, 1fr); gap: 36px; width: min(100%, 720px); }
-  .tt-launch-booking { max-height: none; overflow: visible; padding: 24px 16px; }
+  .tt-launch-booking { max-height: none; overflow: visible; padding: 16px 14px; }
 }
 @media (max-width: 767px) {
   .tt-launch-content { padding: 32px 24px; }
