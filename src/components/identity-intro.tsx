@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react";
 import oldLogo from "@/assets/theorem-team-previous-icon.png.asset.json";
 import newMark from "@/assets/theorem-team-new-mark.png.asset.json";
+import { isBeforeLaunch } from "@/lib/launch-clock";
 
 export const IDENTITY_INTRO_KEY = "theoremTeamNewIdentitySeen";
 
 /** Runs before first paint so returning visitors never see the overlay. */
-export const identityIntroBootScript = `try{if(!localStorage.getItem("${IDENTITY_INTRO_KEY}")){window.__ttIntro=1;document.documentElement.classList.add("tt-intro-on")}}catch(e){}`;
+export function identityIntroBootScript(serverTime: number) {
+  if (isBeforeLaunch(serverTime)) return `document.documentElement.classList.add("tt-launch-on");`;
+  return `try{if(!localStorage.getItem("${IDENTITY_INTRO_KEY}")){window.__ttIntro=1;document.documentElement.classList.add("tt-intro-on")}}catch(e){window.__ttIntro=1;document.documentElement.classList.add("tt-intro-on")}`;
+}
 
 export function IdentityIntro() {
   const [done, setDone] = useState(false);

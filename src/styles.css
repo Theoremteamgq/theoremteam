@@ -75,6 +75,8 @@
 }
 
 :root {
+  --launch-background: oklch(0.9756 0.0027 106.5);
+  --launch-ink: oklch(0.177109117 0.01233615 292.736873);
   --cta-ink: oklch(0.177109117 0.01233615 292.736873);
   --radius: 0.5rem;
   --background: oklch(0.985 0.002 100);
@@ -2686,3 +2688,34 @@ html.tt-intro-on .tt-intro { position: fixed; inset: 0; z-index: 2147483000; dis
 }
 @keyframes tt-fade-in { to { opacity: 1; } }
 @keyframes tt-fade-out { to { opacity: 0; visibility: hidden; } }
+
+/* Time-based launch gate; the real website remains mounted and inert behind it. */
+html.tt-launch-on, html.tt-launch-on body { overflow: hidden; overscroll-behavior: none; }
+html.tt-launch-on .tt-launch-site { filter: blur(16px); opacity: .42; pointer-events: none; user-select: none; }
+html.tt-launch-on #hubspot-messages-iframe-container { display: none !important; }
+.tt-launch-lock { position: fixed; inset: 0; z-index: 2147483100; display: grid; place-items: center; overflow: hidden; background: color-mix(in oklab, var(--launch-background) 85%, transparent); color: var(--launch-ink); outline: none; opacity: 1; transition: opacity .45s ease; }
+.tt-launch-fading { opacity: 0; }
+.tt-launch-content { width: min(100%, 1000px); padding: 40px 28px; text-align: center; font-family: var(--font-sans); }
+.tt-launch-rule { display: block; width: 48px; height: 4px; background: var(--primary); margin: 0 auto 32px; }
+.tt-launch-content h1 { margin: 0; font-size: 64px; line-height: 1.03; font-weight: 800; letter-spacing: 0; }
+.tt-launch-date { margin: 28px 0 44px; font-size: 15px; font-weight: 600; letter-spacing: 0; }
+.tt-launch-countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 760px); margin: auto; }
+.tt-launch-unit { position: relative; display: flex; justify-content: center; align-items: baseline; gap: 8px; min-width: 0; }
+.tt-launch-unit:not(:last-child)::after { content: ":"; position: absolute; right: -3px; top: 16px; font-size: 25px; color: var(--launch-ink); }
+.tt-launch-number { font-size: 58px; line-height: 1.15; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tt-launch-label { font-size: 10px; text-transform: uppercase; font-weight: 600; letter-spacing: 0; }
+.tt-launch-time { margin: 30px 0 0; font-size: 12px; color: var(--muted-foreground); letter-spacing: 0; }
+@media (max-width: 767px) {
+  .tt-launch-content { padding: 32px 24px; }
+  .tt-launch-content h1 { font-size: 40px; }
+  .tt-launch-date { font-size: 12px; margin: 24px 0 36px; }
+  .tt-launch-countdown { max-width: 340px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+  .tt-launch-unit { flex-direction: column; align-items: center; gap: 6px; }
+  .tt-launch-number { font-size: 56px; }
+  .tt-launch-label { font-size: 11px; }
+  .tt-launch-unit:not(:last-child)::after { content: none; }
+  .tt-launch-time { margin-top: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-launch-lock { transition: opacity .45s linear; }
+}

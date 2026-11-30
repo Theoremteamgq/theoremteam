@@ -7,7 +7,15 @@ import { getStoreOrderStatus } from "@/lib/store-application.functions";
 
 export const Route = createFileRoute("/pre-built-store_/order")({
   validateSearch: (search: Record<string, unknown>) => ({ checkout_id: typeof search["checkout_id"] === "string" ? search["checkout_id"] : "" }),
-  head: () => ({ meta: [{ title: "Your Order | Theorem Team" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: "Your Order | Theorem Team" },
+    { name: "description", content: "Check the payment status of your Theorem Team Pre-Built Shopify Store order." },
+    { property: "og:title", content: "Your Order | Theorem Team" },
+    { property: "og:description", content: "Check the payment status of your Theorem Team Pre-Built Shopify Store order." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: OrderPage,
 });
 

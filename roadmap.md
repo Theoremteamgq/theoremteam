@@ -1,5 +1,9 @@
 # Theorem Team hero
 
+## December launch lock
+- [x] Add server-timed countdown and lock the mounted website without running the intro.
+- [x] Verify midnight WAT release, existing intro, returning visits and phone layouts.
+
 ## Google Tag Manager
 - [x] Install the supplied GTM container alongside existing Analytics, sharing the data layer.
 - [x] Verify both scripts initialize once and save the change.
