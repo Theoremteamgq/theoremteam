@@ -1,0 +1,40 @@
+# Theorem Team
+
+> Theorem Team is a Shopify-focused ecommerce agency helping ambitious brands design, build, and optimize better digital experiences.
+
+Theorem Team (Theorem Team Ltd) offers Shopify store builds, landing pages, conversion rate optimization, retention marketing and AI ecommerce systems.
+
+## Services
+
+- [Shopify Build](https://www.theoremteam.net/shopify-build): Custom Shopify store design and development.
+- [Landing Pages](https://www.theoremteam.net/landing-pages): Conversion-focused landing pages.
+- [Conversion Rate Optimization](https://www.theoremteam.net/services/cro): CRO for ecommerce stores.
+- [Retention Marketing](https://www.theoremteam.net/services/retention): Email, SMS and retention programmes.
+- [AI Ecom](https://www.theoremteam.net/ai-ecom): AI systems for ecommerce brands.
+- [Pre-Built Store](https://www.theoremteam.net/pre-built-store): Ready-made Shopify store packages.
+- [Free Shopify Audit](https://www.theoremteam.net/free-shopify-audit): Request a free store audit.
+
+## Company
+
+- [Home](https://www.theoremteam.net/): Overview of Theorem Team.
+- [About](https://www.theoremteam.net/about): Company story, founder and team.
+- [Case Studies](https://www.theoremteam.net/case-studies): Client results.
+- [Awards](https://www.theoremteam.net/awards): Recognition and awards.
+- [Partners](https://www.theoremteam.net/partners): Official partners and technology.
+- [Reviews](https://www.theoremteam.net/find-review-us): Independent review profiles.
+- [FAQ](https://www.theoremteam.net/faq): Common questions.
+- [Contact](https://www.theoremteam.net/contact): Get in touch.
+- [Build With Us](https://www.theoremteam.net/build-with-us): Start a project.
+
+## Resources
+
+- [Blog](https://www.theoremteam.net/blog): Articles on Shopify, ecommerce and CRO.
+- [Clutch awards article](https://www.theoremteam.net/blog/theorem-team-recognized-by-clutch-with-three-new-2026-awards): Example blog article.
+- [Bath Savvy Naturals case study](https://www.theoremteam.net/case-studies/bath-savvy-naturals): Example case study.
+- [ROI Calculator](https://www.theoremteam.net/roi-calculator): Estimate ecommerce ROI.
+
+## Optional
+
+- [Terms and Conditions](https://www.theoremteam.net/terms-and-conditions)
+- [Privacy Policy](https://www.theoremteam.net/privacy-policy)
+- [Refund Policy](https://www.theoremteam.net/refund-policy)
