@@ -19,7 +19,17 @@ export function IdentityIntro() {
   useEffect(() => {
     if (!(window as unknown as { __ttIntro?: number }).__ttIntro) { setDone(true); return; }
     document.documentElement.classList.add("tt-intro-on");
-    const t = window.setTimeout(finish, 3000);
+    // Removal follows the on-screen animation itself, so slow hydration cannot
+    // stretch the overlay past its intended ~5.5s.
+    const el = document.querySelector<HTMLElement>(".tt-intro");
+    const exit = el
+      ?.getAnimations()
+      .find((a) => ["tt-exit", "tt-fade-out"].includes((a as CSSAnimation).animationName ?? ""));
+    if (exit) {
+      void exit.finished.then(finish).catch(() => {});
+      return;
+    }
+    const t = window.setTimeout(finish, 5600);
     return () => window.clearTimeout(t);
   }, []);
 
