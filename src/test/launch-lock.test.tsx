@@ -6,6 +6,7 @@ import { identityIntroBootScript } from "@/components/identity-intro";
 const clock = vi.hoisted(() => ({ read: vi.fn<() => Promise<number>>() }));
 vi.mock("@/lib/launch-clock.functions", () => ({ getLaunchServerTime: clock.read }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
+vi.mock("@/components/consultation-form", () => ({ ConsultationForm: () => null }));
 import { LaunchLock } from "@/components/launch-lock";
 
 beforeEach(() => {
