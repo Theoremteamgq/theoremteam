@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Instagram, Linkedin, Youtube, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { FooterNewsletterForm } from "@/components/footer-newsletter-form";
 import { ShopifyPartnerBadge } from "@/components/shopify-partner-badge";
 import logo from "@/assets/theorem-team-logo.png.asset.json";
 import conversionCrusaderLogo from "@/assets/conversion-crusader-by-theorem-team.png.asset.json";
@@ -57,12 +58,7 @@ export function SiteFooter() {
           <div className="footer-newsletter">
             <h2><img className="footer-newsletter-logo" src={conversionCrusaderLogo.url} alt="Conversion Crusader by Theorem Team" width={318} height={290} /></h2>
             <p>Weekly ecommerce insights, Shopify strategies, CRO tactics, and practical ideas to help you build a better-performing store.</p>
-            <div className="footer-signup" aria-label="Newsletter signup">
-              <label className="sr-only" htmlFor="newsletter-email">Enter your email</label>
-              <input id="newsletter-email" type="email" placeholder="Enter your email" autoComplete="email" disabled aria-describedby="newsletter-status" />
-              <Button variant="project" disabled>SUBSCRIBE <ArrowRight aria-hidden="true" /></Button>
-              <small id="newsletter-status">Subscriptions opening soon.</small>
-            </div>
+            <FooterNewsletterForm />
             <div className="footer-socials" aria-label="Social profiles">
               {socials.map(({ name, icon: Icon, href }) => (
                 <span key={name} title={href ? name : `${name} profile coming soon`}>{href ? <Button asChild variant="outline" size="icon"><a href={href} target="_blank" rel="noopener noreferrer" aria-label={name}><Icon aria-hidden="true" /></a></Button> : <Button variant="outline" size="icon" disabled aria-label={name}><Icon aria-hidden="true" /></Button>}</span>

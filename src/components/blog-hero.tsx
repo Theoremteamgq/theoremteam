@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight, Linkedin } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import founderPortrait from "@/assets/remilekun-editorial-halftone.png.asset.json";
-import { newsletterSchema } from "@/lib/newsletter";
+import { newsletterSchema, NEWSLETTER_ERROR } from "@/lib/newsletter";
 import { subscribeNewsletter } from "@/lib/newsletter.functions";
 import { Button } from "@/components/ui/button";
 
@@ -15,11 +15,11 @@ export function BlogHero() {
   const [error, setError] = useState("");
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    const parsed = newsletterSchema.safeParse({ email });
+    const parsed = newsletterSchema.safeParse({ email, source: "blog-hero" });
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? "Enter a valid email address."); return; }
     setError(""); setState("sending");
     try { await subscribe({ data: parsed.data }); setState("done"); }
-    catch (err) { setState("idle"); setError(err instanceof Error ? err.message : "Please try again."); }
+    catch (err) { setState("idle"); setError(NEWSLETTER_ERROR); }
   }
   return (
     <section className="blog-hero" aria-labelledby="blog-hero-heading">
@@ -30,7 +30,7 @@ export function BlogHero() {
         <hr />
         <form className="blog-signup" aria-label="Blog newsletter signup" onSubmit={onSubmit} noValidate>
           <label htmlFor="blog-email" className="blog-signup-label">GET NEW INSIGHTS IN YOUR INBOX <ArrowRight aria-hidden="true" /></label>
-          {state === "done" ? <p className="blog-signup-done" role="status">You're subscribed. New insights will land in your inbox.</p> : (
+          {state === "done" ? <p className="blog-signup-done" role="status"><strong>YOU'RE IN.</strong> You’re now on the Conversion Crusaders list.</p> : (
             <div className="blog-signup-row">
               <input id="blog-email" type="email" autoComplete="email" placeholder="Your email address" value={email} onChange={e => setEmail(e.target.value)} aria-invalid={!!error} aria-describedby={error ? "blog-email-error" : undefined} maxLength={255} required />
               <Button type="submit" variant="project" disabled={state === "sending"}>{state === "sending" ? "SUBSCRIBING…" : "SUBSCRIBE"} <ArrowRight aria-hidden="true" /></Button>
