@@ -2696,8 +2696,11 @@ html.tt-launch-on #hubspot-messages-iframe-container { display: none !important;
 .tt-launch-lock { position: fixed; inset: 0; z-index: 2147483100; display: grid; place-items: center; overflow: hidden; background: color-mix(in oklab, var(--launch-background) 85%, transparent); color: var(--launch-ink); outline: none; opacity: 1; transition: opacity .45s ease; }
 .tt-launch-fading { opacity: 0; }
 .tt-launch-content { width: min(100%, 1000px); padding: 40px 28px; text-align: center; font-family: var(--font-sans); }
-.tt-launch-rule { display: block; width: 48px; height: 4px; background: var(--primary); margin: 0 auto 32px; }
+.tt-launch-cooking { display: block; width: 120px; aspect-ratio: 240 / 246; margin: 0 auto 28px; overflow: hidden; border: 2px solid var(--launch-ink); border-radius: 6px; }
+.tt-launch-cooking img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .tt-launch-content h1 { margin: 0; font-size: 64px; line-height: 1.03; font-weight: 800; letter-spacing: 0; }
+.tt-launch-content h1 span { display: block; }
+.tt-launch-content h1 span + span { margin-top: 24px; }
 .tt-launch-date { margin: 28px 0 44px; font-size: 15px; font-weight: 600; letter-spacing: 0; }
 .tt-launch-countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 760px); margin: auto; }
 .tt-launch-unit { position: relative; display: flex; justify-content: center; align-items: baseline; gap: 8px; min-width: 0; }
@@ -2718,4 +2721,17 @@ html.tt-launch-on #hubspot-messages-iframe-container { display: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .tt-launch-lock { transition: opacity .45s linear; }
+}
+@media (max-height: 760px) {
+  .tt-launch-content { padding-top: 20px; padding-bottom: 20px; }
+  .tt-launch-cooking { width: 96px; margin-bottom: 20px; }
+  .tt-launch-content h1 { font-size: 48px; }
+  .tt-launch-content h1 span + span { margin-top: 16px; }
+  .tt-launch-date { margin-top: 20px; margin-bottom: 28px; }
+  .tt-launch-time { margin-top: 20px; }
+}
+@media (max-width: 767px) and (max-height: 760px) {
+  .tt-launch-content h1 { font-size: 30px; }
+  .tt-launch-countdown { row-gap: 20px; }
+  .tt-launch-number { font-size: 48px; }
 }

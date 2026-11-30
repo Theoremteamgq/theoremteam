@@ -3,6 +3,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { IdentityIntro } from "@/components/identity-intro";
 import { anchoredServerTime, isBeforeLaunch, launchRemaining } from "@/lib/launch-clock";
 import { getLaunchServerTime } from "@/lib/launch-clock.functions";
+import cookingGif from "@/assets/launch-cooking.gif.asset.json";
+import cookingStill from "@/assets/launch-cooking-still.png.asset.json";
 
 export function LaunchLock({ serverTime, children }: { serverTime: number; children: ReactNode }) {
   const [stage, setStage] = useState<"locked" | "fading" | "open">(isBeforeLaunch(serverTime) ? "locked" : "open");
@@ -68,8 +70,11 @@ export function LaunchLock({ serverTime, children }: { serverTime: number; child
     <div className="tt-launch-site" inert={locked} aria-hidden={locked ? true : undefined}>{children}</div>
     {locked ? <div ref={overlay} tabIndex={-1} className={`tt-launch-lock${stage === "fading" ? " tt-launch-fading" : ""}`} role="dialog" aria-modal="true" aria-labelledby="tt-launch-title">
       <div className="tt-launch-content">
-        <span className="tt-launch-rule" aria-hidden="true" />
-        <h1 id="tt-launch-title">WE'VE BEEN BUILDING SOMETHING.<br /><br />NOW IT'S YOUR TURN TO SEE IT.</h1>
+        <picture className="tt-launch-cooking">
+          <source media="(prefers-reduced-motion: reduce)" srcSet={cookingStill.url} />
+          <img src={cookingGif.url} alt="A man cooking" width={240} height={246} />
+        </picture>
+        <h1 id="tt-launch-title"><span>WE'VE BEEN BUILDING SOMETHING.</span><span>NOW IT'S YOUR TURN TO SEE IT.</span></h1>
         <p className="tt-launch-date">LAUNCHING DECEMBER 1, 2026</p>
         <div className="tt-launch-countdown" role="timer" aria-live="off" aria-label={`${remaining.days} days, ${remaining.hours} hours, ${remaining.minutes} minutes, ${remaining.seconds} seconds until launch`}>
           {Object.entries(remaining).map(([label, value]) => <div className="tt-launch-unit" key={label}>
