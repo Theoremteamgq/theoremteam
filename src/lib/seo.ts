@@ -2,7 +2,7 @@ import theoremLogo from "@/assets/theorem-team-logo.png.asset.json";
 import founderPortrait from "@/assets/remilekun-editorial-halftone.png.asset.json";
 import { reviewPlatforms } from "@/components/review-platforms-data";
 import { socialProfiles } from "@/components/social-profiles-data";
-import { getPageShareImage, type ShareImage } from "@/lib/seo-share-images";
+import { getPageShareImage, siteShareImage, type ShareImage } from "@/lib/seo-share-images";
 
 export const SITE_URL = "https://www.theoremteam.net";
 export const SITE_NAME = "Theorem Team";
@@ -60,7 +60,7 @@ export function createSeoHead(options: SeoOptions) {
     modifiedTime,
   } = options;
   const canonical = absoluteSiteUrl(path);
-  const image = options.image ?? getPageShareImage(path);
+  const image = options.image ?? getPageShareImage(path) ?? siteShareImage;
   const pageId = `${canonical}#webpage`;
   const breadcrumbs = options.breadcrumbs ?? (path === "/" ? [] : [
     { name: "Home", path: "/" },

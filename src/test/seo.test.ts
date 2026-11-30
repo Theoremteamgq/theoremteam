@@ -4,7 +4,7 @@ import { blogModifiedDates } from "@/components/blog-seo-data";
 import { blogFeaturedImages1200 } from "@/components/blog-responsive-images";
 import { caseStudies } from "@/components/case-studies-data";
 import { createSeoHead, createServiceSchema, globalStructuredDataScript, ORGANIZATION_ID } from "@/lib/seo";
-import { getCaseStudyShareImage, getPageShareImage } from "@/lib/seo-share-images";
+import { getCaseStudyShareImage, getPageShareImage, siteShareImage } from "@/lib/seo-share-images";
 
 describe("SEO metadata architecture", () => {
   it("creates a self-referencing canonical, complete social metadata, WebPage and breadcrumbs", () => {
@@ -78,5 +78,24 @@ describe("Blog and case-study SEO coverage", () => {
     for (const path of ["/", "/about", "/blog", "/shopify-build", "/landing-pages", "/ai-ecom", "/services/retention", "/services/cro", "/pre-built-store", "/case-studies", "/awards", "/partners", "/find-review-us"]) {
       expect(getPageShareImage(path), path).toMatchObject({ width: 1200, height: 630 });
     }
+  });
+
+  it("uses the supplied brand card as the sitewide social preview image", () => {
+    expect(siteShareImage.url).toContain("/__l5e/assets-v1/");
+    expect(siteShareImage.url).toContain("share-social-preview.png");
+    expect(siteShareImage).toMatchObject({ width: 1200, height: 630 });
+    expect(siteShareImage.alt).toContain("We don't just build stores. We build better commerce.");
+
+    const head = createSeoHead({
+      title: "Contact — Theorem Team",
+      description: "Talk to Theorem Team about a Shopify build.",
+      path: "/contact",
+    });
+    const absolute = `https://www.theoremteam.net${siteShareImage.url}`;
+    expect(head.meta).toContainEqual({ property: "og:image", content: absolute });
+    expect(head.meta).toContainEqual({ name: "twitter:image", content: absolute });
+    expect(head.meta).toContainEqual({ property: "og:image:alt", content: siteShareImage.alt });
+    expect(head.meta).toContainEqual({ name: "twitter:card", content: "summary_large_image" });
+    expect(getPageShareImage("/")).toEqual(siteShareImage);
   });
 });
