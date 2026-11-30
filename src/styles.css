@@ -1264,6 +1264,11 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .cs-filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 28px; scrollbar-width: none; }
 .cs-filters button { flex: none; padding: 9px 16px; border: 1px solid var(--foreground); border-radius: 999px; background: transparent; color: var(--foreground); font-size: 12px; font-weight: 700; letter-spacing: .04em; cursor: pointer; transition: background .2s ease; }
 .cs-filters button.is-active { background: var(--primary); border-color: var(--foreground); }
+.cs-filter-select { display: none; min-width: 0; margin-bottom: 28px; }
+.cs-filter-trigger { height: 48px; width: 100%; min-width: 0; padding: 12px 16px; border: 1px solid var(--foreground); border-radius: 8px; background: var(--background); color: var(--foreground); font-size: 14px; font-weight: 700; letter-spacing: 0; box-shadow: none; }
+.cs-filter-trigger > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.cs-filter-trigger svg { flex-shrink: 0; color: var(--foreground); opacity: 1; }
+@media (max-width: 640px) { .cs-filter-select { display: block; } .cs-filters { display: none; } }
 .cs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .cs-grid > li { min-width: 0; }
 .cs-card { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 16px; border: 1px solid var(--foreground); border-radius: 20px; background: var(--card); color: var(--foreground); text-align: left; font: inherit; cursor: pointer; transition: transform .2s ease; }

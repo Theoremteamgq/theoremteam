@@ -6,6 +6,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { FinalCtaSection } from "@/components/final-cta-section";
 import { caseStudyFilters, filterCaseStudies, type CaseStudyFilter } from "@/components/case-studies-data";
 import { createSeoHead } from "@/lib/seo";
+import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const title = "Shopify Case Studies & Ecommerce Results | Theorem Team";
 const description = "Explore Theorem Team Shopify case studies covering ecommerce design, landing pages, CRO, retention, app development, and measurable business results.";
@@ -33,9 +35,22 @@ function CaseStudiesPage() {
           <p>Explore the Shopify stores, landing pages, ecommerce systems, and growth work we've built for ambitious brands.</p>
         </header>
         <section className="cs-work" aria-label="Case studies">
+          <div className="cs-filter-select">
+            <Select value={filter} onValueChange={(value) => {
+              const selected = caseStudyFilters.find((item) => item === value);
+              if (selected) setFilter(selected);
+            }}>
+              <SelectTrigger aria-label="Filter case studies" className="cs-filter-trigger">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {caseStudyFilters.map((item) => <SelectItem key={item} value={item}>{item}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
           <div className="cs-filters" role="group" aria-label="Filter case studies">
             {caseStudyFilters.map((f) => (
-              <button key={f} type="button" aria-pressed={filter === f} className={filter === f ? "is-active" : undefined} onClick={() => setFilter(f)}>{f}</button>
+              <Button key={f} variant="ghost" type="button" aria-pressed={filter === f} className={filter === f ? "is-active" : undefined} onClick={() => setFilter(f)}>{f}</Button>
             ))}
           </div>
           {items.length ? (
