@@ -1,0 +1,42 @@
+import { useEffect, useState } from "react";
+import oldLogo from "@/assets/theorem-team-logo.png.asset.json";
+import newMark from "@/assets/theorem-team-new-mark.png.asset.json";
+
+export const IDENTITY_INTRO_KEY = "theoremTeamNewIdentitySeen";
+
+/** Runs before first paint so returning visitors never see the overlay. */
+export const identityIntroBootScript = `try{if(!localStorage.getItem("${IDENTITY_INTRO_KEY}")){window.__ttIntro=1;document.documentElement.classList.add("tt-intro-on")}}catch(e){}`;
+
+export function IdentityIntro() {
+  const [done, setDone] = useState(false);
+
+  const finish = () => {
+    try { localStorage.setItem(IDENTITY_INTRO_KEY, "1"); } catch { /* storage blocked */ }
+    document.documentElement.classList.remove("tt-intro-on");
+    setDone(true);
+  };
+
+  useEffect(() => {
+    if (!(window as unknown as { __ttIntro?: number }).__ttIntro) { setDone(true); return; }
+    document.documentElement.classList.add("tt-intro-on");
+    const t = window.setTimeout(finish, 3000);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  if (done) return null;
+  return (
+    <div className="tt-intro" role="dialog" aria-label="Theorem Team new identity" aria-live="polite">
+      <div className="tt-intro-stage">
+        <div className="tt-intro-logos">
+          <img className="tt-intro-old" src={oldLogo.url} alt="Previous Theorem Team logo" width={379} height={128} />
+          <img className="tt-intro-new" src={newMark.url} alt="New Theorem Team logo" width={500} height={500} />
+        </div>
+        <div className="tt-intro-copy">
+          <p className="tt-intro-name">THEOREM TEAM</p>
+          <p className="tt-intro-tag">NEW IDENTITY.<br />BUILT FOR WHAT'S NEXT.</p>
+        </div>
+      </div>
+      <button type="button" className="tt-intro-skip" onClick={finish}>SKIP →</button>
+    </div>
+  );
+}
