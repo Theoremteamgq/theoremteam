@@ -1,5 +1,9 @@
 # Theorem Team hero
 
+## Remove opening animation
+- [x] Remove the identity intro and its startup script/styles without changing page content or SEO information.
+- [x] Verify immediate access for new and returning visitors and preserve search metadata.
+
 ## Post-launch access
 - [x] Remove the launch gate, countdown styles and server-clock dependency while retaining the identity intro.
 - [x] Verify direct page access with and without JavaScript, intro behaviour and SEO metadata.

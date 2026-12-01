@@ -1,4 +1,3 @@
-import { IdentityIntro, identityIntroBootScript } from "@/components/identity-intro";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -105,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Theorem Team" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    scripts: [globalStructuredDataScript, { children: identityIntroBootScript() }],
+    scripts: [globalStructuredDataScript],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
@@ -165,7 +164,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-      <IdentityIntro />
     </QueryClientProvider>
   );
 }
