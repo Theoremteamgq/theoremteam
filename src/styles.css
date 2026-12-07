@@ -1204,6 +1204,13 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .review-platform-actions svg { width: 15px; height: 15px; flex-shrink: 0; transition: transform .18s ease, color .18s ease; }
 .review-platform-card:hover .review-platform-actions svg, .review-platform-actions a:hover svg { transform: translateX(4px); color: color-mix(in oklab, var(--primary) 72%, var(--foreground)); }
 .review-platform-actions a:focus-visible, .review-logo-strip a:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 2px; }
+.review-platform-verified { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; padding: 8px 14px; border: 1px solid color-mix(in oklab, var(--foreground) 22%, transparent); border-radius: 999px; color: var(--foreground); font-size: 11px; font-weight: 750; line-height: 1.4; letter-spacing: .04em; text-decoration: none; transition: border-color .18s ease, background-color .18s ease; }
+.review-platform-verified svg { width: 14px; height: 14px; flex-shrink: 0; color: color-mix(in oklab, var(--primary) 72%, var(--foreground)); }
+.review-platform-verified:hover { border-color: var(--foreground); background: var(--soft-lime); }
+.review-platform-verified:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 999px; }
+@media (max-width: 600px) {
+  .review-platform-verified { padding: 7px 12px; font-size: 10px; }
+}
 .review-invitation { max-width: 1280px; margin: 0 auto; padding: 0 24px clamp(64px, 7vw, 88px); }
 .review-invitation-panel { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: 36px 56px; padding: clamp(30px, 4.5vw, 52px); border: 1px solid var(--foreground); border-radius: 24px; background: var(--soft-lime); }
 .review-invitation-copy .about-hero-eyebrow { margin: 0 0 18px; }

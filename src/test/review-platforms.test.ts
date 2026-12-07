@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { googleProfileUrl, googleReviewUrl, reviewPlatforms, trustpilotProfileUrl } from "@/components/review-platforms-data";
 
@@ -35,5 +37,19 @@ describe("Independent review platforms", () => {
   it("uses the owner-confirmed DesignRush agency profile", () => {
     const designRush = reviewPlatforms.find((platform) => platform.id === "designrush");
     expect(designRush?.profileHref).toBe("https://www.designrush.com/agency/profile/theorem-team");
+  });
+
+  it("carries the owner-supplied TechBehemoths verification link", () => {
+    const techBehemoths = reviewPlatforms.find((platform) => platform.id === "techbehemoths");
+    expect(techBehemoths?.verificationHref).toBe("https://techbehemoths.com/company/theorem-team");
+    expect(techBehemoths?.verificationLabel).toBe("Verified on TechBehemoths");
+    expect(reviewPlatforms.filter((platform) => platform.verificationHref)).toHaveLength(1);
+  });
+
+  it("renders the verification link inside the TechBehemoths card", () => {
+    const route = readFileSync(resolve(process.cwd(), "src/routes/find-review-us.tsx"), "utf8");
+    expect(route).toContain('data-techbehemoths-verification=""');
+    expect(route).toContain("review-platform-verified");
+    expect(route).toContain("platform.verificationHref");
   });
 });

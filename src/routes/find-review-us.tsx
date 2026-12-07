@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BadgeCheck } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
@@ -55,6 +55,18 @@ function FindReviewUsPage() {
                         </a>
                       )}
                     </div>
+                    {platform.verificationHref && (
+                      <a
+                        className="review-platform-verified"
+                        href={platform.verificationHref}
+                        target="_blank"
+                        rel="noopener"
+                        data-techbehemoths-verification=""
+                      >
+                        <BadgeCheck aria-hidden="true" />
+                        {platform.verificationLabel}
+                      </a>
+                    )}
                   </div>
                 </article>
               </li>

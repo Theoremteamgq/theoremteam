@@ -18,6 +18,8 @@ export type ReviewPlatform = {
   profileLabel: string;
   profileHref: string;
   reviewHref?: string;
+  verificationLabel?: string;
+  verificationHref?: string;
 };
 
 export const reviewPlatforms: ReviewPlatform[] = [
@@ -67,6 +69,8 @@ export const reviewPlatforms: ReviewPlatform[] = [
     logo: techBehemoths.url,
     profileLabel: "VIEW TECHBEHEMOTHS PROFILE",
     profileHref: "https://techbehemoths.com/company/theorem-team",
+    verificationLabel: "Verified on TechBehemoths",
+    verificationHref: "https://techbehemoths.com/company/theorem-team",
   },
   {
     id: "designrush",
