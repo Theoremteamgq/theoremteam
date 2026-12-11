@@ -1,45 +1,37 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { applicationPackage, applicationSubmissionSchema, checkoutProofSchema, hasSavedApplication } from "./store-application";
-import { orderReferenceFor } from "./bachs";
+import { applicationPackage, applicationSubmissionSchema, checkoutApplicationSchema, signApplicationSubmission, verifyApplicationSubmission } from "./store-application";
 import { hostedCheckoutOrigin } from "./hosted-checkout";
 
-async function tokenHash(token: string) {
-  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
-  return Array.from(new Uint8Array(bytes), value => value.toString(16).padStart(2, "0")).join("");
-}
 export const submitStoreApplication = createServerFn({ method: "POST" })
   .inputValidator(applicationSubmissionSchema)
   .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const selected = applicationPackage(data.package_id);
-    const hash = await tokenHash(data.token);
-    const { error } = await supabaseAdmin.from("store_applications").insert({
-      id: data.id, token_hash: hash, name: data.answers.name, email: data.answers.email,
-      whatsapp: data.answers.whatsapp, country: data.answers.country, brand_name: data.answers.brand_name,
-      niche: data.answers.niche, package_id: selected.id, price_usd: selected.price, answers: data.answers,
-      order_reference: orderReferenceFor(data.id), amount: selected.price, currency: "USD",
+    const signingSecret = process.env["FORM_SIGNING_SECRET"] ?? "";
+    if (!signingSecret) throw new Error("Application checkout is not configured.");
+    const { sendPrebuiltApplicationEmails } = await import("./email/automations.server");
+    const delivery = await sendPrebuiltApplicationEmails({
+      applicationId: data.id,
+      product: selected.name,
+      price: `$${selected.price.toFixed(2)} USD`,
+      answers: data.answers,
     });
-    if (error) {
-      if (error.code !== "23505") throw new Error("Your application could not be saved. Please try again.");
-      const { data: existing } = await supabaseAdmin.from("store_applications").select("token_hash").eq("id", data.id).maybeSingle();
-      if (existing?.token_hash !== hash) throw new Error("Your application could not be saved. Please try again.");
-    }
-    return { saved: true, package_id: selected.id, price: selected.price };
+    if (!delivery.sent) throw new Error("Your application could not be emailed. Please try again.");
+    const proof = await signApplicationSubmission(data, signingSecret);
+    return { sent: true, proof, package_id: selected.id, price: selected.price };
   });
 
 export const storeApplicationCheckout = createServerFn({ method: "POST" })
-  .inputValidator(checkoutProofSchema)
-  .handler(async ({ data }): Promise<{ url?: string; paidCheckoutId?: string; error?: "application" | "payment" }> => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const hash = await tokenHash(data.token);
-    const { data: application, error } = await supabaseAdmin.from("store_applications").select("token_hash").eq("id", data.id).maybeSingle();
-    if (error || !hasSavedApplication(application, hash)) return { error: "application" };
+  .inputValidator(checkoutApplicationSchema)
+  .handler(async ({ data }): Promise<{ url?: string; checkoutId?: string; attempt?: number; paidCheckoutId?: string; error?: "application" | "payment" }> => {
+    const { proof, checkout_id: _checkoutId, attempt: _attempt, ...application } = data;
+    const verified = await verifyApplicationSubmission(application, proof, process.env["FORM_SIGNING_SECRET"] ?? "");
+    if (!verified) return { error: "application" };
     try {
       const { startCheckout } = await import("./store-order.server");
-      const result = await startCheckout(data.id, hostedCheckoutOrigin);
-      if ("paid" in result) return { paidCheckoutId: result.checkoutId ?? "" };
-      return { url: result.url };
+      const result = await startCheckout(data, hostedCheckoutOrigin);
+      if ("paid" in result) return { paidCheckoutId: result.checkoutId };
+      return { url: result.url, checkoutId: result.checkoutId, attempt: result.attempt };
     } catch (err) {
       console.error("Bachs checkout creation failed:", err instanceof Error ? err.message : err);
       return { error: "payment" };

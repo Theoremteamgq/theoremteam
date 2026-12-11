@@ -35,7 +35,7 @@ export function ConsultationForm() {
       submissionId.current ??= crypto.randomUUID();
       await save({ data: { ...result.data, submission_id: submissionId.current } });
       setSaved(true);
-    } catch { setError("Your answers could not be saved. Please try again, or email Remilekun."); }
+    } catch { setError("Your answers could not be emailed. Please try again, or email Remilekun."); }
     finally { setSaving(false); }
   }
   if (saved) return (
@@ -66,7 +66,7 @@ export function ConsultationForm() {
         {error && <p id="consultation-error" role="alert" className="consultation-error">{error}</p>}
         <div className="consultation-actions">
           <Button type="button" variant="ghost" size="icon" aria-label="Previous step" title="Previous step" disabled={step === 0 || saving} onClick={() => move(step - 1)}><ArrowLeft /></Button>
-          <Button type="submit" variant="project" disabled={saving}>{saving ? "SAVING…" : finalStep ? "SUBMIT & BOOK" : "CONTINUE"}<ArrowRight aria-hidden="true" /></Button>
+          <Button type="submit" variant="project" disabled={saving}>{saving ? "SENDING…" : finalStep ? "SUBMIT & BOOK" : "CONTINUE"}<ArrowRight aria-hidden="true" /></Button>
         </div>
         {finalStep && <p className="consultation-small consultation-privacy">Your answers help us prepare for your call. <Link to="/privacy-policy">Privacy Policy</Link></p>}
       </form>

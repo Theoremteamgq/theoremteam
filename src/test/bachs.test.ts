@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { checkoutReference, paymentMatchesOrder, verifyBachsSignature } from "@/lib/bachs";
+import { checkoutReference, orderReferenceFor, paymentMatchesOrder, verifyBachsSignature } from "@/lib/bachs";
+import { orderDetailsFromSession } from "@/lib/store-order.server";
 
 async function sign(secret: string, msg: string) {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -39,5 +40,16 @@ describe("Bachs payment confirmation", () => {
   it("gives each retry a new unique reference", () => {
     expect(checkoutReference("TT-PBS-ABC", 1)).toBe("TT-PBS-ABC");
     expect(checkoutReference("TT-PBS-ABC", 2)).toBe("TT-PBS-ABC-2");
+  });
+  it("matches a paid webhook to its emailed application using only Bachs metadata", () => {
+    const applicationId = "00000000-0000-4000-8000-000000000001";
+    const reference = orderReferenceFor(applicationId);
+    expect(orderDetailsFromSession({ checkout_id: "chk_test", reference, metadata: { application_id: applicationId, package_id: "one-product", order_reference: reference } })).toEqual({ applicationId, packageId: "one-product", orderReference: reference, reference });
+  });
+  it("rejects a session whose reference or package does not match the application", () => {
+    const applicationId = "00000000-0000-4000-8000-000000000001";
+    const orderReference = orderReferenceFor(applicationId);
+    expect(orderDetailsFromSession({ checkout_id: "chk_test", reference: "OTHER", metadata: { application_id: applicationId, package_id: "one-product", order_reference: orderReference } })).toBeNull();
+    expect(orderDetailsFromSession({ checkout_id: "chk_test", reference: orderReference, metadata: { application_id: applicationId, package_id: "invented", order_reference: orderReference } })).toBeNull();
   });
 });

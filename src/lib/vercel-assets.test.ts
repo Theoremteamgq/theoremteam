@@ -11,7 +11,7 @@ describe("Vercel hosted media", () => {
       },
     );
   });
-  it("forwards form saves, newsletter, checkout and status RPCs to Lovable", () => {
+  it("forwards form emails, newsletter, checkout and status RPCs to Lovable", () => {
     expect(config.rewrites).toContainEqual({
       source: "/_serverFn/:path*",
       destination: "https://theoremteam.lovable.app/_serverFn/:path*",

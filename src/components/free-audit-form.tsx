@@ -41,7 +41,7 @@ export function FreeAuditForm() {
       await save({ data: { ...result.data, id: submissionId.current } });
       setSaved(true);
       requestAnimationFrame(() => { successRef.current?.focus(); successRef.current?.scrollIntoView({ block: "center" }); });
-    } catch { setError("Your audit request could not be saved. Please try again; your answers are still here."); }
+    } catch { setError("Your audit request could not be emailed. Please try again; your answers are still here."); }
     finally { setSaving(false); }
   }
   function field(key: TextKey, label: string, kind: "text" | "email" | "tel" | "url" | "textarea" = "text", required = false, placeholder?: string) {
@@ -73,7 +73,7 @@ export function FreeAuditForm() {
     <fieldset className="audit-fieldset"><legend><span>04</span>YOUR BIGGEST PROBLEM</legend>{field("biggest_problem", "What's the biggest thing you feel is holding your store back right now?", "textarea", false, "Example: We're getting traffic but not enough people are buying...")}</fieldset>
     <fieldset className="audit-fieldset"><legend><span>05</span>FINAL QUESTION</legend>{field("valuable_outcome", "What would make this audit valuable to you?", "textarea")}</fieldset>
     {error && <p className="audit-error" role="alert">{error}</p>}
-    <Button type="submit" variant="project" className="audit-submit" disabled={saving}>{saving ? "SAVING YOUR REQUEST…" : "REQUEST MY FREE AUDIT"}<ArrowRight aria-hidden="true" /></Button>
+    <Button type="submit" variant="project" className="audit-submit" disabled={saving}>{saving ? "SENDING YOUR REQUEST…" : "REQUEST MY FREE AUDIT"}<ArrowRight aria-hidden="true" /></Button>
     <p className="audit-consent">By submitting this form, you agree to be contacted about your audit and potential Shopify services.</p>
   </form>;
 }

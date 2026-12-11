@@ -72,12 +72,35 @@ export const emptyApplication: ApplicationDraft = {
   name: "", email: "", whatsapp: "", country: "", brand_name: "", has_brand: "", sells: "", niche: "", has_logo: "", has_brand_style: "", has_shopify: "", shopify_url: "", products_ready: "", product_count: "", product_images: "", product_descriptions: "", goal: "", design: "", example_url: "", specific_requests: "", timeline: "", confirmed: false,
 };
 export const applicationSubmissionSchema = z.object({
-  id: z.uuid(), token: z.uuid(), package_id: z.string().refine(value => prebuiltPackages.some(p => p.id === value), "Select a valid store package."), answers: applicationSchema,
+  id: z.uuid(), package_id: z.string().refine(value => prebuiltPackages.some(p => p.id === value), "Select a valid store package."), answers: applicationSchema,
 });
-export const checkoutProofSchema = z.object({ id: z.uuid(), token: z.uuid() });
-export function hasSavedApplication(application: { token_hash: string } | null, hash: string) {
-  return application !== null && application.token_hash === hash;
+export const checkoutApplicationSchema = applicationSubmissionSchema.extend({
+  proof: z.string().regex(/^[a-f0-9]{64}$/),
+  checkout_id: z.string().regex(/^chk_[A-Za-z0-9]{4,120}$/).optional(),
+  attempt: z.number().int().min(1).max(100),
+});
+export type ApplicationSubmission = z.infer<typeof applicationSubmissionSchema>;
+export type CheckoutApplication = z.infer<typeof checkoutApplicationSchema>;
+
+const encoder = new TextEncoder();
+async function applicationHmac(data: ApplicationSubmission, secret: string) {
+  const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign("HMAC", key, encoder.encode(JSON.stringify(data)));
+  return Array.from(new Uint8Array(signature), value => value.toString(16).padStart(2, "0")).join("");
 }
+function signaturesEqual(a: string, b: string) {
+  if (a.length !== b.length) return false;
+  let difference = 0;
+  for (let index = 0; index < a.length; index++) difference |= a.charCodeAt(index) ^ b.charCodeAt(index);
+  return difference === 0;
+}
+/** Proves checkout follows an application whose two emails were accepted, without storing the application. */
+export const signApplicationSubmission = (data: ApplicationSubmission, secret: string) => applicationHmac(data, secret);
+export async function verifyApplicationSubmission(data: ApplicationSubmission, proof: string, secret: string) {
+  if (!secret) return false;
+  return signaturesEqual(await applicationHmac(data, secret), proof);
+}
+
 export function applicationPackage(id: string) {
   const result = prebuiltPackages.find(p => p.id === id);
   if (!result) throw new Error("Select a valid store package.");

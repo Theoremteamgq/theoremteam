@@ -42,8 +42,23 @@ export function buildWithUsEmails(c: z.infer<typeof consultationSchema> & { subm
   return { customer, internal };
 }
 
+export type PrebuiltApplication = { applicationId: string; product: string; price: string; answers: Record<string, string | boolean> };
 export type PrebuiltOrder = { applicationId: string; paymentReference: string; product: string; amountPaid: string; paymentStatus?: string; bachsCheckoutId?: string; bachsChargeId?: string; answers: Record<string, string | boolean> };
 const labels: Record<string, string> = { name: "Name", email: "Email", whatsapp: "WhatsApp", country: "Country", brand_name: "Brand name", has_brand: "Existing brand", sells: "Sells", niche: "Niche", has_logo: "Has logo", has_brand_style: "Has brand colours/fonts", has_shopify: "Has Shopify", shopify_url: "Shopify URL", products_ready: "Products ready", product_count: "Product count", product_images: "Product images", product_descriptions: "Product descriptions", goal: "Store goal", design: "Design preferences", example_url: "Example websites", specific_requests: "Specific requests", timeline: "Launch timeline" };
+
+export function prebuiltApplicationEmails(a: PrebuiltApplication, cfg: EmailConfig, at: Date) {
+  const str = (key: string) => String(a.answers[key] ?? "");
+  const details: EmailRow[] = Object.keys(labels).filter(key => key in a.answers).map(key => ({ label: labels[key]!, value: str(key) }));
+  const customer: Rendered = { subject: "Your Pre-Built Store Application Is In", html: renderEmail({ ...cfg, preview: "Your store application has been received.",
+    eyebrow: "PRE-BUILT STORE APPLICATION RECEIVED",
+    intro: [`Hi ${str("name")},`, "Thank you for telling us about your store. We've received your application; no payment is confirmed yet."],
+    rows: [{ label: "Store package", value: a.product }, { label: "Package price", value: a.price }, { label: "Application ID", value: a.applicationId }],
+    nextSteps: ["Continue to the secure Bachs checkout when you are ready. Your order is confirmed only after Bachs verifies your payment.", `Questions? Write to ${cfg.contactEmail}.`] }) };
+  const internal: Rendered = { subject: "NEW PRE-BUILT STORE APPLICATION", html: renderEmail({ ...cfg, preview: `${str("brand_name")} — ${a.product}`, eyebrow: "NEW PRE-BUILT STORE APPLICATION",
+    intro: [`${str("name")} submitted a Pre-Built Store application. Payment has not been confirmed.`],
+    rows: [{ label: "Store package", value: a.product }, { label: "Package price", value: a.price }, ...details, { label: "Submitted", value: stamp(at) }, { label: "Application ID", value: a.applicationId }] }) };
+  return { customer, internal };
+}
 
 export function prebuiltOrderEmails(o: PrebuiltOrder, cfg: EmailConfig, at: Date) {
   const a = o.answers; const str = (k: string) => String(a[k] ?? "");
@@ -56,6 +71,6 @@ export function prebuiltOrderEmails(o: PrebuiltOrder, cfg: EmailConfig, at: Date
     intro: [`Hi ${str("name")},`, "Thank you for your purchase. Your payment is confirmed and we've received your store details."],
     rows: [...order, ...payment, ...details.filter(r => ["Brand name", "Niche", "Store goal", "Design preferences", "Launch timeline"].includes(r.label))],
     nextSteps: ["Our team will review your requirements and contact you by email or WhatsApp to confirm anything we need before we start.", `Keep your order reference for your records. Questions? Write to ${cfg.contactEmail}.`] }) };
-  const internal: Rendered = { subject: "NEW PRE-BUILT STORE ORDER", html: renderEmail({ ...cfg, preview: `${str("brand_name")} — ${o.product}`, eyebrow: "NEW PRE-BUILT STORE ORDER", intro: [`${str("name")} paid for ${o.product} and submitted store details.`], rows: [...order, ...payment, ...bachs, { label: "Customer email", value: str("email") }, ...details, { label: "Submitted", value: stamp(at) }, { label: "Application ID", value: o.applicationId }] }) };
+  const internal: Rendered = { subject: "NEW PRE-BUILT STORE ORDER", html: renderEmail({ ...cfg, preview: `${str("name")} — ${o.product}`, eyebrow: "NEW PRE-BUILT STORE ORDER", intro: [`${str("name")} paid for ${o.product}. The full store requirements are in the application email with the same application ID.`], rows: [...order, ...payment, ...bachs, { label: "Customer email", value: str("email") }, ...details, { label: "Submitted", value: stamp(at) }, { label: "Application ID", value: o.applicationId }] }) };
   return { customer, internal };
 }

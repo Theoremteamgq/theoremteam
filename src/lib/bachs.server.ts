@@ -20,7 +20,20 @@ async function call<T>(method: "GET" | "POST", path: string, body?: unknown, ide
   return JSON.parse(text) as T;
 }
 
-export type BachsSession = { checkout_id: string; checkout_url?: string; status?: string; payment_status?: string | null; amount?: string; currency?: string; reference?: string | null; expires_at?: string | null; charge?: { id?: string; payment_id?: string } | null };
+export type BachsSession = {
+  checkout_id: string;
+  checkout_url?: string;
+  status?: string;
+  payment_status?: string | null;
+  amount?: string;
+  currency?: string;
+  reference?: string | null;
+  expires_at?: string | null;
+  metadata?: Record<string, unknown>;
+  customer_details?: { email?: string; name?: string } | null;
+  customer?: { email?: string; name?: string } | null;
+  charge?: { id?: string; payment_id?: string } | null;
+};
 
 export const createCheckoutSession = (body: Record<string, unknown>, idempotencyKey: string) =>
   call<BachsSession>("POST", "/v1/checkout-sessions", body, idempotencyKey);

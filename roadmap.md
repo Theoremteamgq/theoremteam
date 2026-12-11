@@ -1,5 +1,10 @@
 # Theorem Team hero
 
+## Email-only website without database reads or writes
+- [ ] Deliver audit, consultation and store-application submissions through Resend without saving them.
+- [ ] Make Bachs checkout, signed payment emails and order status work without database records.
+- [ ] Keep newsletter delivery through Loops, remove unused database auth wiring, test all forms and checkout creation.
+
 ## Remove opening animation
 - [x] Remove the identity intro and its startup script/styles without changing page content or SEO information.
 - [x] Verify immediate access for new and returning visitors and preserve search metadata.
