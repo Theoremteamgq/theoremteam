@@ -19,6 +19,7 @@ const dimensions: Readonly<Record<string, { width: number; height: number }>> = 
   "observa-logo.png": { width: 366, height: 365 },
   "platform-chatgpt.svg": { width: 24, height: 24 },
   "platform-claude.svg": { width: 24, height: 24 },
+  "platform-debutify.svg": { width: 180, height: 36 },
   "platform-figma.svg": { width: 24, height: 24 },
   "platform-gempages.svg": { width: 130, height: 24 },
   "platform-gridpixel.webp": { width: 800, height: 124 },

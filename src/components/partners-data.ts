@@ -6,6 +6,7 @@ import kommo from "@/assets/platform-kommo.svg.asset.json";
 import loox from "@/assets/platform-loox.svg.asset.json";
 import lovable from "@/assets/platform-lovable.svg.asset.json";
 import gridPixel from "@/assets/platform-gridpixel.webp.asset.json";
+import debutify from "@/assets/platform-debutify.svg.asset.json";
 import figma from "@/assets/platform-figma.svg.asset.json";
 import chatGPT from "@/assets/platform-chatgpt.svg.asset.json";
 import claude from "@/assets/platform-claude.svg.asset.json";
@@ -86,6 +87,14 @@ export const officialPartners: Partner[] = [
     description: "A commerce-focused technology partner within our broader ecommerce ecosystem.",
     href: "https://www.gridandpixel.com/",
     logo: gridPixel.url,
+  },
+  {
+    id: "debutify",
+    name: "Debutify",
+    category: "SHOPIFY THEME",
+    description: "A conversion-focused Shopify theme platform we use to build fast, high-performing storefronts.",
+    href: "https://debutify.com/?ref=theoremteam",
+    logo: debutify.url,
   },
 ];
 

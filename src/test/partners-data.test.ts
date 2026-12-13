@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { officialPartners, toolkitTools } from "@/components/partners-data";
 
 describe("Partners and toolkit classification", () => {
-  it("contains exactly the eight owner-approved official partners", () => {
+  it("contains exactly the nine owner-approved official partners", () => {
     expect(officialPartners.map((partner) => partner.name)).toEqual([
       "Shopify",
       "Replo",
@@ -12,6 +12,7 @@ describe("Partners and toolkit classification", () => {
       "Loox",
       "Lovable",
       "Grid & Pixel",
+      "Debutify",
     ]);
   });
 
@@ -38,6 +39,7 @@ describe("Partners and toolkit classification", () => {
       Loox: "https://loox.app/",
       Lovable: "https://lovable.dev/",
       "Grid & Pixel": "https://www.gridandpixel.com/",
+      Debutify: "https://debutify.com/?ref=theoremteam",
     });
   });
 });
