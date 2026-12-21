@@ -12,7 +12,7 @@ export type AuthoredBlogArticle = Omit<BlogArticle, "originalUrl" | "sourceTextH
   heroLabel: string;
   intro: string;
   section: string;
-  cta: { heading: string; text: string; label: string };
+  cta?: { heading: string; text: string; label: string };
   /** Owner-prioritised related articles; only slugs that exist are shown. */
   relatedSlugs: readonly string[];
 };
@@ -145,10 +145,5 @@ export const authoredBlogArticles: readonly AuthoredBlogArticle[] = [
       "theorem-team-recognized-by-clutch-with-three-new-2026-awards",
       "why-theorem-team-is-one-of-the-best-global-shopify-agencies-for-dtc-brands",
     ],
-    cta: {
-      heading: "BUILD SOMETHING WITH US.",
-      text: "Looking for a team to build or improve your digital commerce experience?",
-      label: "BUILD WITH US",
-    },
   },
 ];
