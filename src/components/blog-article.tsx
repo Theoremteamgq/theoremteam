@@ -90,7 +90,7 @@ export function BlogArticleView({ post }: { post: BlogPost }) {
           <aside className="blog-article-sidebar">
             <section className="blog-founder-cta" aria-labelledby="blog-founder-cta-title">
               <img src={founderPortrait.url} alt="Remilekun Adeagbo" width={260} height={260} loading="lazy" />
-              <p className="blog-sidebar-label">{post.authorRole ? "ABOUT THE AUTHOR" : "MEET THE FOUNDER"}</p>
+              <p className="blog-sidebar-label">{post.authorRole ? "ABOUT THE FOUNDER" : "MEET THE FOUNDER"}</p>
               <h2>Remilekun Adeagbo</h2>
               <p className="blog-founder-cta-role">{post.authorRole ?? "Founder & Team Lead, Theorem Team"}</p>
               {post.authorRole && <div className="blog-founder-cta-socials">

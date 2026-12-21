@@ -115,7 +115,7 @@ export const authoredBlogArticles: readonly AuthoredBlogArticle[] = [
     seoTitle: "Theorem Team Wins TechBehemoths Awards 2026 — Third Consecutive Year",
     description: "Theorem Team wins the 2026 TechBehemoths Awards in E-Commerce Development, Web Design and WordPress, marking three consecutive years of recognition.",
     author: "Remilekun Adeagbo",
-    authorRole: "Founder, Theorem Team",
+    authorRole: "Founder & Team Lead, Theorem Team",
     heroLabel: "AWARDS",
     section: "Company News / Awards",
     intro: "Three consecutive years. Three award categories. One team committed to building better digital experiences.",
