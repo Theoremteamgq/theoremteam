@@ -87,9 +87,28 @@ describe("blog filters", () => {
       ...post.tags,
       ...post.headings.map((heading) => heading.text),
     ]);
-    expect(content.filter((value) => value.includes("2026"))).toEqual([]);
+    // The landing page article names the real 2026 TechBehemoths award year in the owner's own words.
+    const awardYear = "our 2026 recognition in E-Commerce Development, Web Design, and WordPress";
+    expect(content.filter((value) => value.replace(awardYear, "").includes("2026"))).toEqual([]);
     expect(getBlogPost("best-shopify-landing-page-agency")?.title).toBe("The Best Shopify Landing Page Agencies in 2027 (And What to Look For)");
     expect(getBlogPost("why-theorem-team-is-becoming-africas-leading-shopify-agency-in-2026")?.title).toBe("Why Theorem Team Is Becoming Africa’s Leading Shopify Agency in 2027");
+  });
+
+  it("shows the owner's revised landing page agency article", () => {
+    const article = getBlogPost("best-shopify-landing-page-agency");
+    expect(article?.headings.map((heading) => heading.text)).toEqual([
+      "Why a High-Converting Shopify Landing Page Is Non-Negotiable",
+      "What Makes a Great Shopify Landing Page Agency?",
+      "Shopify Landing Page Agencies Worth Considering",
+      "Why Brands Choose Theorem Team for Shopify Landing Pages",
+      "How We Approach Shopify Landing Page Projects",
+      "Want a Free Shopify Landing Page Audit?",
+    ]);
+    expect(article?.bodyHtml).toContain('<a href="/free-shopify-audit">GET YOUR FREE SHOPIFY AUDIT →</a>');
+    expect(article?.bodyHtml).toContain("<strong>05. Review and Refinement</strong> – We review the finished experience, address feedback, and prepare the page for launch.");
+    for (const removed of ["+48% Conversion Rate", "+2.3x AOV", "6 Industry Awards", "Over 70% of Shopify traffic", "meetings-eu1.hubspot.com"]) {
+      expect(article?.bodyHtml).not.toContain(removed);
+    }
   });
 });
 
