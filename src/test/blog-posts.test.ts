@@ -89,7 +89,7 @@ describe("2026 TechBehemoths awards article", () => {
     expect(article.author).toBe("Remilekun Adeagbo");
     expect(article.authorRole).toBe("Founder, Theorem Team");
     expect(article.publishDate).toBe("2026-12-22");
-    expect(article.heroLabel).toBe("COMPANY NEWS / AWARDS");
+    expect(article.heroLabel).toBe("AWARDS");
     expect(article.seoTitle).toBe("Theorem Team Wins TechBehemoths Awards 2026 — Third Consecutive Year");
     expect(article.description).toBe("Theorem Team wins the 2026 TechBehemoths Awards in E-Commerce Development, Web Design and WordPress, marking three consecutive years of recognition.");
     expect(article.tags).toEqual(["Theorem Team", "TechBehemoths", "Awards 2026", "E-Commerce Development", "Web Design", "WordPress", "Nigeria", "Shopify Agency"]);

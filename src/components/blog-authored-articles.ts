@@ -116,7 +116,7 @@ export const authoredBlogArticles: readonly AuthoredBlogArticle[] = [
     description: "Theorem Team wins the 2026 TechBehemoths Awards in E-Commerce Development, Web Design and WordPress, marking three consecutive years of recognition.",
     author: "Remilekun Adeagbo",
     authorRole: "Founder, Theorem Team",
-    heroLabel: "COMPANY NEWS / AWARDS",
+    heroLabel: "AWARDS",
     section: "Company News / Awards",
     intro: "Three consecutive years. Three award categories. One team committed to building better digital experiences.",
     publishDate: "2026-12-22",
