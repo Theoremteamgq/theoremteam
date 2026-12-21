@@ -152,6 +152,7 @@ export function createBlogPostingSchema(input: {
   path: string;
   image: SeoImage;
   author: string;
+  authorId?: string;
   publishedDate: string;
   modifiedDate?: string;
   section: string;
@@ -166,7 +167,9 @@ export function createBlogPostingSchema(input: {
     "description": input.description,
     "url": url,
     "image": { "@id": `${absoluteSiteUrl(input.image.url)}#image` },
-    "author": { "@type": "Organization", "name": input.author, "@id": ORGANIZATION_ID },
+    "author": input.authorId
+      ? { "@type": "Person", "name": input.author, "@id": input.authorId }
+      : { "@type": "Organization", "name": input.author, "@id": ORGANIZATION_ID },
     "publisher": { "@id": ORGANIZATION_ID },
     "datePublished": input.publishedDate,
     ...(input.modifiedDate ? { "dateModified": input.modifiedDate } : {}),

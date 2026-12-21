@@ -29,6 +29,7 @@ Theorem Team (Theorem Team Ltd) offers Shopify store builds, landing pages, conv
 ## Resources
 
 - [Blog](https://www.theoremteam.net/blog): Articles on Shopify, ecommerce and CRO.
+- [TechBehemoths Awards 2026 article](https://www.theoremteam.net/blog/theorem-team-techbehemoths-awards-third-consecutive-year-2026): Theorem Team wins the 2026 TechBehemoths Awards in E-Commerce Development, Web Design and WordPress.
 - [Clutch awards article](https://www.theoremteam.net/blog/theorem-team-recognized-by-clutch-with-three-new-2026-awards): Example blog article.
 - [Bath Savvy Naturals case study](https://www.theoremteam.net/case-studies/bath-savvy-naturals): Example case study.
 - [ROI Calculator](https://www.theoremteam.net/roi-calculator): Estimate ecommerce ROI.

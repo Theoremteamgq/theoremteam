@@ -51,10 +51,10 @@ describe("SEO metadata architecture", () => {
 });
 
 describe("Blog and case-study SEO coverage", () => {
-  it("gives all 21 articles unique metadata, a real modified date and responsive artwork", () => {
-    expect(blogPosts).toHaveLength(21);
-    expect(new Set(blogPosts.map((post) => post.seoTitle)).size).toBe(21);
-    expect(new Set(blogPosts.map((post) => post.description)).size).toBe(21);
+  it("gives all 22 articles unique metadata, a real modified date and responsive artwork", () => {
+    expect(blogPosts).toHaveLength(22);
+    expect(new Set(blogPosts.map((post) => post.seoTitle)).size).toBe(22);
+    expect(new Set(blogPosts.map((post) => post.description)).size).toBe(22);
     for (const post of blogPosts) {
       expect(blogModifiedDates[post.slug], post.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(blogFeaturedImages1200[post.slug], post.slug).toContain("/__l5e/assets-v1/");

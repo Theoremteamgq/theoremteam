@@ -8,14 +8,19 @@ import clutchNigeria from "@/assets/clutch-top-shopify-company-nigeria-2026.svg.
 import clutchShopify from "@/assets/clutch-top-shopify-company-2026.svg.asset.json";
 import tb2024 from "@/assets/techbehemoths-2024-ecommerce-development.webp.asset.json";
 import tb2025 from "@/assets/techbehemoths-2025-web-design.webp.asset.json";
-import { blogArticles, getBlogArticle, type BlogArticle } from "./blog-articles-data";
+import tb2026Ecommerce from "@/assets/techbehemoths-2026-ecommerce-development.png.asset.json";
+import tb2026WebDesign from "@/assets/techbehemoths-2026-web-design.png.asset.json";
+import tb2026Wordpress from "@/assets/techbehemoths-2026-wordpress.png.asset.json";
+import { blogArticles } from "./blog-articles-data";
+import { authoredBlogArticles, type AuthoredBlogArticle } from "./blog-authored-articles";
 
 export type BlogVisual =
   | { kind: "logos"; logos: readonly { src: string; alt: string }[] }
   | { kind: "award"; badges: readonly { src: string; alt: string }[] }
   | { kind: "topic"; icons: readonly BlogTopicIcon[]; label: string; logo?: { src: string; alt: string } };
 export type BlogTopicIcon = "store" | "truck" | "search" | "pin" | "key" | "apps" | "video" | "globe" | "chart" | "trophy" | "map";
-export type BlogPost = BlogArticle & { category: string; visual: BlogVisual };
+type AuthoredOnly = Pick<AuthoredBlogArticle, "authorRole" | "heroLabel" | "intro" | "section" | "cta" | "relatedSlugs">;
+export type BlogPost = Omit<AuthoredBlogArticle, keyof AuthoredOnly> & Partial<AuthoredOnly> & { category: string; visual: BlogVisual };
 type CardDetails = { category: string; visual: BlogVisual };
 
 const S = { src: shopify.url, alt: "Shopify" };
@@ -41,10 +46,17 @@ const blogCardDetails: Record<string, CardDetails> = {
   "theorem-team-named-a-top-shopify-company-in-nigeria-by-clutch-in-2026": { category: "AWARDS", visual: { kind: "award", badges: [{ src: clutchNigeria.url, alt: "Clutch Top Shopify Company Nigeria 2026" }] } },
   "best-shopify-agencies-in-the-world-top-shopify-experts": { category: "SHOPIFY", visual: { kind: "topic", icons: ["globe"], label: "Worldwide", logo: S } },
   "why-theorem-team-is-one-of-the-best-global-shopify-agencies-for-dtc-brands": { category: "SHOPIFY DTC", visual: { kind: "logos", logos: [S, T] } },
+  "theorem-team-techbehemoths-awards-third-consecutive-year-2026": { category: "AWARDS", visual: { kind: "award", badges: [
+    { src: tb2026Ecommerce.url, alt: "TechBehemoths 2026 E-Commerce Development award" },
+    { src: tb2026WebDesign.url, alt: "TechBehemoths 2026 Web Design award" },
+    { src: tb2026Wordpress.url, alt: "TechBehemoths 2026 WordPress award" },
+  ] } },
   "theorem-team-recognized-by-clutch-with-three-new-2026-awards": { category: "AWARDS", visual: { kind: "award", badges: [{ src: clutchShopify.url, alt: "Clutch Top Shopify Company 2026" }, { src: clutch.url, alt: "Clutch" }] } },
 };
 
-export const blogPosts: readonly BlogPost[] = [...blogArticles].reverse().map((article) => {
+// Articles written for this site lead the list, newest first, ahead of the migrated archive.
+export const allBlogArticles: readonly Omit<BlogPost, "category" | "visual">[] = [...[...authoredBlogArticles].reverse(), ...[...blogArticles].reverse()];
+export const blogPosts: readonly BlogPost[] = allBlogArticles.map((article) => {
   const details = blogCardDetails[article.slug];
   if (!details) throw new Error(`Missing blog card details for ${article.slug}`);
   return { ...article, ...details };
@@ -64,12 +76,12 @@ export function filterBlogPosts(id: string): readonly BlogPost[] {
   return blogPosts.filter((post) => (filter.categories as readonly string[]).includes(post.category));
 }
 export function getBlogPost(slug: string): BlogPost | undefined {
-  const article = getBlogArticle(slug);
-  return article ? blogPosts.find((post) => post.slug === article.slug) : undefined;
+  return blogPosts.find((post) => post.slug === slug);
 }
 export function relatedBlogPosts(post: BlogPost): readonly BlogPost[] {
   const topic = blogFilters.find((filter) => filter.id !== "all" && (filter.categories as readonly string[]).includes(post.category));
   const pool = [
+    ...(post.relatedSlugs ?? []).flatMap((slug) => blogPosts.filter((candidate) => candidate.slug === slug && candidate.slug !== post.slug)),
     ...blogPosts.filter((candidate) => candidate.slug !== post.slug && candidate.category === post.category),
     ...(topic ? filterBlogPosts(topic.id).filter((candidate) => candidate.slug !== post.slug) : []),
     ...blogPosts.filter((candidate) => candidate.slug !== post.slug),

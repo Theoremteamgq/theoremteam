@@ -15,6 +15,8 @@ import { SITE_URL } from "@/lib/seo";
 import founderPortrait from "@/assets/remilekun-editorial-halftone.png.asset.json";
 import theoremLogo from "@/assets/theorem-team-logo.png.asset.json";
 
+// The founder’s own profiles, as already shown on the Blog founder card.
+const founderSocials = { X: "https://x.com/CaptainTheorem", LinkedIn: "https://www.linkedin.com/in/captaintheorem/" } as const;
 const dateFormatter = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const XMark = () => <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z" /></svg>;
 
@@ -66,15 +68,18 @@ export function BlogArticleView({ post }: { post: BlogPost }) {
       <article>
         <header className="blog-article-hero">
           <Link className="blog-back" to="/blog"><ArrowLeft aria-hidden="true" /> BACK TO BLOG</Link>
-          <p className="section-eyebrow">{post.category}</p>
+          <p className="section-eyebrow">{post.heroLabel ?? post.category}</p>
           <h1>{post.title}</h1>
+          {post.intro && <p className="blog-article-intro">{post.intro}</p>}
           <div className="blog-article-meta">
-            <div className="blog-article-author-mark"><img src={theoremLogo.url} alt="" width={379} height={128} /></div>
-            <div className="blog-article-author"><span>Written by</span><strong>{post.author}</strong></div>
+            {post.authorRole
+              ? <div className="blog-article-author-mark is-portrait"><img src={founderPortrait.url} alt={post.author} width={96} height={96} /></div>
+              : <div className="blog-article-author-mark"><img src={theoremLogo.url} alt="" width={379} height={128} /></div>}
+            <div className="blog-article-author"><span>Written by</span><strong>{post.author}</strong>{post.authorRole && <span>{post.authorRole}</span>}</div>
             <div className="blog-article-date"><time dateTime={post.publishDate}>{dateFormatter.format(new Date(`${post.publishDate}T00:00:00Z`))}</time><span>{post.readingTime} min read</span></div>
             <div className="blog-article-socials">
-              <a href={socialProfiles.X} target="_blank" rel="noopener noreferrer" aria-label="Theorem Team on X"><XMark /></a>
-              <a href={socialProfiles.LinkedIn} target="_blank" rel="noopener noreferrer" aria-label="Theorem Team on LinkedIn"><Linkedin aria-hidden="true" /></a>
+              <a href={post.authorRole ? founderSocials.X : socialProfiles.X} target="_blank" rel="noopener noreferrer" aria-label={`${post.author} on X`}><XMark /></a>
+              <a href={post.authorRole ? founderSocials.LinkedIn : socialProfiles.LinkedIn} target="_blank" rel="noopener noreferrer" aria-label={`${post.author} on LinkedIn`}><Linkedin aria-hidden="true" /></a>
             </div>
           </div>
         </header>
@@ -85,13 +90,19 @@ export function BlogArticleView({ post }: { post: BlogPost }) {
           <aside className="blog-article-sidebar">
             <section className="blog-founder-cta" aria-labelledby="blog-founder-cta-title">
               <img src={founderPortrait.url} alt="Remilekun Adeagbo" width={260} height={260} loading="lazy" />
-              <p className="blog-sidebar-label">MEET THE FOUNDER</p>
+              <p className="blog-sidebar-label">{post.authorRole ? "ABOUT THE AUTHOR" : "MEET THE FOUNDER"}</p>
               <h2>Remilekun Adeagbo</h2>
-              <p className="blog-founder-cta-role">Founder &amp; Team Lead, Theorem Team</p>
+              <p className="blog-founder-cta-role">{post.authorRole ?? "Founder & Team Lead, Theorem Team"}</p>
+              {post.authorRole && <div className="blog-founder-cta-socials">
+                <a href={founderSocials.LinkedIn} target="_blank" rel="noopener noreferrer"><Linkedin aria-hidden="true" /> LinkedIn</a>
+                <a href={founderSocials.X} target="_blank" rel="noopener noreferrer"><XMark /> X</a>
+              </div>}
               <hr />
-              <h2 id="blog-founder-cta-title">WANT US TO LOOK AT YOUR STORE?</h2>
-              <p>We’ll look at your store, identify the biggest opportunities, and show you what we’d fix first.</p>
-              <Button asChild variant="project"><Link to="/free-shopify-audit">GET YOUR FREE AUDIT <ArrowRight aria-hidden="true" /></Link></Button>
+              <h2 id="blog-founder-cta-title">{post.cta?.heading ?? "WANT US TO LOOK AT YOUR STORE?"}</h2>
+              <p>{post.cta?.text ?? "We’ll look at your store, identify the biggest opportunities, and show you what we’d fix first."}</p>
+              {post.cta
+                ? <Button asChild variant="project"><Link to="/build-with-us">{post.cta.label} <ArrowRight aria-hidden="true" /></Link></Button>
+                : <Button asChild variant="project"><Link to="/free-shopify-audit">GET YOUR FREE AUDIT <ArrowRight aria-hidden="true" /></Link></Button>}
             </section>
             <BlogNewsletterCard />
           </aside>

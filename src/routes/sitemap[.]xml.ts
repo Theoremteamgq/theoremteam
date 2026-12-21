@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { blogArticles } from "../components/blog-articles-data";
+import { allBlogArticles } from "../components/blog-posts-data";
 import { caseStudies } from "../components/case-studies-data";
 import { SITE_URL } from "../lib/seo";
 
@@ -26,7 +26,7 @@ type SitemapEntry = { path: string; image?: { url: string; alt: string } };
 
 const entries: SitemapEntry[] = [
   ...staticPaths.map((path) => ({ path })),
-  ...blogArticles.map((article) => ({
+  ...allBlogArticles.map((article) => ({
     path: `/blog/${article.slug}`,
     image: { url: article.featuredImage.src, alt: article.featuredImage.alt },
   })),

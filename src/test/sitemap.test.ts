@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { blogArticles } from "@/components/blog-articles-data";
+import { authoredBlogArticles } from "@/components/blog-authored-articles";
 import { caseStudies } from "@/components/case-studies-data";
 import { SITE_URL } from "@/lib/seo";
 import { buildSitemapXml, staticPaths } from "../routes/sitemap[.]xml";
@@ -21,9 +22,10 @@ describe("sitemap publication", () => {
   it("lists every public page, article and case study", () => {
     const xml = buildSitemapXml();
     const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1] ?? "");
-    expect(locations.length).toBe(staticPaths.length + blogArticles.length + caseStudies.length);
+    expect(locations.length).toBe(staticPaths.length + blogArticles.length + authoredBlogArticles.length + caseStudies.length);
     expect(locations).toContain(`${ORIGIN}/services/cro`);
     expect(locations).toContain(`${ORIGIN}/blog/${blogArticles[0]?.slug}`);
+    expect(locations).toContain(`${ORIGIN}/blog/theorem-team-techbehemoths-awards-third-consecutive-year-2026`);
     expect(locations).toContain(`${ORIGIN}/case-studies/${caseStudies[0]?.slug}`);
   });
 

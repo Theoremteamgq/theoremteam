@@ -1,5 +1,6 @@
-// Modification dates from the owner-supplied HubSpot export. Do not derive freshness from build time.
+// Modification dates from the owner-supplied HubSpot export (or the owner-supplied publication date for site-written articles). Do not derive freshness from build time.
 export const blogModifiedDates: Readonly<Record<string, string>> = {
+  "theorem-team-techbehemoths-awards-third-consecutive-year-2026": "2026-12-22",
   "theorem-team-recognized-by-clutch-with-three-new-2026-awards": "2026-11-09",
   "why-theorem-team-is-one-of-the-best-global-shopify-agencies-for-dtc-brands": "2026-11-09",
   "best-shopify-agencies-in-the-world-top-shopify-experts": "2026-11-07",

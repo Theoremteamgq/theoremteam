@@ -3,7 +3,7 @@ import { BlogArticleView } from "@/components/blog-article";
 import { NotFoundPage } from "@/components/not-found-page";
 import { getBlogPost } from "@/components/blog-posts-data";
 import { blogModifiedDates } from "@/components/blog-seo-data";
-import { createBlogPostingSchema, createSeoHead } from "@/lib/seo";
+import { createBlogPostingSchema, createSeoHead, FOUNDER_ID } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog_/$slug")({
   loader: ({ params }) => {
@@ -38,9 +38,10 @@ export const Route = createFileRoute("/blog_/$slug")({
         path,
         image,
         author: post.author,
+        ...(post.authorRole ? { authorId: FOUNDER_ID } : {}),
         publishedDate: post.publishDate,
         ...(modifiedDate ? { modifiedDate } : {}),
-        section: post.category,
+        section: post.section ?? post.category,
         tags: post.tags,
         wordCount,
       })],

@@ -19,6 +19,7 @@ import nigeriaAgency from "@/assets/blog-why-theorem-team-is-nigerias-no.-1-shop
 import globalAgencies from "@/assets/blog-why-theorem-team-is-one-of-the-best-global-shopify-agencies-for-dtc-brands-featured-1200.png.asset.json";
 import conversionBuddy from "@/assets/blog-why-we-built-conversion-buddy-and-why-were-going-all-in-on-faire-featured-1200.png.asset.json";
 import replo from "@/assets/blog-why-we-use-replo-to-build-high-converting-shopify-pages-faster-and-smarter-featured-1200.png.asset.json";
+import techbehemoths2026 from "@/assets/blog-theorem-team-techbehemoths-awards-third-consecutive-year-2026-featured-1200.png.asset.json";
 
 export const blogFeaturedImages1200: Readonly<Record<string, string>> = {
   "advanced-strategies-for-local-seo-success": advancedStrategies.url,
@@ -34,6 +35,7 @@ export const blogFeaturedImages1200: Readonly<Record<string, string>> = {
   "theorem-team-named-a-top-shopify-company-in-nigeria-by-clutch-in-2026": clutchNigeria.url,
   "theorem-team-named-leading-ecommerce-growth-cro-agency-2026-by-mea-markets": meaMarkets.url,
   "theorem-team-recognized-by-clutch-with-three-new-2026-awards": clutchAwards.url,
+  "theorem-team-techbehemoths-awards-third-consecutive-year-2026": techbehemoths2026.url,
   "theorem-team-wins-big-at-the-2024-techbehemoths-awards": techbehemoths.url,
   "top-dropshipping-suppliers-to-boost-your-business": dropshippingSuppliers.url,
   "unlocking-the-potential-of-tiktok-ads-for-your-shopify-store": tiktokAds.url,
