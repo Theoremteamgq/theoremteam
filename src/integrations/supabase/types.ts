@@ -19,16 +19,17 @@ export type Database = {
           event_created_at: string | null
           id: string
           outcome: string | null
-          payload: Json
+          payload: NonNullable<Json>
           processed_at: string | null
           received_at: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           event_created_at?: string | null
           id: string
           outcome?: string | null
-          payload: Json
+          payload: NonNullable<Json>
           processed_at?: string | null
           received_at?: string
           type: string
@@ -37,7 +38,7 @@ export type Database = {
           event_created_at?: string | null
           id?: string
           outcome?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           processed_at?: string | null
           received_at?: string
           type?: string
@@ -61,6 +62,7 @@ export type Database = {
           traffic: string
           website: string
         }
+        ComputedFields: never
         Insert: {
           budget: string
           challenge: string
@@ -109,6 +111,7 @@ export type Database = {
           template: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           created_at?: string
@@ -154,6 +157,7 @@ export type Database = {
           traffic: string
           valuable_outcome: string
         }
+        ComputedFields: never
         Insert: {
           biggest_problem?: string
           brand_name: string
@@ -195,6 +199,7 @@ export type Database = {
           id: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -212,7 +217,7 @@ export type Database = {
       store_applications: {
         Row: {
           amount: number | null
-          answers: Json
+          answers: NonNullable<Json>
           bachs_charge_id: string | null
           bachs_checkout_id: string | null
           bachs_checkout_url: string | null
@@ -236,9 +241,10 @@ export type Database = {
           updated_at: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
-          answers: Json
+          answers: NonNullable<Json>
           bachs_charge_id?: string | null
           bachs_checkout_id?: string | null
           bachs_checkout_url?: string | null
@@ -264,7 +270,7 @@ export type Database = {
         }
         Update: {
           amount?: number | null
-          answers?: Json
+          answers?: NonNullable<Json>
           bachs_charge_id?: string | null
           bachs_checkout_id?: string | null
           bachs_checkout_url?: string | null
@@ -303,6 +309,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           application_id: string
@@ -343,6 +350,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
