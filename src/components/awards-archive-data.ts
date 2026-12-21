@@ -28,8 +28,8 @@ const entries: AwardEntry[] = awardBadges.map(badge => {
   const year = yearOf(badge.id);
   if (badge.id.startsWith("techbehemoths")) {
     const category = badge.name.split(" — ")[1] ?? "";
-    const labelledYear = badge.id.includes("2025") ? "2025" : "2024";
-    return { ...badge, title: `TechBehemoths — ${category}`, metadata: `WINNER · ${labelledYear}`, description: descriptions[category] ?? "TechBehemoths industry recognition for Theorem Team.", href: "https://techbehemoths.com/company/theorem-team", year };
+    if (year === null) throw new Error("TechBehemoths award IDs must include their supplied year.");
+    return { ...badge, title: `TechBehemoths — ${category}`, metadata: `WINNER · ${year}`, description: descriptions[category] ?? "TechBehemoths industry recognition for Theorem Team.", href: "https://techbehemoths.com/company/theorem-team", year };
   }
   if (badge.id.startsWith("clutch")) {
     if (badge.id.includes("shopify")) {

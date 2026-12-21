@@ -3,6 +3,9 @@ import clutchEcommerce2026 from "@/assets/clutch-top-e-commerce-developers-niger
 import clutchWeb2026 from "@/assets/clutch-top-web-developers-nigeria-2026.svg.asset.json";
 import clutchShopifyNigeria2026 from "@/assets/clutch-top-shopify-company-nigeria-2026.svg.asset.json";
 import clutchShopify2026 from "@/assets/clutch-top-shopify-company-2026.svg.asset.json";
+import tb2026Ecommerce from "@/assets/techbehemoths-2026-ecommerce-development.png.asset.json";
+import tb2026WebDesign from "@/assets/techbehemoths-2026-web-design.png.asset.json";
+import tb2026Wordpress from "@/assets/techbehemoths-2026-wordpress.png.asset.json";
 import tb2024Ecommerce from "@/assets/techbehemoths-2024-ecommerce-development.webp.asset.json";
 import tb2024WebDesign from "@/assets/techbehemoths-2024-web-design.webp.asset.json";
 import tb2024Wordpress from "@/assets/techbehemoths-2024-wordpress.webp.asset.json";
@@ -19,6 +22,27 @@ export type RecognitionAward = {
 };
 
 export const awardBadges: readonly RecognitionAward[] = [
+  {
+    id: "techbehemoths-2026-ecommerce",
+    name: "TechBehemoths Awards 2026 Winner — E-Commerce Development",
+    imageUrl: tb2026Ecommerce.url,
+    width: 970,
+    height: 763,
+  },
+  {
+    id: "techbehemoths-2026-web-design",
+    name: "TechBehemoths Awards 2026 Winner — Web Design",
+    imageUrl: tb2026WebDesign.url,
+    width: 970,
+    height: 763,
+  },
+  {
+    id: "techbehemoths-2026-wordpress",
+    name: "TechBehemoths Awards 2026 Winner — WordPress",
+    imageUrl: tb2026Wordpress.url,
+    width: 970,
+    height: 763,
+  },
   {
     id: "clutch-shopify-nigeria-2026",
     name: "Clutch — Top Shopify Company Nigeria 2026",
