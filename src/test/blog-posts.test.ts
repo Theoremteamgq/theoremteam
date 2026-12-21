@@ -76,6 +76,21 @@ describe("blog filters", () => {
     expect(filterBlogPosts("awards")).toHaveLength(6);
     expect(filterBlogPosts("nonsense")).toHaveLength(22);
   });
+
+  it("uses 2027 throughout every Shopify article's displayed content", () => {
+    const content = filterBlogPosts("shopify").flatMap((post) => [
+      post.title,
+      post.seoTitle,
+      post.description,
+      post.bodyHtml,
+      post.featuredImage.alt,
+      ...post.tags,
+      ...post.headings.map((heading) => heading.text),
+    ]);
+    expect(content.filter((value) => value.includes("2026"))).toEqual([]);
+    expect(getBlogPost("best-shopify-landing-page-agency")?.title).toBe("The Best Shopify Landing Page Agencies in 2027 (And What to Look For)");
+    expect(getBlogPost("why-theorem-team-is-becoming-africas-leading-shopify-agency-in-2026")?.title).toBe("Why Theorem Team Is Becoming Africa’s Leading Shopify Agency in 2027");
+  });
 });
 
 describe("2026 TechBehemoths awards article", () => {
