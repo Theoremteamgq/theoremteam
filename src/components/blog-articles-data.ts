@@ -1497,7 +1497,7 @@ export const blogArticles: readonly BlogArticle[] = [
     "slug": "best-shopify-landing-page-agency",
     "title": "The Best Shopify Landing Page Agencies in 2027 (And What to Look For)",
     "seoTitle": "The Best Shopify Landing Page Agencies in 2027 (And What to Look For)",
-    "description": "Discover the top Shopify landing page agencies of 2025 and why Theorem Team leads in creating high-converting, mobile-first designs.",
+    "description": "Compare Shopify landing page agencies in 2027: mobile-first design, speed, Replo expertise and conversion optimisation.",
     "author": "Theorem Team",
     "publishDate": "2025-05-17",
     "tags": [
