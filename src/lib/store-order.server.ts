@@ -1,6 +1,6 @@
 // Server-only, database-free Pre-Built Store orders. Bachs remains the payment source of truth.
 import { checkoutReference, orderReferenceFor, paymentMatchesOrder, toMoney } from "./bachs";
-import { createCheckoutSession, getCheckoutSession, type BachsSession } from "./bachs.server";
+import { bachsElementsScriptUrl, createCheckoutSession, getCheckoutSession, type BachsSession } from "./bachs.server";
 import { applicationPackage, type CheckoutApplication } from "./store-application";
 import { sendPrebuiltOrderEmails } from "./email/automations.server";
 
@@ -22,7 +22,8 @@ function sessionMatchesApplication(session: BachsSession, data: CheckoutApplicat
   return details?.applicationId === data.id && details.packageId === data.package_id && details.reference === checkoutReference(orderReferenceFor(data.id), data.attempt);
 }
 
-export async function startCheckout(data: CheckoutApplication, origin: string) {
+type CheckoutResult = { paid: true; checkoutId: string } | { url: string; checkoutId: string; attempt: number } | { clientSecret: string; scriptUrl: string; checkoutId: string; attempt: number };
+export async function startCheckout(data: CheckoutApplication, origin: string): Promise<CheckoutResult> {
   const selected = applicationPackage(data.package_id);
   const orderReference = orderReferenceFor(data.id);
   let attempt = data.attempt;
@@ -36,11 +37,15 @@ export async function startCheckout(data: CheckoutApplication, origin: string) {
     if (current.status === "open" && current.checkout_url && (!expiresAt || expiresAt > Date.now())) {
       return { url: current.checkout_url, checkoutId: current.checkout_id, attempt };
     }
+    if (current.status === "open" && current.client_secret && (!expiresAt || expiresAt > Date.now())) {
+      return { clientSecret: current.client_secret, scriptUrl: bachsElementsScriptUrl(), checkoutId: current.checkout_id, attempt };
+    }
     attempt += 1;
     if (attempt > 100) throw new Error("Checkout retry limit reached.");
   }
   const reference = checkoutReference(orderReference, attempt);
   const session = await createCheckoutSession({
+    ui_mode: "embedded",
     pricing: { currency: "USD", amount: toMoney(selected.price) },
     customer: { email: data.answers.email, name: data.answers.name },
     success_url: `${origin}/pre-built-store/order`,
@@ -48,9 +53,9 @@ export async function startCheckout(data: CheckoutApplication, origin: string) {
     reference,
     metadata: { order_reference: orderReference, application_id: data.id, package_id: selected.id },
     expires_in_minutes: 60,
-  }, `tt-store-checkout-${data.id}-${attempt}`);
-  if (!session.checkout_url) throw new Error("Bachs returned no checkout URL.");
-  return { url: session.checkout_url, checkoutId: session.checkout_id, attempt };
+  }, `tt-store-elements-${data.id}-${attempt}`);
+  if (!session.client_secret) throw new Error("Bachs returned no embedded checkout authorization.");
+  return { clientSecret: session.client_secret, scriptUrl: bachsElementsScriptUrl(), checkoutId: session.checkout_id, attempt };
 }
 
 export async function orderStatusByCheckout(checkoutId: string) {
@@ -101,7 +106,8 @@ type BachsEvent = { id: string; type: string; created_at?: string | undefined; d
 export async function handleBachsEvent(event: BachsEvent) {
   const checkoutId = stringValue(event.data?.["checkout_id"]);
   if ((event.type === "collection.succeeded" || event.type === "checkout.completed") && checkoutId) {
-    return confirmPaid(checkoutId, stringValue(event.data?.["charge_id"]));
+    const charge = event.data?.["charge"];
+    return confirmPaid(checkoutId, stringValue(event.data?.["charge_id"]) ?? (charge && typeof charge === "object" ? stringValue((charge as Record<string, unknown>)["id"]) : null));
   }
   return "ignored";
 }

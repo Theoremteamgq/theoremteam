@@ -7,6 +7,7 @@ import { formatPrebuiltPrice, type PrebuiltPackage } from "./prebuilt-store-data
 import { applicationBaseSchema, applicationFields, applicationSchema, countryCodes, emptyApplication, type ApplicationDraft, type ApplicationField, type ApplicationSubmission } from "@/lib/store-application";
 import { storeApplicationCheckout, submitStoreApplication } from "@/lib/store-application.functions";
 import { hostedCheckoutOrigin } from "@/lib/hosted-checkout";
+import { BachsPayment } from "./bachs-payment";
 
 const draftKey = "theorem-store-application";
 const orderKey = "theorem-store-order";
@@ -24,6 +25,7 @@ export function StoreApplicationForm({ selectedPackage, niche }: { selectedPacka
   const [saved, setSaved] = useState(false);
   const [draftLoaded, setDraftLoaded] = useState(false);
   const [exitPrompt, setExitPrompt] = useState(false);
+  const [payment, setPayment] = useState<{ clientSecret: string; scriptUrl: string; checkoutId: string } | null>(null);
   const applicationId = useRef<string | null>(null);
   const submission = useRef<PendingSubmission | null>(null);
   const scrollArea = useRef<HTMLDivElement>(null);
@@ -124,6 +126,12 @@ export function StoreApplicationForm({ selectedPackage, niche }: { selectedPacka
     try {
       const current = submission.current;
       const result = await checkout({ data: { ...current, ...(current.checkoutId ? { checkout_id: current.checkoutId } : {}) } });
+      if (result.clientSecret && result.scriptUrl && result.checkoutId) {
+        submission.current = { ...current, checkoutId: result.checkoutId, attempt: result.attempt ?? current.attempt };
+        try { sessionStorage.setItem(orderKey, JSON.stringify(submission.current)); } catch { /* Checkout still works without tab storage. */ }
+        setPayment({ clientSecret: result.clientSecret, scriptUrl: result.scriptUrl, checkoutId: result.checkoutId });
+        return;
+      }
       if (result.url && result.checkoutId) {
         submission.current = { ...current, checkoutId: result.checkoutId, attempt: result.attempt ?? current.attempt };
         try { sessionStorage.setItem(orderKey, JSON.stringify(submission.current)); } catch { /* Checkout still works without tab storage. */ }
@@ -140,25 +148,25 @@ export function StoreApplicationForm({ selectedPackage, niche }: { selectedPacka
     <Dialog open={open} onOpenChange={value => {
       if (saving) return;
       if (!value && !saved) { setExitPrompt(true); scrollArea.current?.scrollTo({ top: 0 }); return; }
-      setOpen(value); setExitPrompt(false); if (value) setError("");
+      setOpen(value); setExitPrompt(false); if (value) setError(""); else setPayment(null);
     }}>
       <DialogTrigger asChild><Button type="button" variant="project" className="prebuilt-buy-button" onClick={() => { if (!saved) setAnswers(current => ({ ...current, niche: current.niche || niche })); }}>GET YOUR STORE<ArrowRight aria-hidden="true" /></Button></DialogTrigger>
       <DialogContent className="store-application-dialog" onInteractOutside={event => event.preventDefault()}>
         <div className="store-application-scroll" ref={scrollArea}>
           <p className="prebuilt-eyebrow">{saved ? "YOUR ORDER" : "STORE APPLICATION"}</p>
-          <DialogTitle>{saved ? "Your Store." : step === 3 ? "You're Almost There." : "Tell Us About Your Store."}</DialogTitle>
-          <DialogDescription>{saved ? "Your application has been emailed to our team. Review your information before checkout." : "Before you checkout, tell us a little about your business so we can understand what you're building and make sure the store is the right fit."}</DialogDescription>
+          <DialogTitle>{payment ? "Complete Your Order." : saved ? "Your Store." : step === 3 ? "You're Almost There." : "Tell Us About Your Store."}</DialogTitle>
+          <DialogDescription>{payment ? "Your application has been emailed. Complete your payment securely with Bachs below." : saved ? "Your application has been emailed to our team. Review your information before checkout." : "Before you checkout, tell us a little about your business so we can understand what you're building and make sure the store is the right fit."}</DialogDescription>
           <div className="store-application-order"><div><span>Store Package</span><strong>{selectedPackage.name}</strong></div><div><span>Store Price</span><strong>{formatPrebuiltPrice(selectedPackage.price)} USD</strong></div></div>
           {!saved && <ol className="store-application-progress" aria-label={`Step ${step + 1} of 4`}>{steps.map((label, index) => <li key={label} aria-current={index === step ? "step" : undefined} className={index <= step ? "is-active" : ""}><span>{index < step ? <Check aria-hidden="true" /> : String(index + 1).padStart(2, "0")}</span>{label}</li>)}</ol>}
           {exitPrompt ? <div role="alert">
             <h3>Complete your store application first.</h3>
             <p className="store-application-note">Your progress is kept in this tab. Checkout stays locked until your application is complete.</p>
             <div className="store-application-actions"><Button type="button" variant="outline" onClick={() => { setExitPrompt(false); setOpen(false); }}>LEAVE FOR NOW</Button><Button type="button" variant="project" onClick={() => setExitPrompt(false)}>COMPLETE APPLICATION<ArrowRight aria-hidden="true" /></Button></div>
-          </div> : saved ? <>
+          </div> : payment ? <BachsPayment {...payment} /> : saved ? <>
             {summary}
             {error && <p role="status" className="store-application-error">{error}</p>}
             <div className="store-application-actions"><Button type="button" variant="outline" onClick={edit} disabled={saving}><ArrowLeft aria-hidden="true" />EDIT INFORMATION</Button><Button type="button" variant="project" onClick={proceedCheckout} disabled={saving}>CONTINUE TO CHECKOUT<ArrowRight aria-hidden="true" /></Button></div>
-            <p className="store-application-note">You will pay on the secure Bachs checkout. Your order is confirmed only once Bachs confirms payment.</p>
+            <p className="store-application-note">Pay securely here with Bachs. Your order is confirmed only once Bachs confirms payment.</p>
           </> : <form onSubmit={proceed} noValidate>
             {step < 3 ? <div className="store-application-fields" key={step}>{fields.map(field => {
               const id = `store-application-${field.key}`;

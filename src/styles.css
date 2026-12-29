@@ -1605,9 +1605,17 @@ html:has(.legal-page) { scroll-behavior: smooth; }
 .store-application-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; }
 .store-application-actions .button-project { font-size: 12px; }
 .store-application-note { color: var(--muted-foreground); font-size: 12px; line-height: 1.6; margin: 20px 0 0; }
+.bachs-payment { min-width: 0; padding: 22px; border: 1px solid var(--border); background: var(--card); border-radius: 8px; }
+.bachs-payment-heading { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 22px; }
+.bachs-payment-heading > svg { flex-shrink: 0; width: 22px; height: 22px; margin-top: 3px; color: var(--primary); }
+.bachs-payment-heading h3 { margin: 0 0 6px; }
+.bachs-payment-heading p { margin: 0; font-size: 13px; color: var(--muted-foreground); }
+.bachs-pay-button { width: 100%; margin-top: 24px; }
+.bachs-payment iframe { max-width: 100%; }
 @media (max-width: 600px) {
   .store-application-scroll { padding: 30px 20px 24px; max-height: 90dvh; }
   .store-application-dialog h2 { font-size: 26px; }
+  .bachs-payment { padding: 16px; }
   .store-application-fields { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .store-application-summary > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .store-application-actions { flex-wrap: wrap; }

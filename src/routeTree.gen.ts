@@ -41,6 +41,7 @@ import { Route as PreBuiltStoreOrderRouteImport } from './routes/pre-built-store
 import { Route as ServicesCroRouteImport } from './routes/services/cro'
 import { Route as ServicesRetentionRouteImport } from './routes/services/retention'
 import { Route as ApiPublicBachsWebhookRouteImport } from './routes/api/public/bachs-webhook'
+import { Route as ApiPublicWebhooksBachsRouteImport } from './routes/api/public/webhooks/bachs'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -207,6 +208,11 @@ const ApiPublicBachsWebhookRoute = ApiPublicBachsWebhookRouteImport.update({
   path: '/api/public/bachs-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicWebhooksBachsRoute = ApiPublicWebhooksBachsRouteImport.update({
+  id: '/api/public/webhooks/bachs',
+  path: '/api/public/webhooks/bachs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -241,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/services/retention': typeof ServicesRetentionRoute
   '/case-studies/': typeof CaseStudiesIndexRoute
   '/api/public/bachs-webhook': typeof ApiPublicBachsWebhookRoute
+  '/api/public/webhooks/bachs': typeof ApiPublicWebhooksBachsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -275,6 +282,7 @@ export interface FileRoutesByTo {
   '/services/retention': typeof ServicesRetentionRoute
   '/case-studies': typeof CaseStudiesIndexRoute
   '/api/public/bachs-webhook': typeof ApiPublicBachsWebhookRoute
+  '/api/public/webhooks/bachs': typeof ApiPublicWebhooksBachsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -310,6 +318,7 @@ export interface FileRoutesById {
   '/services/retention': typeof ServicesRetentionRoute
   '/case-studies/': typeof CaseStudiesIndexRoute
   '/api/public/bachs-webhook': typeof ApiPublicBachsWebhookRoute
+  '/api/public/webhooks/bachs': typeof ApiPublicWebhooksBachsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -346,6 +355,7 @@ export interface FileRouteTypes {
     | '/services/retention'
     | '/case-studies/'
     | '/api/public/bachs-webhook'
+    | '/api/public/webhooks/bachs'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -380,6 +390,7 @@ export interface FileRouteTypes {
     | '/services/retention'
     | '/case-studies'
     | '/api/public/bachs-webhook'
+    | '/api/public/webhooks/bachs'
   id:
     | '__root__'
     | '/'
@@ -414,6 +425,7 @@ export interface FileRouteTypes {
     | '/services/retention'
     | '/case-studies/'
     | '/api/public/bachs-webhook'
+    | '/api/public/webhooks/bachs'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -449,6 +461,7 @@ export interface RootRouteChildren {
   ServicesRetentionRoute: typeof ServicesRetentionRoute
   CaseStudiesIndexRoute: typeof CaseStudiesIndexRoute
   ApiPublicBachsWebhookRoute: typeof ApiPublicBachsWebhookRoute
+  ApiPublicWebhooksBachsRoute: typeof ApiPublicWebhooksBachsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -677,6 +690,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicBachsWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/webhooks/bachs': {
+      id: '/api/public/webhooks/bachs'
+      path: '/api/public/webhooks/bachs'
+      fullPath: '/api/public/webhooks/bachs'
+      preLoaderRoute: typeof ApiPublicWebhooksBachsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -716,6 +736,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRetentionRoute: ServicesRetentionRoute,
   CaseStudiesIndexRoute: CaseStudiesIndexRoute,
   ApiPublicBachsWebhookRoute: ApiPublicBachsWebhookRoute,
+  ApiPublicWebhooksBachsRoute: ApiPublicWebhooksBachsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

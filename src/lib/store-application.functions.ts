@@ -23,7 +23,7 @@ export const submitStoreApplication = createServerFn({ method: "POST" })
 
 export const storeApplicationCheckout = createServerFn({ method: "POST" })
   .inputValidator(checkoutApplicationSchema)
-  .handler(async ({ data }): Promise<{ url?: string; checkoutId?: string; attempt?: number; paidCheckoutId?: string; error?: "application" | "payment" }> => {
+  .handler(async ({ data }): Promise<{ url?: string; clientSecret?: string; scriptUrl?: string; checkoutId?: string; attempt?: number; paidCheckoutId?: string; error?: "application" | "payment" }> => {
     const { proof, checkout_id: _checkoutId, attempt: _attempt, ...application } = data;
     const verified = await verifyApplicationSubmission(application, proof, process.env["FORM_SIGNING_SECRET"] ?? "");
     if (!verified) return { error: "application" };
@@ -31,6 +31,7 @@ export const storeApplicationCheckout = createServerFn({ method: "POST" })
       const { startCheckout } = await import("./store-order.server");
       const result = await startCheckout(data, hostedCheckoutOrigin);
       if ("paid" in result) return { paidCheckoutId: result.checkoutId };
+      if ("clientSecret" in result) return { clientSecret: result.clientSecret, scriptUrl: result.scriptUrl, checkoutId: result.checkoutId, attempt: result.attempt };
       return { url: result.url, checkoutId: result.checkoutId, attempt: result.attempt };
     } catch (err) {
       console.error("Bachs checkout creation failed:", err instanceof Error ? err.message : err);

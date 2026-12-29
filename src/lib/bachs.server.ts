@@ -23,6 +23,8 @@ async function call<T>(method: "GET" | "POST", path: string, body?: unknown, ide
 export type BachsSession = {
   checkout_id: string;
   checkout_url?: string;
+  client_secret?: string | null;
+  ui_mode?: string;
   status?: string;
   payment_status?: string | null;
   amount?: string;
@@ -40,3 +42,7 @@ export const createCheckoutSession = (body: Record<string, unknown>, idempotency
 
 export const getCheckoutSession = (checkoutId: string) =>
   call<BachsSession>("GET", `/v1/checkout-sessions/${encodeURIComponent(checkoutId)}`);
+
+export function bachsElementsScriptUrl() {
+  return `${config().base === "https://api.bachs.io" ? "https://checkout.bachs.io" : "https://sandbox-checkout.bachs.io"}/v1/bachs.js`;
+}
